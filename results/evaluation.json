@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "lock_sha256": "082a4083f67a5493682d2feb2b70008fe824ee1e6d0def98f763fff5f66de9e8",
+  "cases_sha256": "b14a445ad8b4400acbab14a09c1346afff5f2ab4798ce8d5656d3677fd9de737",
+  "python": "3.9.6",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "dependencies": {
+    "tree-sitter": "0.23.2",
+    "tree-sitter-python": "0.23.6"
+  },
+  "protocol": "Deterministic SHA256-position sample; prefix-only next Python NAME prediction; identifiers and keywords, excluding comments and strings; no partial target revealed",
+  "per_project_limit": 100,
+  "statistics": {
+    "train": {
+      "projects": 7,
+      "files": 56,
+      "bytes": 308228
+    },
+    "test": {
+      "projects": 3,
+      "files": 22,
+      "bytes": 208971
+    }
+  },
+  "candidate_limit": 256,
+  "editor_defaults": [
+    "ast",
+    "word-6"
+  ],
+  "selection_note": "Editor defaults chosen descriptively from this test comparison. These are not independent estimates of performance after selection.",
+  "models": [
+    {
+      "model": "letter-1",
+      "n": 1,
+      "cases": 300,
+      "correct": 1,
+      "accuracy": 0.0033333333333333335,
+      "top3_accuracy": 0.0033333333333333335,
+      "mean_edit_distance": 5.613333333333333,
+      "mean_normalized_edit_distance": 0.8805065013045669,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.0033333333333333335,
+      "mean_latency_ms": 0.8335802766666663,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 581
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 1,
+          "edit_distance": 533
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 570
+        }
+      }
+    },
+    {
+      "model": "letter-2",
+      "n": 2,
+      "cases": 300,
+      "correct": 0,
+      "accuracy": 0.0,
+      "top3_accuracy": 0.0,
+      "mean_edit_distance": 5.86,
+      "mean_normalized_edit_distance": 0.9229044829525479,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.0,
+      "mean_latency_ms": 1.4186054166666673,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 599
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 556
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 603
+        }
+      }
+    },
+    {
+      "model": "letter-3",
+      "n": 3,
+      "cases": 300,
+      "correct": 28,
+      "accuracy": 0.09333333333333334,
+      "top3_accuracy": 0.14666666666666667,
+      "mean_edit_distance": 5.416666666666667,
+      "mean_normalized_edit_distance": 0.8090974478852186,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.09333333333333334,
+      "mean_latency_ms": 2.4148068066666655,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 564
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 11,
+          "edit_distance": 530
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 531
+        }
+      }
+    },
+    {
+      "model": "letter-4",
+      "n": 4,
+      "cases": 300,
+      "correct": 35,
+      "accuracy": 0.11666666666666667,
+      "top3_accuracy": 0.18,
+      "mean_edit_distance": 5.4366666666666665,
+      "mean_normalized_edit_distance": 0.7969439443253684,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.11666666666666665,
+      "mean_latency_ms": 2.6357269466666664,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 6,
+          "edit_distance": 581
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 11,
+          "edit_distance": 534
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 18,
+          "edit_distance": 516
+        }
+      }
+    },
+    {
+      "model": "letter-5",
+      "n": 5,
+      "cases": 300,
+      "correct": 27,
+      "accuracy": 0.09,
+      "top3_accuracy": 0.15333333333333332,
+      "mean_edit_distance": 5.476666666666667,
+      "mean_normalized_edit_distance": 0.8280538529352771,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.09000000000000001,
+      "mean_latency_ms": 2.8665913899999986,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 581
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 7,
+          "edit_distance": 537
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 16,
+          "edit_distance": 525
+        }
+      }
+    },
+    {
+      "model": "letter-6",
+      "n": 6,
+      "cases": 300,
+      "correct": 15,
+      "accuracy": 0.05,
+      "top3_accuracy": 0.10333333333333333,
+      "mean_edit_distance": 5.673333333333333,
+      "mean_normalized_edit_distance": 0.8681513763097357,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.05000000000000001,
+      "mean_latency_ms": 2.9776431933333334,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 587
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 6,
+          "edit_distance": 537
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 5,
+          "edit_distance": 578
+        }
+      }
+    },
+    {
+      "model": "letter-7",
+      "n": 7,
+      "cases": 300,
+      "correct": 7,
+      "accuracy": 0.023333333333333334,
+      "top3_accuracy": 0.04666666666666667,
+      "mean_edit_distance": 5.8133333333333335,
+      "mean_normalized_edit_distance": 0.904341852500212,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.023333333333333334,
+      "mean_latency_ms": 3.218406113333332,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 1,
+          "edit_distance": 600
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 2,
+          "edit_distance": 561
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 583
+        }
+      }
+    },
+    {
+      "model": "letter-8",
+      "n": 8,
+      "cases": 300,
+      "correct": 6,
+      "accuracy": 0.02,
+      "top3_accuracy": 0.03333333333333333,
+      "mean_edit_distance": 5.826666666666667,
+      "mean_normalized_edit_distance": 0.904232255125909,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.02,
+      "mean_latency_ms": 3.475283609999999,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 600
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 2,
+          "edit_distance": 564
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 584
+        }
+      }
+    },
+    {
+      "model": "letter-9",
+      "n": 9,
+      "cases": 300,
+      "correct": 6,
+      "accuracy": 0.02,
+      "top3_accuracy": 0.02666666666666667,
+      "mean_edit_distance": 5.83,
+      "mean_normalized_edit_distance": 0.9047878106814645,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.02,
+      "mean_latency_ms": 3.7693950000000003,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 600
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 2,
+          "edit_distance": 563
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 586
+        }
+      }
+    },
+    {
+      "model": "letter-10",
+      "n": 10,
+      "cases": 300,
+      "correct": 6,
+      "accuracy": 0.02,
+      "top3_accuracy": 0.03333333333333333,
+      "mean_edit_distance": 5.843333333333334,
+      "mean_normalized_edit_distance": 0.9061502445438983,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.02,
+      "mean_latency_ms": 4.024000833333332,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 0,
+          "edit_distance": 602
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 2,
+          "edit_distance": 562
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 4,
+          "edit_distance": 589
+        }
+      }
+    },
+    {
+      "model": "word-1",
+      "n": 1,
+      "cases": 300,
+      "correct": 30,
+      "accuracy": 0.1,
+      "top3_accuracy": 0.14333333333333334,
+      "mean_edit_distance": 5.496666666666667,
+      "mean_normalized_edit_distance": 0.7962472405933708,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.10000000000000002,
+      "mean_latency_ms": 0.37246694333333014,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 5,
+          "edit_distance": 580
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 8,
+          "edit_distance": 540
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 17,
+          "edit_distance": 529
+        }
+      }
+    },
+    {
+      "model": "word-2",
+      "n": 2,
+      "cases": 300,
+      "correct": 37,
+      "accuracy": 0.12333333333333334,
+      "top3_accuracy": 0.20333333333333334,
+      "mean_edit_distance": 5.473333333333334,
+      "mean_normalized_edit_distance": 0.7822811063463542,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.12333333333333334,
+      "mean_latency_ms": 0.46958486000000005,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 565
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 8,
+          "edit_distance": 556
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 20,
+          "edit_distance": 521
+        }
+      }
+    },
+    {
+      "model": "word-3",
+      "n": 3,
+      "cases": 300,
+      "correct": 43,
+      "accuracy": 0.14333333333333334,
+      "top3_accuracy": 0.20333333333333334,
+      "mean_edit_distance": 5.733333333333333,
+      "mean_normalized_edit_distance": 0.7675811412042838,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.14333333333333334,
+      "mean_latency_ms": 0.5015515299999981,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 11,
+          "edit_distance": 598
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 10,
+          "edit_distance": 577
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 22,
+          "edit_distance": 545
+        }
+      }
+    },
+    {
+      "model": "word-4",
+      "n": 4,
+      "cases": 300,
+      "correct": 42,
+      "accuracy": 0.14,
+      "top3_accuracy": 0.19,
+      "mean_edit_distance": 5.82,
+      "mean_normalized_edit_distance": 0.7623693318119787,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.14,
+      "mean_latency_ms": 0.6444340266666634,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 12,
+          "edit_distance": 600
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 8,
+          "edit_distance": 595
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 22,
+          "edit_distance": 551
+        }
+      }
+    },
+    {
+      "model": "word-5",
+      "n": 5,
+      "cases": 300,
+      "correct": 47,
+      "accuracy": 0.15666666666666668,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.826666666666667,
+      "mean_normalized_edit_distance": 0.7530684786690203,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.15666666666666665,
+      "mean_latency_ms": 0.5807848600000002,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 596
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 25,
+          "edit_distance": 543
+        }
+      }
+    },
+    {
+      "model": "word-6",
+      "n": 6,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.89,
+      "mean_normalized_edit_distance": 0.7507113358118774,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 0.6234687499999996,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 612
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 26,
+          "edit_distance": 546
+        }
+      }
+    },
+    {
+      "model": "word-7",
+      "n": 7,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.923333333333333,
+      "mean_normalized_edit_distance": 0.7494541929547346,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 0.6821190266666655,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 612
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 26,
+          "edit_distance": 556
+        }
+      }
+    },
+    {
+      "model": "word-8",
+      "n": 8,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.923333333333333,
+      "mean_normalized_edit_distance": 0.7494541929547346,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 0.7475972233333353,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 612
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 26,
+          "edit_distance": 556
+        }
+      }
+    },
+    {
+      "model": "word-9",
+      "n": 9,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.923333333333333,
+      "mean_normalized_edit_distance": 0.7494541929547346,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 0.7932637500000025,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 612
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 26,
+          "edit_distance": 556
+        }
+      }
+    },
+    {
+      "model": "word-10",
+      "n": 10,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.20666666666666667,
+      "mean_edit_distance": 5.923333333333333,
+      "mean_normalized_edit_distance": 0.7494541929547346,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 0.848658750000002,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 13,
+          "edit_distance": 609
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 612
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 26,
+          "edit_distance": 556
+        }
+      }
+    },
+    {
+      "model": "ast",
+      "n": null,
+      "cases": 300,
+      "correct": 48,
+      "accuracy": 0.16,
+      "top3_accuracy": 0.21666666666666667,
+      "mean_edit_distance": 5.483333333333333,
+      "mean_normalized_edit_distance": 0.736029987095235,
+      "candidate_coverage": 0.5333333333333333,
+      "macro_project_accuracy": 0.16,
+      "mean_latency_ms": 5.844402220000002,
+      "per_project": {
+        "nflverse/nflreadpy": {
+          "count": 100,
+          "correct": 9,
+          "edit_distance": 587
+        },
+        "probberechts/soccerdata": {
+          "count": 100,
+          "correct": 11,
+          "edit_distance": 566
+        },
+        "roclark/sportsipy": {
+          "count": 100,
+          "correct": 28,
+          "edit_distance": 492
+        }
+      }
+    }
+  ]
+}

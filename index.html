@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Mini-Copilot</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ec;--ink:#222d28;--muted:#68756c;--line:#d8ddd3;--green:#1b563d;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}button,select{font:inherit}button,select,a{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 13px;background:var(--white);color:var(--ink)}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #65a587;outline-offset:3px}.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}aside{padding:30px 23px;border-right:1px solid var(--line);background:#eeeee5}.brand{font-size:20px;letter-spacing:-.7px;font-weight:700}.brand span{color:var(--green)}.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted)}aside .eyebrow{margin:36px 0 15px}.split{display:flex;gap:8px;margin:15px 0 22px}.badge{font-size:11px;padding:3px 7px;border-radius:4px;background:#dde8dd;color:var(--green);white-space:nowrap}.badge.test{background:#ede4cc;color:#705922}.project{padding:11px 0;border-top:1px solid var(--line)}.project a{color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.project a:hover{text-decoration:underline}.project small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.side-note{font-size:12px;color:var(--muted);margin-top:28px}main{padding:34px 42px;max-width:1350px;width:100%;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}h1{font:normal 38px/1.15 Georgia,serif;letter-spacing:-1px;margin:8px 0 12px}h2{font-size:15px;margin:0}.intro{color:var(--muted);margin:0;max-width:670px}.status{min-height:24px;color:var(--muted);font-size:13px;margin:12px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:26px 0 10px}.actions{display:flex;gap:8px}.primary{background:var(--green);color:white;border-color:var(--green)}.auto{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.editor-wrap{border:1px solid #314b40;border-radius:10px;overflow:hidden;background:#142b23;box-shadow:0 8px 25px #263d2c0b}.filebar{background:#1d352b;color:#b9cbc0;padding:10px 16px;font:12px ui-monospace,monospace;border-bottom:1px solid #385044;display:flex;justify-content:space-between}textarea{display:block;width:100%;height:340px;resize:vertical;background:transparent;color:#e8f0e4;border:0;padding:20px 22px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;outline-offset:-4px!important}.models{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.model{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:185px}.model-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.model-head span{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}select{max-width:190px;border:1px solid var(--line);border-radius:5px;padding:6px;background:white;color:var(--ink)}.suggestions{display:flex;gap:7px;flex-wrap:wrap;min-height:45px;margin:18px 0 10px}.suggestion{font:14px ui-monospace,monospace;background:#edf4ec;color:var(--green);max-width:100%;overflow-wrap:anywhere}.details{font-size:11px;color:var(--muted);margin:8px 0 0}.help{display:flex;justify-content:space-between;gap:20px;margin-top:23px;color:var(--muted);font-size:12px}.help p{margin:0;max-width:530px}.results{margin-top:25px;font-size:12px;color:var(--muted)}.error{color:#a3392f}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:11px}kbd{padding:2px 5px;background:#e5e8df;border-radius:3px;font-size:11px}
+@media(max-width:1000px){.app{grid-template-columns:220px 1fr}aside{padding:25px 15px}main{padding:28px 22px}.model-head{align-items:flex-start;flex-direction:column}}@media(max-width:700px){.app{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}aside .eyebrow,#projects,.side-note{display:none}.split{margin:10px 0 0}main{padding:24px 16px}h1{font-size:32px}.models{grid-template-columns:1fr}.model-head{flex-direction:row;align-items:center}header,.toolbar,.help{align-items:flex-start;flex-direction:column}textarea{height:300px}.actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand">Sports <span>Mini-Copilot</span></div>
+ <div class="split"><span class="badge">7 training projects</span><span class="badge test">3 test projects</span></div>
+ <div class="eyebrow">The 10 source projects</div>
+ <nav id="projects" aria-label="Dataset source projects"></nav>
+ <p class="side-note">Exact revisions and licenses are recorded in the dataset lock. Test projects contribute no training counts.</p>
+</aside>
+<main>
+ <header><div><div class="eyebrow">COSC 329 · Code completion</div><h1>A little help with the next word.</h1><p class="intro">Write Python. Compare two small models trained on sports code, then click a suggestion to insert it at your cursor.</p></div></header>
+ <div class="toolbar"><div class="actions"><button id="open">Open Python file</button><button id="save">Save file</button><button id="compare" class="primary">Compare models</button></div><label class="auto"><input type="checkbox" id="auto" checked> Update while typing</label></div>
+ <input type="file" id="file" accept=".py,text/x-python" hidden>
+ <div class="editor-wrap"><div class="filebar"><span id="filename">sports_demo.py</span><span id="cursor">Line 1</span></div><textarea id="code" aria-label="Python code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">def win_percentage(wins, games):
+    if games == 0:
+        return 0
+    return wins / games
+
+team_scores = [92, 105, 88]
+for score in team_scores:
+    </textarea></div>
+ <div id="status" class="status" role="status" aria-live="polite">Loading models…</div>
+ <div class="models">
+ <section class="model"><div class="model-head"><span>MODEL A</span><select id="model-a" aria-label="Model A"></select></div><div class="suggestions" id="suggestions-a"></div><p class="details" id="details-a"></p><p class="details" id="metric-a"></p></section>
+ <section class="model"><div class="model-head"><span>MODEL B</span><select id="model-b" aria-label="Model B"></select></div><div class="suggestions" id="suggestions-b"></div><p class="details" id="details-b"></p><p class="details" id="metric-b"></p></section>
+ </div>
+ <div class="help"><p><kbd>Tab</kbd> inserts Model A’s first suggestion. <kbd>Ctrl</kbd> + <kbd>Space</kbd> compares both models. Suggestions complete identifiers and Python keywords.</p><p>Source code stays on this computer. Your code is never executed.</p></div>
+ <p class="results" id="results"></p>
+ <footer>10 letter n-grams · 10 word n-grams · 1 tolerant syntax model. This is a small statistical autocomplete experiment.</footer>
+</main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const code = $('code');
+let meta, timer, version = 0, options = [[], []], renderedSource = '', renderedCursor = -1, renderedFragment = '', filename = 'sports_demo.py';
+const label = id => id === 'ast' ? 'AST · syntax context' : `${id.startsWith('letter') ? 'Letter' : 'Word'} · n = ${id.split('-')[1]}`;
+function status(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
+function position() { const prefix = code.value.slice(0, code.selectionStart); $('cursor').textContent = `Line ${prefix.split('\n').length} · Column ${prefix.length - prefix.lastIndexOf('\n')}`; }
+function invalidate() { version++; options = [[], []]; for (const side of ['a','b']) $('suggestions-' + side).replaceChildren(); }
+function insert(word) {
+ if (code.value !== renderedSource || code.selectionStart !== renderedCursor || code.selectionEnd !== renderedCursor) { status('The cursor moved. Compare models again before inserting.'); return; }
+ code.setRangeText(word.slice(renderedFragment.length), code.selectionStart, code.selectionStart, 'end');
+ code.focus(); changed();
+}
+function measured(side, id) {
+ const row = meta?.results?.find(r => r.model === id);
+ $('metric-' + side).textContent = row ? `Held-out accuracy ${(row.accuracy * 100).toFixed(1)}% · mean edit distance ${row.mean_edit_distance.toFixed(2)}` : 'Run the evaluation to see measured results.';
+}
+async function compare() {
+ if (!meta) return;
+ const requestVersion = ++version, source = code.value, cursor = code.selectionStart;
+ const models = [$('model-a').value, $('model-b').value];
+ status('Comparing models…');
+ try {
+  const response = await fetch('/complete', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({source:source.slice(0,cursor),models})});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'The models could not complete this request.');
+  if (requestVersion !== version || source !== code.value || cursor !== code.selectionStart) return;
+  renderedSource = source; renderedCursor = cursor; renderedFragment = data.results[0]?.fragment || '';
+  data.results.forEach((result, index) => {
+   const side = index === 0 ? 'a' : 'b'; options[index] = result.predictions;
+   $('suggestions-' + side).replaceChildren();
+   for (const word of result.predictions) {
+    const button = document.createElement('button'); button.className = 'suggestion'; button.textContent = word; button.addEventListener('click', () => insert(word)); $('suggestions-' + side).append(button);
+   }
+   if (!result.predictions.length) $('suggestions-' + side).textContent = 'No matching identifier in the training vocabulary.';
+   $('details-' + side).textContent = `${result.latency_ms.toFixed(1)} ms · ${result.syntax_errors ? 'Incomplete syntax recovered' : 'Syntax context parsed'}`;
+   measured(side, result.model);
+  });
+  status('Suggestions ready. Click one to insert it.');
+ } catch(error) { if (requestVersion === version) { invalidate(); status(error.message, true); } }
+}
+function changed() { invalidate(); position(); clearTimeout(timer); if ($('auto').checked) timer = setTimeout(compare, 600); else status('Click Compare models to update suggestions.'); }
+code.addEventListener('input', changed);
+code.addEventListener('click', changed);
+code.addEventListener('keyup', event => { position(); if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) changed(); });
+code.addEventListener('keydown', event => {
+ if (event.ctrlKey && event.code === 'Space') { event.preventDefault(); compare(); }
+ if (event.key === 'Tab' && !event.shiftKey) { event.preventDefault(); if (options[0].length) insert(options[0][0]); else { code.setRangeText('    ', code.selectionStart, code.selectionEnd, 'end'); changed(); } }
+});
+$('compare').addEventListener('click', compare);
+for (const side of ['a','b']) $('model-' + side).addEventListener('change', () => { invalidate(); measured(side, $('model-' + side).value); compare(); });
+$('auto').addEventListener('change', () => { clearTimeout(timer); if ($('auto').checked) compare(); });
+$('open').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async event => {
+ const file = event.target.files[0]; if (!file) return;
+ if (file.size > 100000) { status('Choose a Python file smaller than 100 KB.', true); return; }
+ code.value = await file.text(); filename = file.name; $('filename').textContent = filename; code.focus(); code.selectionStart = code.selectionEnd = code.value.length; changed();
+});
+$('save').addEventListener('click', () => {
+ const url = URL.createObjectURL(new Blob([code.value], {type:'text/x-python'})); const link = document.createElement('a'); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+async function start() {
+ try {
+  const response = await fetch('/meta'); if (!response.ok) throw new Error('Could not load model information.'); meta = await response.json();
+  for (const [index, side] of ['a','b'].entries()) { for (const id of meta.models) { const option = document.createElement('option'); option.value = id; option.textContent = label(id); $('model-' + side).append(option); } $('model-' + side).value = meta.defaults[index]; }
+  for (const project of meta.projects) {
+   const item = document.createElement('div'); item.className = 'project'; const link = document.createElement('a'); link.href = project.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = project.repository;
+   const note = document.createElement('small'); note.textContent = `${project.split === 'train' ? 'Training' : 'Test'} · ${project.license}`; item.append(link, note); $('projects').append(item);
+  }
+  $('results').textContent = meta.results ? `Scores use the same ${meta.case_count} held-out completion positions. Editor defaults come from this comparison; they are descriptive results.` : 'No measured benchmark is available yet.';
+  code.selectionStart = code.selectionEnd = code.value.length; position(); await compare();
+ } catch(error) { status(error.message, true); }
+}
+start();
+</script>
+</body>
+</html>
