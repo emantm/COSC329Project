@@ -19,3 +19,8 @@
 .step p{font-size:16px;line-height:1.75}.mission-description{font-size:16px}.mission-pill{font-size:14px}.suggestion-instruction,.action-status,.hint-content p{font-size:14px}.custom-word-form label,.hint-button{font-size:14px}.custom-word-form input{font-size:14px}.word-button{font-size:14px}.test-row{font-size:14px}.test-row p{font-size:12px}.compare-panel summary,.model-select,.compare-model label,.compare-body>p{font-size:14px}.compare-words .word-button{font-size:13px}.code-preview,.code-input{font-size:13px}
 @media(max-width:480px){.mission-pill{font-size:12px}.step p{font-size:15px}.code-preview,.code-input{font-size:12.5px}.test-row{font-size:13px}.compare-body>.small-note{font-size:12px}}
 @media(pointer:coarse){.custom-word-form input,.code-input{font-size:16px}}
+
+/* Supplied CodeQuest artwork, shown without cropping or recolouring. */
+.site-header{height:116px}.brand-image{display:block;width:126px;height:auto;border-radius:8px}.hero-logo{height:auto;min-height:330px}.welcome-logo{display:block;width:100%;max-width:510px;height:auto;border-radius:14px;box-shadow:0 16px 35px -22px #0a22184d}
+@media(max-width:760px){.site-header{height:104px}.brand-image{width:112px}.hero-logo{height:auto;min-height:0;margin-top:0}.welcome-logo{max-width:460px}.welcome-hero{gap:30px}}
+@media(max-width:480px){.site-header{height:auto;min-height:100px;padding-block:12px;flex-wrap:nowrap;gap:15px}.site-header nav{width:auto;flex-direction:column;align-items:flex-end;gap:0}.site-header .text-button{font-size:13px}.brand-image{width:106px}.hero-logo{width:100%;overflow:visible}.welcome-logo{border-radius:10px}.welcome-hero{padding-top:25px;gap:25px}}

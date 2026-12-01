@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Small Python missions. A little help from your copilot. Learn by choosing a word, checking your code, and trying again.">
-<title>Code Quest · A little code. A little confidence.</title>
+<meta name="description" content="Complete five Python exercises using copilot suggestions, hints, and real code checks.">
+<title>Code Quest · Python exercises</title>
+<link rel="icon" type="image/png" href="/assets/codequest-logo.png">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 </head>
@@ -20,81 +21,74 @@
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v7m-4 0h8"/></symbol>
 </defs></svg>
 <header class="site-header shell">
- <a class="brand" href="#welcome" aria-label="Code Quest home"><span class="brand-mark"><svg class="icon"><use href="#i-code"/></svg></span><span>code<span class="brand-light">quest</span><span class="brand-dot">.</span></span></a>
- <nav aria-label="Main navigation"><button class="text-button" id="how-to-play">How to play</button><button class="text-button" id="about-button">About the project</button><span class="course-tag">COSC 329</span></nav>
+ <a class="brand" href="#welcome" aria-label="Code Quest home"><img class="brand-image" src="/assets/codequest-logo.png" alt="CodeQuest" width="1536" height="1024"></a>
+ <nav aria-label="Main navigation"><button class="text-button" id="how-to-play">Instructions</button><button class="text-button" id="about-button">About the project</button><span class="course-tag">COSC 329</span></nav>
 </header>
 <main>
 <section id="welcome-screen" class="shell welcome-screen" aria-labelledby="welcome-title">
  <div class="welcome-hero">
   <div class="hero-copy">
-   <div class="eyebrow"><span class="live-line"></span> YOUR NEXT CODING ADVENTURE</div>
-   <h1 id="welcome-title">A little code.<br>A little <span class="hero-accent">confidence.</span></h1>
-   <p class="hero-intro">Meet your mini-copilot. Tackle three small Python missions with helpful suggestions and instant feedback.</p>
-   <button class="button button-lime start-button" id="start-game" disabled><svg class="icon"><use href="#i-play"/></svg><span>Loading your missions…</span></button>
-   <p class="hero-footnote" id="welcome-progress">No setup inside the game. Start with one missing word.</p>
+   <div class="eyebrow"><span class="live-line"></span> PYTHON PRACTICE</div>
+   <h1 id="welcome-title">Complete the <span class="hero-accent">code.</span></h1>
+   <p class="hero-intro">Complete five Python functions. Choose a suggested word or type your own, then run the checks.</p>
+   <button class="button button-lime start-button" id="start-game" disabled><svg class="icon"><use href="#i-play"/></svg><span>Loading exercises…</span></button>
+   <p class="hero-footnote" id="welcome-progress">Five exercises. One missing keyword in each.</p>
    <p class="load-error" id="load-error" role="alert" hidden></p>
   </div>
-  <div class="hero-art" aria-label="Illustration of completing a missing Python keyword">
-   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-plus plus-one">+</span><span class="art-plus plus-two">+</span>
-   <div class="floating-label"><span class="mini-tick"><svg class="icon"><use href="#i-check"/></svg></span>Small steps. Real progress.</div>
-   <div class="sample-code-card">
-    <div class="sample-top"><span class="sample-lights"><i></i><i></i><i></i></span><span>your_first_win.py</span><svg class="icon"><use href="#i-code"/></svg></div>
-    <div class="sample-code"><div><span class="sample-number">1</span><span><b>def</b> win_percentage(wins, games):</span></div><div><span class="sample-number">2</span><span>    <b>if</b> games == <em>0</em>:</span></div><div><span class="sample-number">3</span><span>        <b>return</b> <em>0</em></span></div><div class="sample-focus"><span class="sample-number">4</span><span>    <strong>return</strong> wins / games * <em>100</em></span></div></div>
-    <div class="sample-bottom"><span><svg class="icon"><use href="#i-spark"/></svg> A word from your copilot</span><span class="illustration-tag">ILLUSTRATION</span></div>
-   </div>
-   <div class="word-sticker"><svg class="icon"><use href="#i-code"/></svg><span>One word.<br><strong>One step forward.</strong></span></div>
+  <div class="hero-art hero-logo">
+   <img class="welcome-logo" src="/assets/codequest-logo.png" alt="CodeQuest knight and shield logo" width="1536" height="1024" fetchpriority="high">
   </div>
  </div>
  <section id="how-it-works" class="how-section" aria-labelledby="how-title">
-  <div class="section-heading"><div><div class="eyebrow">YOU’VE GOT THIS</div><h2 id="how-title">Here’s how to play.</h2></div><p>You make the choices. Your copilot lends a hand.</p></div>
+  <div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h2 id="how-title">Before you start</h2></div><p>Each exercise has one missing Python keyword.</p></div>
   <div class="steps">
-   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-code"/></svg></div><h3>Find the missing word</h3><p>Each mission has a small Python function with one gap, marked <code>___</code>.</p></article>
-   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-spark"/></svg></div><h3>Give a suggestion a try</h3><p>Pick a word from your copilot or type your own. Suggestions can be wrong—that’s part of learning.</p></article>
-   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-check"/></svg></div><h3>Check, learn, repeat</h3><p>Check your code against real examples. Use a hint if you’re stuck, then try again.</p></article>
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-code"/></svg></div><h3>Read the function</h3><p>Look for the gap marked <code>___</code> and read the example output.</p></article>
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-spark"/></svg></div><h3>Choose a word</h3><p>Suggestions are guesses. Choose one or type your own word. Use a hint if you need one.</p></article>
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-check"/></svg></div><h3>Run the checks</h3><p>Run the Python checks. If a check fails, edit your answer and try again.</p></article>
   </div>
  </section>
- <div class="welcome-bottom"><span class="simple-badge">3 short missions</span><span>Python basics</span><span>Your progress stays in this browser</span></div>
+ <div class="welcome-bottom"><span class="simple-badge">5 exercises</span><span>Python basics</span><span>Your progress stays in this browser</span></div>
 </section>
 <section id="game-screen" class="shell game-screen" aria-labelledby="mission-title" hidden>
- <div class="game-topline"><div><div class="eyebrow">THE PRACTICE FIELD</div><p class="game-greeting">One word at a time. You’ve got this.</p></div><div class="progress-area"><span id="progress-label">0 of 3 missions complete</span><div id="progress-meter" class="progress-track" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress-fill"></div></div></div></div>
- <nav id="mission-nav" class="mission-nav" aria-label="Choose a mission"></nav>
+ <div class="game-topline"><div><div class="eyebrow">EXERCISES</div></div><div class="progress-area"><span id="progress-label">0 of 5 exercises complete</span><div id="progress-meter" class="progress-track" role="progressbar" aria-label="Exercise progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="progress-fill"></div></div></div></div>
+ <nav id="mission-nav" class="mission-nav" aria-label="Choose an exercise"></nav>
  <div class="game-layout">
   <section class="mission-main">
-   <div class="mission-heading"><span class="mission-category" id="mission-concept">Python basics</span><span class="mission-index" id="mission-index">MISSION 1 / 3</span></div>
+   <div class="mission-heading"><span class="mission-category" id="mission-concept">Python basics</span><span class="mission-index" id="mission-index">EXERCISE 1 / 5</span></div>
    <h1 id="mission-title" tabindex="-1"></h1><p id="mission-description" class="mission-description"></p>
    <div id="example-strip" class="example-strip" aria-label="Example input and expected output"></div>
    <div class="editor-card">
-    <div class="editor-topbar"><span><svg class="icon"><use href="#i-code"/></svg><span id="code-filename">mission.py</span></span><button id="toggle-editor" class="editor-action" aria-expanded="false" aria-controls="code-input">Edit code</button></div>
-    <pre id="code-preview" class="code-preview" aria-label="Mission Python code"></pre>
-    <label for="code-input" class="sr-only">Edit the mission Python code</label><textarea id="code-input" class="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" hidden></textarea>
-    <div class="editor-footer"><span id="editor-state">One word is missing</span><button id="reset-mission" class="editor-action"><svg class="icon"><use href="#i-reset"/></svg>Reset mission</button></div>
+    <div class="editor-topbar"><span><svg class="icon"><use href="#i-code"/></svg><span id="code-filename">exercise.py</span></span><button id="toggle-editor" class="editor-action" aria-expanded="false" aria-controls="code-input">Edit code</button></div>
+    <pre id="code-preview" class="code-preview" aria-label="Exercise Python code"></pre>
+    <label for="code-input" class="sr-only">Edit the exercise Python code</label><textarea id="code-input" class="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" hidden></textarea>
+    <div class="editor-footer"><span id="editor-state">One word is missing</span><button id="reset-mission" class="editor-action"><svg class="icon"><use href="#i-reset"/></svg>Reset exercise</button></div>
    </div>
    <section class="checks-section" aria-labelledby="checks-title">
-    <div class="checks-heading"><h2 id="checks-title">Does it work?</h2><span id="checks-summary" class="subtle">Your checks will appear here.</span></div>
-    <div id="test-results" class="test-results"><div class="checks-empty"><svg class="icon"><use href="#i-play"/></svg><p>Fill the gap, then check your code to see how it does.</p></div></div>
-    <div id="success-message" class="success-message" hidden><span class="success-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><h3>That’s a win.</h3><p id="mission-explanation"></p></div></div>
+    <div class="checks-heading"><h2 id="checks-title">Test results</h2><span id="checks-summary" class="subtle">Run checks to see the results.</span></div>
+    <div id="test-results" class="test-results"><div class="checks-empty"><svg class="icon"><use href="#i-play"/></svg><p>Choose a word, then select Check code.</p></div></div>
+    <div id="success-message" class="success-message" hidden><span class="success-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><h3>All checks passed</h3><p id="mission-explanation"></p></div></div>
    </section>
   </section>
   <aside class="coach-column" aria-label="Copilot help">
    <section class="coach-card">
-    <div class="coach-heading"><span class="copilot-mark"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Your copilot</h2><p>A little help with the next word.</p></div></div>
+    <div class="coach-heading"><span class="copilot-mark"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Copilot suggestions</h2><p>Suggested words for the gap.</p></div></div>
     <p id="suggestion-instruction" class="suggestion-instruction">Try one of these words, or add your own.</p>
     <div id="suggestions" class="suggestions" aria-label="Copilot word suggestions"></div>
-    <form id="custom-word-form" class="custom-word-form"><label for="custom-word">Have another word in mind?</label><div><input id="custom-word" name="word" placeholder="Type a Python word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button id="insert-word" class="button button-small" type="submit">Add</button></div></form>
+    <form id="custom-word-form" class="custom-word-form"><label for="custom-word">Or type your own word</label><div><input id="custom-word" name="word" placeholder="Type a Python word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button id="insert-word" class="button button-small" type="submit">Add</button></div></form>
     <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
-    <button class="button button-lime check-button" id="check-code" disabled><svg class="icon"><use href="#i-play"/></svg>Check my code</button>
-    <button class="button button-lime check-button" id="next-mission" hidden>Next mission</button>
-    <button id="hint-button" class="hint-button" aria-expanded="false" aria-controls="hint-content"><svg class="icon"><use href="#i-light"/></svg>I could use a hint</button>
-    <div id="hint-content" class="hint-content" hidden><span>HERE’S A NUDGE</span><p id="hint-text"></p></div>
+    <button class="button button-lime check-button" id="check-code" disabled><svg class="icon"><use href="#i-play"/></svg>Check code</button>
+    <button class="button button-lime check-button" id="next-mission" hidden>Next exercise</button>
+    <button id="hint-button" class="hint-button" aria-expanded="false" aria-controls="hint-content"><svg class="icon"><use href="#i-light"/></svg>Hint</button>
+    <div id="hint-content" class="hint-content" hidden><span>HINT</span><p id="hint-text"></p></div>
    </section>
-   <details class="compare-panel" id="compare-panel"><summary><svg class="icon"><use href="#i-sliders"/></svg>Compare the copilots<span class="chevron"></span></summary><div class="compare-body"><p>Two models look at the code before the gap. Try a different model to compare their guesses.</p><div class="compare-model"><label for="model-a">Copilot A</label><select id="model-a" class="model-select"></select><div id="compare-a" class="compare-words"></div></div><div class="compare-model"><label for="model-b">Copilot B</label><select id="model-b" class="model-select"></select><div id="compare-b" class="compare-words"></div></div><p class="small-note">Hints are written for each mission. Word suggestions come from the trained models.</p></div></details>
-   <p class="coach-note">Take your time. You can check your code as often as you like.</p>
+   <details class="compare-panel" id="compare-panel"><summary><svg class="icon"><use href="#i-sliders"/></svg>Compare models<span class="chevron"></span></summary><div class="compare-body"><p>Select two models to compare their suggestions.</p><div class="compare-model"><label for="model-a">Copilot A</label><select id="model-a" class="model-select"></select><div id="compare-a" class="compare-words"></div></div><div class="compare-model"><label for="model-b">Copilot B</label><select id="model-b" class="model-select"></select><div id="compare-b" class="compare-words"></div></div><p class="small-note">Suggestions come from trained models. Hints are written for each exercise.</p></div></details>
+
   </aside>
  </div>
 </section>
-<section id="finish-screen" class="shell finish-screen" aria-labelledby="finish-title" hidden><div class="finish-symbol"><svg class="icon"><use href="#i-cup"/></svg></div><div class="eyebrow">THREE MISSIONS. THREE SMALL WINS.</div><h1 id="finish-title" tabindex="-1">Look at you.<br>Writing Python.</h1><p>You practiced returning a value, repeating a step, and making a decision. Your copilot helped—you made it work.</p><div id="finish-missions" class="finish-missions"></div><div class="finish-actions"><button id="play-again" class="button button-lime">Play again</button><button id="review-missions" class="button button-outline">Revisit the missions</button></div></section>
+<section id="finish-screen" class="shell finish-screen" aria-labelledby="finish-title" hidden><div class="finish-symbol"><svg class="icon"><use href="#i-cup"/></svg></div><div class="eyebrow">5 EXERCISES COMPLETE</div><h1 id="finish-title" tabindex="-1">Exercises complete.</h1><p>You practiced five Python keywords. Revisit an exercise or start again.</p><div id="finish-missions" class="finish-missions"></div><div class="finish-actions"><button id="play-again" class="button button-lime">Start again</button><button id="review-missions" class="button button-outline">Revisit exercises</button></div></section>
 </main>
-<footer class="site-footer shell"><span>Built for little breakthroughs.</span><span>A COSC 329 mini-copilot experiment</span></footer>
-<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"><div class="about-header"><h2 id="about-title">The project behind the game</h2><button class="text-button" id="close-about">Close</button></div><div class="about-content"><p>Code Quest explores how small prediction models can help with Python code. The three missions are practice activities with written hints and real Python checks.</p><div class="research-summary"><div><strong>10</strong><span>sports code projects</span></div><div><strong>7 / 3</strong><span>training / test split</span></div><div><strong>21</strong><span>model configurations</span></div></div><details><summary>The dataset</summary><p class="small-note">Each project is fixed to a recorded revision. Seven projects train the models; three are held out for evaluation.</p><div id="project-list" class="project-list"></div></details><details><summary>Measured model results</summary><p class="small-note">These scores come from 300 held-out code positions, not the three game missions. Accuracy is an exact next-name match. Lower edit distance means a closer spelling.</p><div id="benchmark-results" class="benchmark-results"></div></details><p class="small-note">The game runs on this computer. Mission checks run only constrained Python functions, with time and input limits.</p></div></dialog>
+<footer class="site-footer shell"><span>Python practice</span><span>COSC 329 · Code completion models</span></footer>
+<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"><div class="about-header"><h2 id="about-title">About Code Quest</h2><button class="text-button" id="close-about">Close</button></div><div class="about-content"><p>Code Quest uses prediction models to suggest Python words. The five exercises have written hints and real Python checks.</p><div class="research-summary"><div><strong>10</strong><span>sports code projects</span></div><div><strong>7 / 3</strong><span>training / test split</span></div><div><strong>21</strong><span>model configurations</span></div></div><details><summary>The dataset</summary><p class="small-note">Each project is fixed to a recorded revision. Seven projects train the models; three are held out for evaluation.</p><div id="project-list" class="project-list"></div></details><details><summary>Measured model results</summary><p class="small-note">These scores come from 300 held-out code positions, not the five exercises. Accuracy is an exact next-name match. Lower edit distance means a closer spelling.</p><div id="benchmark-results" class="benchmark-results"></div></details><p class="small-note">The game runs on this computer. Exercise checks run only constrained Python functions, with time and input limits.</p></div></dialog>
 </body>
 </html>

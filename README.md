@@ -1,7 +1,7 @@
 # COSC 329 · Code Quest
 
-Code Quest is a small, interactive Python coding game powered by a mini-copilot.
-A welcome page explains the game before the first mission. Players fill one missing
+Code Quest is a Python code-completion game with five exercises and a mini-copilot.
+A welcome page explains the game before the first exercise. Players fill one missing
 word, check the code against real Python examples, and use hints when they need help.
 
 The research behind the game uses **exactly 10 distinct sports-related GitHub
@@ -27,39 +27,40 @@ python editor.py --open
 
 Open **http://127.0.0.1:8765/** if the browser does not open automatically. Keep the
 terminal running. Stop with Ctrl+C; use `--port 8766` if the port is already in use.
-The welcome page and mission checks work before model training. When model files
+The welcome page and exercise checks work before model training. When model files
 are missing, players can use the written hints, enter their own word, and check the
 code; model suggestions become available after the training steps below.
 
 On macOS, after installing the dependencies, double-click
 `Start Mini Copilot.command` to launch the game. Opening `index.html` directly does
-not start its Python services.
+not start its Python services. The header and welcome page use the supplied
+CodeQuest artwork in `assets/codequest-logo.png`.
 
 ## Play Code Quest
 
-1. Read the welcome page's three steps, then click **Start playing**.
+1. Read the welcome page's three steps, then click **Start exercises**.
 2. Find the gap marked `___`. Click a suggested word or type one under
-   **Have another word in mind?** and choose **Add**.
-3. Click **Check my code** to run five examples of the mission's function. Each
+   **Or type your own word** and choose **Add**.
+3. Click **Check code** to run five examples of the exercise's function. Each
    result shows what was expected and what the function returned.
-4. Use **I could use a hint**, try a different word, or choose **Edit code** to
-   adjust the function. **Reset mission** restores its starter code.
-5. After all five checks pass, continue with **Next mission**. Finishing all three
-   missions opens the completion page.
+4. Use **Hint**, try a different word, or choose **Edit code** to
+   adjust the function. **Reset exercise** restores its starter code.
+5. After all five checks pass, continue with **Next exercise**. Finishing all five
+   exercises opens the completion page.
 
-The three practice missions cover returning a win percentage, looping through team
-scores, and counting wins with a condition. Their starter code, hints, explanations,
-and test examples are authored teaching material in `copilot/missions.py`.
+The five exercises are **Win percentage**, **Total score**, **Count wins**,
+**Match points**, and **Bonus points**. They cover `return`, `for`, `if`, `else`,
+and `and`. Their starter code, hints, explanations, and test examples are authored teaching material in `copilot/missions.py`.
 
-Suggestions are genuine guesses from the selected models and can be wrong. The
+Suggestions are predictions from the selected models and can be wrong. The
 answer is not inserted into the prediction list. Written hints explicitly explain
 which keyword helps, so players can always progress using manual entry. Progress
-and edited mission code are stored in this browser when local storage is available.
+and edited exercise code are stored in this browser when local storage is available.
 
-**Compare the copilots** opens two model selectors without interrupting the game.
+**Compare models** opens two model selectors without interrupting the game.
 The recorded defaults are **AST** and **word n=6**; each selector includes all 21
 configurations. **About the project** contains the ten-source list and the saved
-model benchmark. Technical settings are optional for playing the missions.
+model benchmark. Technical settings are optional for playing the exercises.
 
 ## Train the copilot and reproduce its benchmark
 
@@ -80,8 +81,8 @@ held-out completion positions. Restarting the server loads the trained models.
 The initial source/dependency downloads require internet access. After that, the
 game, training, and evaluation work offline. No API keys, neural models, sports API
 access, or installation of the ten source libraries is needed. Corpus files are
-read as text and are never imported or executed. Only the player's short mission
-function is executed during a mission check, in the restricted child process
+read as text and are never imported or executed. Only the player's short exercise
+function is executed during an exercise check, in the restricted child process
 explained in REPORT.md.
 
 ## Dataset and measured results
@@ -97,7 +98,7 @@ edit distance was **5.483**; word n=6's was **5.890**. The 256-name candidate
 vocabulary covered **53.3%** of targets. These recorded measurements are unchanged
 by the game redesign.
 
-The **three authored game missions and their 15 functional checks are a separate
+The **five authored game exercises and their 25 functional checks are a separate
 teaching demonstration**. Passing them does not measure model accuracy or replace
 the 300-prompt benchmark. Hints and manual answers can help a player finish even
 when a model's guesses are wrong.
@@ -111,7 +112,7 @@ when a model's guesses are wrong.
 
 Model defaults were selected descriptively from the original test comparison.
 Their reported scores are not an independent estimate after selection. Re-running
-`copilot.evaluate` replaces benchmark outputs; playing missions does not.
+`copilot.evaluate` replaces benchmark outputs; playing exercises does not.
 
 ## Checks
 
@@ -119,8 +120,8 @@ Their reported scores are not an independent estimate after selection. Re-runnin
 python -m unittest discover -s tests -v
 ```
 
-The current local working tree passed **40 automated tests**, including model,
-dataset, HTTP, and mission-runner checks. Three corpus/model integration tests
+The current local working tree passed **42 automated tests**, including model,
+dataset, HTTP, and exercise-runner checks. Three corpus/model integration tests
 require the downloaded dataset and training artifacts; they are skipped when those
 inputs are absent. The remaining tests do not require a corpus download.
 

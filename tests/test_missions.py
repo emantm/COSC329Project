@@ -10,8 +10,10 @@ from copilot.missions import (MISSIONS, check_mission, get_mission, public_missi
 class MissionTests(unittest.TestCase):
     def test_public_missions_have_examples_but_no_runner_inputs(self):
         missions = public_missions()
-        self.assertEqual(len(missions), 3)
-        self.assertEqual(len({mission['id'] for mission in missions}), 3)
+        self.assertEqual(len(missions), 5)
+        self.assertEqual(len({mission['id'] for mission in missions}), 5)
+        self.assertEqual([mission['title'] for mission in missions],
+                         ['Win percentage', 'Total score', 'Count wins', 'Match points', 'Bonus points'])
         for mission in missions:
             self.assertEqual(mission['starter_code'].count('___'), 1)
             self.assertTrue(mission['examples'])
@@ -19,12 +21,31 @@ class MissionTests(unittest.TestCase):
             self.assertNotIn('arguments', mission)
 
     def test_every_intended_answer_passes_real_python_checks(self):
-        for mission, keyword in zip(MISSIONS, ('return', 'for', 'if')):
+        self.assertEqual(len(MISSIONS), 5)
+        for mission, keyword in zip(MISSIONS, ('return', 'for', 'if', 'else', 'and')):
             with self.subTest(mission=mission['id']):
                 result = check_mission(mission['id'], mission['starter_code'].replace('___', keyword))
                 self.assertTrue(result['passed'], result)
                 self.assertEqual(result['passed_count'], result['total'])
                 self.assertEqual(len(result['tests']), 5)
+                self.assertEqual(result['message'], 'All checks passed.')
+
+    def test_match_points_checks_both_branches_and_equality(self):
+        mission = get_mission('award-points')
+        code = mission['starter_code'].replace('___', 'else').replace('scored >= target', 'scored > target')
+        result = check_mission(mission['id'], code)
+        self.assertFalse(result['passed'])
+        self.assertFalse(result['tests'][1]['passed'])
+        self.assertEqual(result['tests'][1]['actual'], '0')
+        self.assertEqual(result['tests'][1]['expected'], '3')
+
+    def test_bonus_points_requires_both_conditions(self):
+        mission = get_mission('earns-bonus')
+        result = check_mission(mission['id'], mission['starter_code'].replace('___', 'or'))
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['passed_count'], 3)
+        self.assertFalse(result['tests'][2]['passed'])
+        self.assertFalse(result['tests'][3]['passed'])
 
     def test_wrong_return_value_fails_expected_outputs(self):
         mission = get_mission('win-percentage')

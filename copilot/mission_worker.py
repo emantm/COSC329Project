@@ -1,7 +1,7 @@
-"""Isolated worker for three small, curated function exercises.
+"""Isolated worker for five small, curated function exercises.
 
 This is a restricted teaching runner, not a general-purpose Python sandbox.
-Only the syntax required by the missions is accepted, with no calls, imports,
+Only the syntax required by the exercises is accepted, with no calls, imports,
 attributes, subscripts, or access to builtins. The parent imposes a wall timeout.
 """
 import ast
@@ -31,7 +31,7 @@ ALLOWED = {
 def validate(payload):
     code = payload['code']
     if not isinstance(code, str) or len(code) > 4000:
-        raise ValueError('Keep this short mission under 4,000 characters.')
+        raise ValueError('Keep this short exercise under 4,000 characters.')
     try:
         tree = ast.parse(code)
     except (SyntaxError, ValueError) as error:
@@ -40,9 +40,9 @@ def validate(payload):
         raise ValueError(f'Python could not read the code{location}. Check the keyword and indentation.') from None
     nodes = list(ast.walk(tree))
     if len(nodes) > 300:
-        raise ValueError('This mission needs only a few lines. Try a shorter version.')
+        raise ValueError('This exercise needs only a few lines. Try a shorter version.')
     if len(tree.body) != 1 or not isinstance(tree.body[0], ast.FunctionDef):
-        raise ValueError('Keep one function for this mission, with no code outside it.')
+        raise ValueError('Keep one function for this exercise, with no code outside it.')
     function = tree.body[0]
     if function.name != payload['function_name']:
         raise ValueError(f'Keep the function name {payload["function_name"]} so the checks can find it.')
@@ -50,27 +50,27 @@ def validate(payload):
     if ([a.arg for a in args.args] != payload['arguments'] or args.posonlyargs or
             args.kwonlyargs or args.defaults or args.kw_defaults or args.vararg or args.kwarg or
             function.decorator_list or function.returns or any(a.annotation for a in args.args)):
-        raise ValueError('Keep the original function name and inputs from the mission.')
+        raise ValueError('Keep the original function name and inputs from the exercise.')
     for node in nodes:
         if type(node) not in ALLOWED:
-            raise ValueError('Use the mission’s basic Python only: calculations, loops, conditions, and return. Imports and function calls are not needed.')
+            raise ValueError('Use the exercise’s basic Python only: calculations, loops, conditions, and return. Imports and function calls are not needed.')
         if isinstance(node, ast.FunctionDef) and node is not function:
-            raise ValueError('One function is enough for this mission.')
+            raise ValueError('One function is enough for this exercise.')
         if isinstance(node, ast.Name) and (node.id.startswith('_') or len(node.id) > 40):
-            raise ValueError('Use simple variable names for this mission.')
+            raise ValueError('Use simple variable names for this exercise.')
         if isinstance(node, ast.Constant):
             value = node.value
             if type(value) not in (int, float, str, bool, type(None)):
-                raise ValueError('Use ordinary numbers or short text in this mission.')
+                raise ValueError('Use ordinary numbers or short text in this exercise.')
             if isinstance(value, str) and len(value) > 64:
-                raise ValueError('This mission needs only short text values.')
+                raise ValueError('This exercise needs only short text values.')
             if isinstance(value, (int, float)) and (not math.isfinite(value) or abs(value) > 10000):
-                raise ValueError('Keep numbers between -10,000 and 10,000 for this mission.')
+                raise ValueError('Keep numbers between -10,000 and 10,000 for this exercise.')
         if isinstance(node, ast.For):
             if not isinstance(node.iter, ast.Name) or node.iter.id not in payload['arguments']:
                 raise ValueError('Loop directly over the list supplied to the function.')
             if any(isinstance(child, ast.For) for statement in node.body for child in ast.walk(statement)):
-                raise ValueError('This mission only needs one loop at a time.')
+                raise ValueError('This exercise only needs one loop at a time.')
     return tree
 
 
@@ -93,7 +93,7 @@ def display(value):
 def run(payload):
     tree = validate(payload)
     namespace = {'__builtins__': {}}
-    exec(compile(tree, '<mission>', 'exec'), namespace)
+    exec(compile(tree, '<exercise>', 'exec'), namespace)
     function = namespace[payload['function_name']]
     tests = []
     for label, arguments, expected in payload['tests']:

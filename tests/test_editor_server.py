@@ -43,11 +43,11 @@ class EditorTests(unittest.TestCase):
         headers, _ = request('GET', '/artifacts/models.pkl.gz')
         self.assertIn(b'404', headers)
 
-    def test_three_missions_and_welcome_are_available_without_models(self):
+    def test_five_exercises_and_welcome_are_available_without_models(self):
         headers, body = request('GET', '/missions', model_ready=False)
         self.assertIn(b'200', headers)
         missions = json.loads(body)['missions']
-        self.assertEqual(len(missions), 3)
+        self.assertEqual(len(missions), 5)
         self.assertTrue(all('tests' not in mission for mission in missions))
         headers, body = request('GET', '/', model_ready=False)
         self.assertIn(b'200', headers)
