@@ -1,16 +1,16 @@
-# COSC 329 · Sports Mini-Copilot
+# COSC 329 · Code Quest
 
-A small Python code-completion experiment using **exactly 10 distinct sports-related
-GitHub projects**: **7 training projects and 3 held-out test projects**. The assignment
-baseline is preserved in `baseline/Assignment-Copilot.zip`; its local HTTP server and
-testing approach are adapted into the code editor.
+Code Quest is a small, interactive Python coding game powered by a mini-copilot.
+A welcome page explains the game before the first mission. Players fill one missing
+word, check the code against real Python examples, and use hints when they need help.
 
-The project implements letter and word n-grams for **every n from 1 to 10**, add-one
-smoothing with suffix backoff, and one tolerant Tree-sitter syntax-context model.
-All **21 configurations** are evaluated on the same held-out identifier/keyword
-completion positions. The editor compares any two configurations side by side.
+The research behind the game uses **exactly 10 distinct sports-related GitHub
+projects**: **7 training projects and 3 held-out test projects**. It implements
+letter and word n-grams for **every n from 1 to 10**, add-one smoothing with suffix
+backoff, and one tolerant Tree-sitter syntax-context model. All **21 configurations**
+are available in the optional model comparison panel.
 
-## Setup and run
+## Open the game
 
 Use Python **3.9–3.12** and Git. These commands work on macOS/Linux; on Windows use
 `.venv\Scripts\activate` in place of the activation command.
@@ -22,59 +22,96 @@ git switch codex/sports-mini-copilot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python editor.py --open
+```
+
+Open **http://127.0.0.1:8765/** if the browser does not open automatically. Keep the
+terminal running. Stop with Ctrl+C; use `--port 8766` if the port is already in use.
+The welcome page and mission checks work before model training. When model files
+are missing, players can use the written hints, enter their own word, and check the
+code; model suggestions become available after the training steps below.
+
+On macOS, after installing the dependencies, double-click
+`Start Mini Copilot.command` to launch the game. Opening `index.html` directly does
+not start its Python services.
+
+## Play Code Quest
+
+1. Read the welcome page's three steps, then click **Start playing**.
+2. Find the gap marked `___`. Click a suggested word or type one under
+   **Have another word in mind?** and choose **Add**.
+3. Click **Check my code** to run five examples of the mission's function. Each
+   result shows what was expected and what the function returned.
+4. Use **I could use a hint**, try a different word, or choose **Edit code** to
+   adjust the function. **Reset mission** restores its starter code.
+5. After all five checks pass, continue with **Next mission**. Finishing all three
+   missions opens the completion page.
+
+The three practice missions cover returning a win percentage, looping through team
+scores, and counting wins with a condition. Their starter code, hints, explanations,
+and test examples are authored teaching material in `copilot/missions.py`.
+
+Suggestions are genuine guesses from the selected models and can be wrong. The
+answer is not inserted into the prediction list. Written hints explicitly explain
+which keyword helps, so players can always progress using manual entry. Progress
+and edited mission code are stored in this browser when local storage is available.
+
+**Compare the copilots** opens two model selectors without interrupting the game.
+The recorded defaults are **AST** and **word n=6**; each selector includes all 21
+configurations. **About the project** contains the ten-source list and the saved
+model benchmark. Technical settings are optional for playing the missions.
+
+## Train the copilot and reproduce its benchmark
+
+Stop the server, then run these commands with the virtual environment active:
+
+```sh
 python -m copilot.dataset
 python -m copilot.train
 python -m copilot.evaluate
 python editor.py --open
 ```
 
-Open **http://127.0.0.1:8765/** if the browser does not open automatically. Keep the
-terminal running. Stop with Ctrl+C; use `--port 8766` if necessary. On macOS, after
-setup and training, double-click `Start Mini Copilot.command` to open the editor.
-The HTML needs the Python server; opening it directly does not run the models.
+The dataset command downloads only the exact source files recorded in the lock and
+verifies their checksums. Training fits the models using only the seven training
+projects. Evaluation writes fresh results for all 21 configurations using the same
+held-out completion positions. Restarting the server loads the trained models.
 
-The initial download requires internet access. After the dataset and dependencies
-are downloaded, training, evaluation, and editing work offline. No API keys,
-neural models, sports API access, or installation of the ten source libraries is
-needed. Upstream code is read as text and is never imported or executed.
-
-## Use the editor
-
-1. Type Python or open a `.py` file. Put the cursor where you want a suggestion.
-2. Choose Model A and Model B, or keep the measured defaults: **AST** and **word n=6**.
-3. Click **Compare models**; suggestions also update while typing.
-4. Click a suggestion to insert the missing part of the identifier. Tab accepts
-   Model A's first suggestion; Ctrl+Space refreshes both models.
-5. Use **Save file** to download your edited code.
-
-Try typing `def score(team):` followed by an indented `ret`: both models can suggest
-`return`. The editor does not run code or promise correct Python programs. Suggested
-names come from the 256 most frequent training identifiers and keywords.
+The initial source/dependency downloads require internet access. After that, the
+game, training, and evaluation work offline. No API keys, neural models, sports API
+access, or installation of the ten source libraries is needed. Corpus files are
+read as text and are never imported or executed. Only the player's short mission
+function is executed during a mission check, in the restricted child process
+explained in REPORT.md.
 
 ## Dataset and measured results
 
-The source list, pinned source links, licenses, and split are in **[DATASET.md](DATASET.md)**.
-The machine-readable lock lists every selected file, immutable revision, SHA256,
-and Git blob hash. It contains exactly ten repositories, with 78 selected Python
-files: 56 for training and 22 for testing. This is a reproducible sample from ten
-projects, not an evaluation of all their source files.
+[DATASET.md](DATASET.md) lists the ten sources, fixed revisions, licenses, and split.
+The lock records every selected file, its source link, SHA256, and Git blob hash.
+The bounded sample contains 78 complete Python files: 56 for training and 22 for
+testing. It is a sample from ten projects, rather than all of their source code.
 
-The recorded run used **300 held-out prompts**, 100 per test project. **AST and word
-n=6 both achieved 48/300 exact matches (16%)**. AST's mean edit distance was **5.483**;
-word n=6's was **5.890**. Candidate coverage was **53.3%**, which limits attainable
-accuracy. These are measured small-corpus results, not general coding performance.
+The original benchmark contains **300 held-out completion prompts**, 100 per test
+project. **AST and word n=6 both achieved 48/300 exact matches (16%)**. AST's mean
+edit distance was **5.483**; word n=6's was **5.890**. The 256-name candidate
+vocabulary covered **53.3%** of targets. These recorded measurements are unchanged
+by the game redesign.
 
-- [All 21 results](results/RESULTS.md), [CSV](results/evaluation.csv), and [JSON](results/evaluation.json)
-- [Prompt positions and expected identifiers](results/cases.json)
-- [Every model's predictions](results/predictions.jsonl)
-- [Verification record](results/VERIFICATION.md) and [editor preview](results/editor-preview.png)
-- [Protocol, assignment coverage, and limitations](REPORT.md)
-- [Baseline inspection and attribution](baseline/README.md)
+The **three authored game missions and their 15 functional checks are a separate
+teaching demonstration**. Passing them does not measure model accuracy or replace
+the 300-prompt benchmark. Hints and manual answers can help a player finish even
+when a model's guesses are wrong.
 
-Re-running evaluation writes fresh results and timings. Editor defaults are selected
-descriptively from that comparison, so their scores are not an independent estimate
-after model selection. The held-out projects never contribute model counts or the
-candidate vocabulary.
+- [All 21 benchmark results](results/RESULTS.md), [CSV](results/evaluation.csv), and [JSON](results/evaluation.json)
+- [Benchmark prompt positions](results/cases.json) and [all 6,300 predictions](results/predictions.jsonl)
+- [Code Quest verification](results/CODE_QUEST_VERIFICATION.md), [welcome preview](results/code-quest-welcome.png), and [game preview](results/code-quest-game.png)
+- [Original experiment verification](results/VERIFICATION.md); its screenshot shows the earlier editor
+- [Protocol, implementation, and limitations](REPORT.md)
+- [Preserved baseline and attribution](baseline/README.md)
+
+Model defaults were selected descriptively from the original test comparison.
+Their reported scores are not an independent estimate after selection. Re-running
+`copilot.evaluate` replaces benchmark outputs; playing missions does not.
 
 ## Checks
 
@@ -82,11 +119,12 @@ candidate vocabulary.
 python -m unittest discover -s tests -v
 ```
 
-Unit tests run without downloading the corpus or training artifacts. The dataset
-command additionally validates downloads, licenses, split membership, and exact
-file/token-sequence duplicates across the split. Trained local model files live in
-`artifacts/`; corpus files live in `data/corpus/`. Both are excluded from Git and
-rebuilt using the commands above. Only load model artifacts you trained yourself.
+The current local working tree passed **40 automated tests**, including model,
+dataset, HTTP, and mission-runner checks. Three corpus/model integration tests
+require the downloaded dataset and training artifacts; they are skipped when those
+inputs are absent. The remaining tests do not require a corpus download.
 
-The GitHub workflow runs unit tests on Python 3.9 and 3.12. Local verification used
-Python 3.9.6; remote workflow outcomes are separate from those local checks.
+Corpus downloads live in `data/corpus/`; locally trained artifacts live in
+`artifacts/`. Both are excluded from Git and reconstructed using the commands above.
+Only load model artifacts you generated yourself. The GitHub workflow runs tests
+on Python 3.9 and 3.12; remote workflow outcomes are separate from local results.

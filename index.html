@@ -2,120 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sports Mini-Copilot</title>
-<style>
-:root{color-scheme:light;--paper:#f5f3ec;--ink:#222d28;--muted:#68756c;--line:#d8ddd3;--green:#1b563d;--white:#fffefa}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}button,select{font:inherit}button,select,a{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 13px;background:var(--white);color:var(--ink)}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #65a587;outline-offset:3px}.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}aside{padding:30px 23px;border-right:1px solid var(--line);background:#eeeee5}.brand{font-size:20px;letter-spacing:-.7px;font-weight:700}.brand span{color:var(--green)}.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted)}aside .eyebrow{margin:36px 0 15px}.split{display:flex;gap:8px;margin:15px 0 22px}.badge{font-size:11px;padding:3px 7px;border-radius:4px;background:#dde8dd;color:var(--green);white-space:nowrap}.badge.test{background:#ede4cc;color:#705922}.project{padding:11px 0;border-top:1px solid var(--line)}.project a{color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.project a:hover{text-decoration:underline}.project small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.side-note{font-size:12px;color:var(--muted);margin-top:28px}main{padding:34px 42px;max-width:1350px;width:100%;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}h1{font:normal 38px/1.15 Georgia,serif;letter-spacing:-1px;margin:8px 0 12px}h2{font-size:15px;margin:0}.intro{color:var(--muted);margin:0;max-width:670px}.status{min-height:24px;color:var(--muted);font-size:13px;margin:12px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:26px 0 10px}.actions{display:flex;gap:8px}.primary{background:var(--green);color:white;border-color:var(--green)}.auto{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.editor-wrap{border:1px solid #314b40;border-radius:10px;overflow:hidden;background:#142b23;box-shadow:0 8px 25px #263d2c0b}.filebar{background:#1d352b;color:#b9cbc0;padding:10px 16px;font:12px ui-monospace,monospace;border-bottom:1px solid #385044;display:flex;justify-content:space-between}textarea{display:block;width:100%;height:340px;resize:vertical;background:transparent;color:#e8f0e4;border:0;padding:20px 22px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;outline-offset:-4px!important}.models{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.model{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:185px}.model-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.model-head span{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}select{max-width:190px;border:1px solid var(--line);border-radius:5px;padding:6px;background:white;color:var(--ink)}.suggestions{display:flex;gap:7px;flex-wrap:wrap;min-height:45px;margin:18px 0 10px}.suggestion{font:14px ui-monospace,monospace;background:#edf4ec;color:var(--green);max-width:100%;overflow-wrap:anywhere}.details{font-size:11px;color:var(--muted);margin:8px 0 0}.help{display:flex;justify-content:space-between;gap:20px;margin-top:23px;color:var(--muted);font-size:12px}.help p{margin:0;max-width:530px}.results{margin-top:25px;font-size:12px;color:var(--muted)}.error{color:#a3392f}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:11px}kbd{padding:2px 5px;background:#e5e8df;border-radius:3px;font-size:11px}
-@media(max-width:1000px){.app{grid-template-columns:220px 1fr}aside{padding:25px 15px}main{padding:28px 22px}.model-head{align-items:flex-start;flex-direction:column}}@media(max-width:700px){.app{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}aside .eyebrow,#projects,.side-note{display:none}.split{margin:10px 0 0}main{padding:24px 16px}h1{font-size:32px}.models{grid-template-columns:1fr}.model-head{flex-direction:row;align-items:center}header,.toolbar,.help{align-items:flex-start;flex-direction:column}textarea{height:300px}.actions{flex-wrap:wrap}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Small Python missions. A little help from your copilot. Learn by choosing a word, checking your code, and trying again.">
+<title>Code Quest · A little code. A little confidence.</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
 </head>
 <body>
-<div class="app">
-<aside>
- <div class="brand">Sports <span>Mini-Copilot</span></div>
- <div class="split"><span class="badge">7 training projects</span><span class="badge test">3 test projects</span></div>
- <div class="eyebrow">The 10 source projects</div>
- <nav id="projects" aria-label="Dataset source projects"></nav>
- <p class="side-note">Exact revisions and licenses are recorded in the dataset lock. Test projects contribute no training counts.</p>
-</aside>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v7m-4 0h8"/></symbol>
+</defs></svg>
+<header class="site-header shell">
+ <a class="brand" href="#welcome" aria-label="Code Quest home"><span class="brand-mark"><svg class="icon"><use href="#i-code"/></svg></span><span>code<span class="brand-light">quest</span><span class="brand-dot">.</span></span></a>
+ <nav aria-label="Main navigation"><button class="text-button" id="how-to-play">How to play</button><button class="text-button" id="about-button">About the project</button><span class="course-tag">COSC 329</span></nav>
+</header>
 <main>
- <header><div><div class="eyebrow">COSC 329 · Code completion</div><h1>A little help with the next word.</h1><p class="intro">Write Python. Compare two small models trained on sports code, then click a suggestion to insert it at your cursor.</p></div></header>
- <div class="toolbar"><div class="actions"><button id="open">Open Python file</button><button id="save">Save file</button><button id="compare" class="primary">Compare models</button></div><label class="auto"><input type="checkbox" id="auto" checked> Update while typing</label></div>
- <input type="file" id="file" accept=".py,text/x-python" hidden>
- <div class="editor-wrap"><div class="filebar"><span id="filename">sports_demo.py</span><span id="cursor">Line 1</span></div><textarea id="code" aria-label="Python code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">def win_percentage(wins, games):
-    if games == 0:
-        return 0
-    return wins / games
-
-team_scores = [92, 105, 88]
-for score in team_scores:
-    </textarea></div>
- <div id="status" class="status" role="status" aria-live="polite">Loading models…</div>
- <div class="models">
- <section class="model"><div class="model-head"><span>MODEL A</span><select id="model-a" aria-label="Model A"></select></div><div class="suggestions" id="suggestions-a"></div><p class="details" id="details-a"></p><p class="details" id="metric-a"></p></section>
- <section class="model"><div class="model-head"><span>MODEL B</span><select id="model-b" aria-label="Model B"></select></div><div class="suggestions" id="suggestions-b"></div><p class="details" id="details-b"></p><p class="details" id="metric-b"></p></section>
+<section id="welcome-screen" class="shell welcome-screen" aria-labelledby="welcome-title">
+ <div class="welcome-hero">
+  <div class="hero-copy">
+   <div class="eyebrow"><span class="live-line"></span> YOUR NEXT CODING ADVENTURE</div>
+   <h1 id="welcome-title">A little code.<br>A little <span class="hero-accent">confidence.</span></h1>
+   <p class="hero-intro">Meet your mini-copilot. Tackle three small Python missions with helpful suggestions and instant feedback.</p>
+   <button class="button button-lime start-button" id="start-game" disabled><svg class="icon"><use href="#i-play"/></svg><span>Loading your missions…</span></button>
+   <p class="hero-footnote" id="welcome-progress">No setup inside the game. Start with one missing word.</p>
+   <p class="load-error" id="load-error" role="alert" hidden></p>
+  </div>
+  <div class="hero-art" aria-label="Illustration of completing a missing Python keyword">
+   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-plus plus-one">+</span><span class="art-plus plus-two">+</span>
+   <div class="floating-label"><span class="mini-tick"><svg class="icon"><use href="#i-check"/></svg></span>Small steps. Real progress.</div>
+   <div class="sample-code-card">
+    <div class="sample-top"><span class="sample-lights"><i></i><i></i><i></i></span><span>your_first_win.py</span><svg class="icon"><use href="#i-code"/></svg></div>
+    <div class="sample-code"><div><span class="sample-number">1</span><span><b>def</b> win_percentage(wins, games):</span></div><div><span class="sample-number">2</span><span>    <b>if</b> games == <em>0</em>:</span></div><div><span class="sample-number">3</span><span>        <b>return</b> <em>0</em></span></div><div class="sample-focus"><span class="sample-number">4</span><span>    <strong>return</strong> wins / games * <em>100</em></span></div></div>
+    <div class="sample-bottom"><span><svg class="icon"><use href="#i-spark"/></svg> A word from your copilot</span><span class="illustration-tag">ILLUSTRATION</span></div>
+   </div>
+   <div class="word-sticker"><svg class="icon"><use href="#i-code"/></svg><span>One word.<br><strong>One step forward.</strong></span></div>
+  </div>
  </div>
- <div class="help"><p><kbd>Tab</kbd> inserts Model A’s first suggestion. <kbd>Ctrl</kbd> + <kbd>Space</kbd> compares both models. Suggestions complete identifiers and Python keywords.</p><p>Source code stays on this computer. Your code is never executed.</p></div>
- <p class="results" id="results"></p>
- <footer>10 letter n-grams · 10 word n-grams · 1 tolerant syntax model. This is a small statistical autocomplete experiment.</footer>
+ <section id="how-it-works" class="how-section" aria-labelledby="how-title">
+  <div class="section-heading"><div><div class="eyebrow">YOU’VE GOT THIS</div><h2 id="how-title">Here’s how to play.</h2></div><p>You make the choices. Your copilot lends a hand.</p></div>
+  <div class="steps">
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-code"/></svg></div><h3>Find the missing word</h3><p>Each mission has a small Python function with one gap, marked <code>___</code>.</p></article>
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-spark"/></svg></div><h3>Give a suggestion a try</h3><p>Pick a word from your copilot or type your own. Suggestions can be wrong—that’s part of learning.</p></article>
+   <article class="step"><div class="step-symbol"><svg class="icon"><use href="#i-check"/></svg></div><h3>Check, learn, repeat</h3><p>Check your code against real examples. Use a hint if you’re stuck, then try again.</p></article>
+  </div>
+ </section>
+ <div class="welcome-bottom"><span class="simple-badge">3 short missions</span><span>Python basics</span><span>Your progress stays in this browser</span></div>
+</section>
+<section id="game-screen" class="shell game-screen" aria-labelledby="mission-title" hidden>
+ <div class="game-topline"><div><div class="eyebrow">THE PRACTICE FIELD</div><p class="game-greeting">One word at a time. You’ve got this.</p></div><div class="progress-area"><span id="progress-label">0 of 3 missions complete</span><div id="progress-meter" class="progress-track" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress-fill"></div></div></div></div>
+ <nav id="mission-nav" class="mission-nav" aria-label="Choose a mission"></nav>
+ <div class="game-layout">
+  <section class="mission-main">
+   <div class="mission-heading"><span class="mission-category" id="mission-concept">Python basics</span><span class="mission-index" id="mission-index">MISSION 1 / 3</span></div>
+   <h1 id="mission-title" tabindex="-1"></h1><p id="mission-description" class="mission-description"></p>
+   <div id="example-strip" class="example-strip" aria-label="Example input and expected output"></div>
+   <div class="editor-card">
+    <div class="editor-topbar"><span><svg class="icon"><use href="#i-code"/></svg><span id="code-filename">mission.py</span></span><button id="toggle-editor" class="editor-action" aria-expanded="false" aria-controls="code-input">Edit code</button></div>
+    <pre id="code-preview" class="code-preview" aria-label="Mission Python code"></pre>
+    <label for="code-input" class="sr-only">Edit the mission Python code</label><textarea id="code-input" class="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" hidden></textarea>
+    <div class="editor-footer"><span id="editor-state">One word is missing</span><button id="reset-mission" class="editor-action"><svg class="icon"><use href="#i-reset"/></svg>Reset mission</button></div>
+   </div>
+   <section class="checks-section" aria-labelledby="checks-title">
+    <div class="checks-heading"><h2 id="checks-title">Does it work?</h2><span id="checks-summary" class="subtle">Your checks will appear here.</span></div>
+    <div id="test-results" class="test-results"><div class="checks-empty"><svg class="icon"><use href="#i-play"/></svg><p>Fill the gap, then check your code to see how it does.</p></div></div>
+    <div id="success-message" class="success-message" hidden><span class="success-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><h3>That’s a win.</h3><p id="mission-explanation"></p></div></div>
+   </section>
+  </section>
+  <aside class="coach-column" aria-label="Copilot help">
+   <section class="coach-card">
+    <div class="coach-heading"><span class="copilot-mark"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Your copilot</h2><p>A little help with the next word.</p></div></div>
+    <p id="suggestion-instruction" class="suggestion-instruction">Try one of these words, or add your own.</p>
+    <div id="suggestions" class="suggestions" aria-label="Copilot word suggestions"></div>
+    <form id="custom-word-form" class="custom-word-form"><label for="custom-word">Have another word in mind?</label><div><input id="custom-word" name="word" placeholder="Type a Python word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button id="insert-word" class="button button-small" type="submit">Add</button></div></form>
+    <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
+    <button class="button button-lime check-button" id="check-code" disabled><svg class="icon"><use href="#i-play"/></svg>Check my code</button>
+    <button class="button button-lime check-button" id="next-mission" hidden>Next mission</button>
+    <button id="hint-button" class="hint-button" aria-expanded="false" aria-controls="hint-content"><svg class="icon"><use href="#i-light"/></svg>I could use a hint</button>
+    <div id="hint-content" class="hint-content" hidden><span>HERE’S A NUDGE</span><p id="hint-text"></p></div>
+   </section>
+   <details class="compare-panel" id="compare-panel"><summary><svg class="icon"><use href="#i-sliders"/></svg>Compare the copilots<span class="chevron"></span></summary><div class="compare-body"><p>Two models look at the code before the gap. Try a different model to compare their guesses.</p><div class="compare-model"><label for="model-a">Copilot A</label><select id="model-a" class="model-select"></select><div id="compare-a" class="compare-words"></div></div><div class="compare-model"><label for="model-b">Copilot B</label><select id="model-b" class="model-select"></select><div id="compare-b" class="compare-words"></div></div><p class="small-note">Hints are written for each mission. Word suggestions come from the trained models.</p></div></details>
+   <p class="coach-note">Take your time. You can check your code as often as you like.</p>
+  </aside>
+ </div>
+</section>
+<section id="finish-screen" class="shell finish-screen" aria-labelledby="finish-title" hidden><div class="finish-symbol"><svg class="icon"><use href="#i-cup"/></svg></div><div class="eyebrow">THREE MISSIONS. THREE SMALL WINS.</div><h1 id="finish-title" tabindex="-1">Look at you.<br>Writing Python.</h1><p>You practiced returning a value, repeating a step, and making a decision. Your copilot helped—you made it work.</p><div id="finish-missions" class="finish-missions"></div><div class="finish-actions"><button id="play-again" class="button button-lime">Play again</button><button id="review-missions" class="button button-outline">Revisit the missions</button></div></section>
 </main>
-</div>
-<script>
-'use strict';
-const $ = id => document.getElementById(id);
-const code = $('code');
-let meta, timer, version = 0, options = [[], []], renderedSource = '', renderedCursor = -1, renderedFragment = '', filename = 'sports_demo.py';
-const label = id => id === 'ast' ? 'AST · syntax context' : `${id.startsWith('letter') ? 'Letter' : 'Word'} · n = ${id.split('-')[1]}`;
-function status(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
-function position() { const prefix = code.value.slice(0, code.selectionStart); $('cursor').textContent = `Line ${prefix.split('\n').length} · Column ${prefix.length - prefix.lastIndexOf('\n')}`; }
-function invalidate() { version++; options = [[], []]; for (const side of ['a','b']) $('suggestions-' + side).replaceChildren(); }
-function insert(word) {
- if (code.value !== renderedSource || code.selectionStart !== renderedCursor || code.selectionEnd !== renderedCursor) { status('The cursor moved. Compare models again before inserting.'); return; }
- code.setRangeText(word.slice(renderedFragment.length), code.selectionStart, code.selectionStart, 'end');
- code.focus(); changed();
-}
-function measured(side, id) {
- const row = meta?.results?.find(r => r.model === id);
- $('metric-' + side).textContent = row ? `Held-out accuracy ${(row.accuracy * 100).toFixed(1)}% · mean edit distance ${row.mean_edit_distance.toFixed(2)}` : 'Run the evaluation to see measured results.';
-}
-async function compare() {
- if (!meta) return;
- const requestVersion = ++version, source = code.value, cursor = code.selectionStart;
- const models = [$('model-a').value, $('model-b').value];
- status('Comparing models…');
- try {
-  const response = await fetch('/complete', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({source:source.slice(0,cursor),models})});
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'The models could not complete this request.');
-  if (requestVersion !== version || source !== code.value || cursor !== code.selectionStart) return;
-  renderedSource = source; renderedCursor = cursor; renderedFragment = data.results[0]?.fragment || '';
-  data.results.forEach((result, index) => {
-   const side = index === 0 ? 'a' : 'b'; options[index] = result.predictions;
-   $('suggestions-' + side).replaceChildren();
-   for (const word of result.predictions) {
-    const button = document.createElement('button'); button.className = 'suggestion'; button.textContent = word; button.addEventListener('click', () => insert(word)); $('suggestions-' + side).append(button);
-   }
-   if (!result.predictions.length) $('suggestions-' + side).textContent = 'No matching identifier in the training vocabulary.';
-   $('details-' + side).textContent = `${result.latency_ms.toFixed(1)} ms · ${result.syntax_errors ? 'Incomplete syntax recovered' : 'Syntax context parsed'}`;
-   measured(side, result.model);
-  });
-  status('Suggestions ready. Click one to insert it.');
- } catch(error) { if (requestVersion === version) { invalidate(); status(error.message, true); } }
-}
-function changed() { invalidate(); position(); clearTimeout(timer); if ($('auto').checked) timer = setTimeout(compare, 600); else status('Click Compare models to update suggestions.'); }
-code.addEventListener('input', changed);
-code.addEventListener('click', changed);
-code.addEventListener('keyup', event => { position(); if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) changed(); });
-code.addEventListener('keydown', event => {
- if (event.ctrlKey && event.code === 'Space') { event.preventDefault(); compare(); }
- if (event.key === 'Tab' && !event.shiftKey) { event.preventDefault(); if (options[0].length) insert(options[0][0]); else { code.setRangeText('    ', code.selectionStart, code.selectionEnd, 'end'); changed(); } }
-});
-$('compare').addEventListener('click', compare);
-for (const side of ['a','b']) $('model-' + side).addEventListener('change', () => { invalidate(); measured(side, $('model-' + side).value); compare(); });
-$('auto').addEventListener('change', () => { clearTimeout(timer); if ($('auto').checked) compare(); });
-$('open').addEventListener('click', () => $('file').click());
-$('file').addEventListener('change', async event => {
- const file = event.target.files[0]; if (!file) return;
- if (file.size > 100000) { status('Choose a Python file smaller than 100 KB.', true); return; }
- code.value = await file.text(); filename = file.name; $('filename').textContent = filename; code.focus(); code.selectionStart = code.selectionEnd = code.value.length; changed();
-});
-$('save').addEventListener('click', () => {
- const url = URL.createObjectURL(new Blob([code.value], {type:'text/x-python'})); const link = document.createElement('a'); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-async function start() {
- try {
-  const response = await fetch('/meta'); if (!response.ok) throw new Error('Could not load model information.'); meta = await response.json();
-  for (const [index, side] of ['a','b'].entries()) { for (const id of meta.models) { const option = document.createElement('option'); option.value = id; option.textContent = label(id); $('model-' + side).append(option); } $('model-' + side).value = meta.defaults[index]; }
-  for (const project of meta.projects) {
-   const item = document.createElement('div'); item.className = 'project'; const link = document.createElement('a'); link.href = project.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = project.repository;
-   const note = document.createElement('small'); note.textContent = `${project.split === 'train' ? 'Training' : 'Test'} · ${project.license}`; item.append(link, note); $('projects').append(item);
-  }
-  $('results').textContent = meta.results ? `Scores use the same ${meta.case_count} held-out completion positions. Editor defaults come from this comparison; they are descriptive results.` : 'No measured benchmark is available yet.';
-  code.selectionStart = code.selectionEnd = code.value.length; position(); await compare();
- } catch(error) { status(error.message, true); }
-}
-start();
-</script>
+<footer class="site-footer shell"><span>Built for little breakthroughs.</span><span>A COSC 329 mini-copilot experiment</span></footer>
+<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"><div class="about-header"><h2 id="about-title">The project behind the game</h2><button class="text-button" id="close-about">Close</button></div><div class="about-content"><p>Code Quest explores how small prediction models can help with Python code. The three missions are practice activities with written hints and real Python checks.</p><div class="research-summary"><div><strong>10</strong><span>sports code projects</span></div><div><strong>7 / 3</strong><span>training / test split</span></div><div><strong>21</strong><span>model configurations</span></div></div><details><summary>The dataset</summary><p class="small-note">Each project is fixed to a recorded revision. Seven projects train the models; three are held out for evaluation.</p><div id="project-list" class="project-list"></div></details><details><summary>Measured model results</summary><p class="small-note">These scores come from 300 held-out code positions, not the three game missions. Accuracy is an exact next-name match. Lower edit distance means a closer spelling.</p><div id="benchmark-results" class="benchmark-results"></div></details><p class="small-note">The game runs on this computer. Mission checks run only constrained Python functions, with time and input limits.</p></div></dialog>
 </body>
 </html>

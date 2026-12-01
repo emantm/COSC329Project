@@ -1,8 +1,7 @@
-"""Local completion editor; adapted from the supplied Assignment Copilot server."""
+"""Serve Code Quest and the sports-code prediction models locally."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-from pathlib import Path
 import threading
 from urllib.parse import urlsplit
 import webbrowser
@@ -10,14 +9,18 @@ import webbrowser
 from copilot.dataset import ROOT, load_lock
 from copilot.predict import MODEL_IDS, complete
 from copilot.train import load_models
+from copilot.missions import check_mission, public_missions, suggestion_prefix
 
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
           '/index.html': ('index.html', 'text/html; charset=utf-8'),
-          '/editor.html': ('index.html', 'text/html; charset=utf-8')}
+          '/editor.html': ('index.html', 'text/html; charset=utf-8'),
+          '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
+          '/styles.css': ('styles.css', 'text/css; charset=utf-8')}
 
 
-def metadata():
+def metadata(model_ready=True):
     result = {'models': MODEL_IDS, 'defaults': ['word-5', 'ast'],
+              'model_ready': model_ready,
               'projects': [{k: p[k] for k in ('repository', 'url', 'topic', 'split', 'license')}
                            for p in load_lock()['projects']]}
     path = ROOT / 'results/evaluation.json'
@@ -47,7 +50,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == '/meta':
-            self.respond(metadata())
+            self.respond(metadata(self.server.bundle is not None))
+            return
+        if path == '/missions':
+            self.respond({'missions': public_missions()})
             return
         asset = ASSETS.get(path)
         if not asset:
@@ -56,10 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.respond((ROOT / asset[0]).read_bytes(), asset[1])
         except FileNotFoundError:
-            self.send_error(503, 'Missing index.html')
+            self.send_error(503, 'Missing app asset')
 
     def do_POST(self):
-        if urlsplit(self.path).path != '/complete':
+        path = urlsplit(self.path).path
+        if path not in ('/complete', '/suggest', '/check'):
             self.send_error(404)
             return
         origin = self.headers.get('Origin')
@@ -75,21 +82,31 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError('Expected a JSON object')
-            source, models = data.get('source'), data.get('models')
-            if not isinstance(source, str) or len(source) > 100000:
-                raise ValueError('Source must be text, at most 100000 characters')
-            if not isinstance(models, list) or len(models) != 2 or any(m not in MODEL_IDS for m in models):
-                raise ValueError('Choose two known models')
+            if path == '/check':
+                result = check_mission(data.get('mission_id'), data.get('code'))
+            else:
+                if path == '/suggest':
+                    source = suggestion_prefix(data.get('mission_id'), data.get('code'))
+                else:
+                    source = data.get('source')
+                    if not isinstance(source, str) or len(source) > 100000:
+                        raise ValueError('Source must be text, at most 100000 characters')
+                models = data.get('models')
+                if not isinstance(models, list) or len(models) != 2 or any(m not in MODEL_IDS for m in models):
+                    raise ValueError('Choose two known models')
         except (ValueError, TypeError, UnicodeDecodeError) as error:
             self.respond({'error': str(error)}, status=400)
             return
+        if path == '/check':
+            self.respond(result)
+            return
         if self.server.bundle is None:
-            self.respond({'error': 'Train the models first: python -m copilot.train'}, status=503)
+            self.respond({'error': 'The copilot models are not trained yet. Run python -m copilot.train, then restart Code Quest.'}, status=503)
             return
         # A parser instance is shared; serialize inference in the threaded server.
         with self.server.inference_lock:
             results = [complete(self.server.bundle, model, source) for model in models]
-        self.respond({'results': results})
+        self.respond({'results': results, **({'placeholder': '___'} if path == '/suggest' else {})})
 
     def log_message(self, *args):
         pass
@@ -105,14 +122,17 @@ def main():
     try:
         bundle = load_models()
     except (FileNotFoundError, ValueError) as error:
-        cli.exit(1, f'{error}\nRun python -m copilot.dataset and python -m copilot.train first.\n')
+        bundle = None
+        print(f'Copilot suggestions are unavailable: {error}\n'
+              'The welcome page and mission checks still work. '
+              'Run python -m copilot.dataset and python -m copilot.train, then restart.', flush=True)
     try:
         server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     except OSError as error:
         cli.exit(1, f'Could not start editor: {error}. Try --port 8766.\n')
     server.bundle, server.inference_lock = bundle, threading.Lock()
     url = f'http://127.0.0.1:{server.server_address[1]}/'
-    print(f'Sports Mini-Copilot: {url}\nKeep this terminal open. Ctrl+C stops it.', flush=True)
+    print(f'Code Quest: {url}\nKeep this terminal open. Ctrl+C stops it.', flush=True)
     if args.open:
         webbrowser.open(url)
     try:
