@@ -39,9 +39,10 @@ not start its Python services.
 
 1. Read the welcome page's three steps, then click **Start exercises**.
 2. Find the gap marked `___`. Click a suggested word or type one under
-   **Or type your own word** and choose **Add**.
-3. Click **Check code** to run five examples of the exercise's function. Each
-   result shows what was expected and what the function returned.
+   **Or type your own word**. Clicking the gap focuses that answer box.
+3. Click **Check code** to apply the word you typed and run five examples of the
+   exercise's function. **Add** is optional if you only want to preview the word
+   in the code first. Each result shows the expected and actual output.
 4. Use **Hint**, try a different word, or choose **Edit code** to
    adjust the function. You can replace a saved word after reloading or revisiting
    an exercise. **Reset exercise** restores its starter code.
@@ -124,6 +125,11 @@ The current local working tree passed **44 automated tests**, including model,
 dataset, HTTP, and exercise-runner checks. Three corpus/model integration tests
 require the downloaded dataset and training artifacts; they are skipped when those
 inputs are absent. The remaining tests do not require a corpus download.
+
+For optional browser regression checks, start the server with trained models and
+run `node tools/test_answer_entry.cjs http://127.0.0.1:8765` using a development
+installation of Playwright. The script header documents optional module/browser
+paths. Playwright is not required to play the game.
 
 Corpus downloads live in `data/corpus/`; locally trained artifacts live in
 `artifacts/`. Both are excluded from Git and reconstructed using the commands above.

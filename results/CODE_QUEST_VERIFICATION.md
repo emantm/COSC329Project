@@ -61,3 +61,14 @@ reload, after revisiting an exercise, and after editing only the keyword. Recove
 requires the exact starter-code prefix and suffix, so custom function-body edits
 are preserved. All five corrected functions passed their 25 checks in the browser.
 `code-quest-retry.png` shows a corrected first exercise.
+
+Answer-entry regression: previously, typing a new word and selecting Check code
+without Add could resubmit the previous source. Check code now applies pending
+answer text before capturing the code to submit. Gap clicks focus the answer box,
+while Edit code remains the explicit way to change the full function.
+
+The portable browser regression in `tools/test_answer_entry.cjs` passed nine groups
+of checks, including all five direct typed answers (25/25 function checks), replacing
+an earlier incorrect word, invalid input without stale submission, reset, explicit
+Add/Enter, full editing, preserved custom bodies, and delayed-check invalidation.
+`code-quest-answer-entry.png` shows a passing direct-entry answer.
