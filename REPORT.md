@@ -40,8 +40,9 @@ function, a visible gap, example input/output, and a small set of syntax-filtere
 suggestions ranked by two trained prediction models. A manual-word field and the optional Edit code
 view allow the player to try another answer. A hint explicitly teaches the relevant
 keyword. Successful checks unlock the next step and the final completion screen.
-Exercise code and completed-exercise markers are saved in browser-local storage when
-available; these markers represent local practice progress, not benchmark scores.
+Exercise code and completed-exercise markers stay in memory for the current page
+session. Refreshing starts a fresh demo; old browser saves are cleared. These
+markers represent practice progress, not benchmark scores.
 
 The five authored exercises practice `return` in a win-percentage calculation,
 `for` while adding team scores, `if` while counting wins, `else` while assigning

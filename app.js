@@ -2,7 +2,8 @@
 (() => {
 const $ = id => document.getElementById(id);
 const screens = ['welcome-screen', 'game-screen', 'finish-screen'];
-const STORAGE_KEY = 'codequest-progress-v1';
+// Keep demo progress in memory and discard saves from earlier versions.
+try { localStorage.removeItem('codequest-progress-v1'); } catch {}
 const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], gamePredictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
 let page = 'welcome';
 const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-' + name); svg.append(use); return svg; };
@@ -31,20 +32,6 @@ async function api(path, data) {
  if (!response.ok) throw new Error(payload.error || payload.message || 'Something went wrong. Please try again.');
  return payload;
 }
-function save() {
- try { localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,current:mission()?.id,completed:[...state.completed],codes:state.codes})); } catch {}
- updateProgress();
-}
-function load() {
- try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if (saved?.version !== 1) return;
-  const ids = state.missions.map(m => m.id);
-  state.completed = new Set(Array.isArray(saved.completed) ? saved.completed.filter(id => ids.includes(id)) : []);
-  for (const id of ids) if (typeof saved.codes?.[id] === 'string' && saved.codes[id].length <= 4000) state.codes[id] = saved.codes[id];
-  const current = ids.indexOf(saved.current); if (current >= 0) state.current = current;
- } catch {}
-}
 function showScreen(name) {
  page = name; screens.forEach(id => $(id).hidden = id !== name + '-screen');
  document.title = name === 'game' ? 'Code Quest · ' + mission().title : 'Code Quest · Python exercises';
@@ -58,7 +45,7 @@ function updateProgress() {
  $('progress-meter').setAttribute('aria-valuemax',total);
  const start = $('start-game').querySelector('span');
  start.textContent = count === total && total ? 'Start again' : count > 0 || Object.keys(state.codes).length ? 'Continue' : 'Start exercises';
- $('welcome-progress').textContent = count > 0 ? count + ' of ' + total + ' exercises complete. Your progress is saved here.' : total + ' exercises. One missing keyword in each.';
+ $('welcome-progress').textContent = count > 0 ? count + ' of ' + total + ' exercises complete. Refresh to start again.' : total + ' exercises. One missing keyword in each.';
  const nav = $('mission-nav'); nav.replaceChildren();
  state.missions.forEach((m,index) => {
   const button = document.createElement('button'); button.className = 'mission-pill'; button.type = 'button';
@@ -105,7 +92,7 @@ function focusAnswer() {
 }
 function answerChanged() {
  state.checkRequest++; state.checking = false; state.completed.delete(mission().id);
- clearResult(); renderCode(); save();
+ clearResult(); renderCode(); updateProgress();
  const word = $('custom-word').value.trim();
  status(word && isWord(word) ? 'Check code will use “' + word + '”.' : word ? 'Use one Python word, such as a keyword or a name.' : 'Type a word or choose a suggestion.');
 }
@@ -125,7 +112,7 @@ function clearResult() {
 function edited(source) {
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source;
  $('custom-word').value = '';
- state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); save();
+ state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); updateProgress();
  status(source.includes('___') ? 'Choose a suggestion, type a word, or open a hint.' : 'Code updated. Run the checks to test it.');
  if (source.includes('___')) requestSuggestions(); else { state.predictions = []; state.gamePredictions = []; renderSuggestions(); }
 }
@@ -153,7 +140,7 @@ async function requestSuggestions() {
   const {index,word} = state.lastInsertion;
   if (prompt.slice(index,index + word.length) === word) prompt = prompt.slice(0,index) + '___' + prompt.slice(index + word.length);
  }
- if (prompt.split('___').length !== 2) { $('suggestion-instruction').textContent = source.includes('___') ? 'Keep one gap to ask your copilots for a word.' : 'Your saved code is ready to check.'; return; }
+ if (prompt.split('___').length !== 2) { $('suggestion-instruction').textContent = source.includes('___') ? 'Keep one gap to ask your copilots for a word.' : 'Your code is ready to check.'; return; }
  if (state.meta?.model_ready === false) { $('suggestion-instruction').textContent = 'The copilot hasn’t been set up yet.'; status('You can type a word, use a hint, and check your code.'); return; }
  $('suggestion-instruction').textContent = 'Your copilots are looking at the code…';
  try {
@@ -174,7 +161,7 @@ function insert(word) {
  if (index < 0 && previous && source.slice(previous.index,previous.index + previous.word.length) === previous.word) { index = previous.index; length = previous.word.length; }
  if (index < 0) { status('Use Edit code or Reset exercise to try another word.',true); return false; }
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source.slice(0,index) + word + source.slice(index + length); state.lastInsertion = {index,word};
- state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); $('custom-word').value = ''; clearResult(); renderCode(); save();
+ state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); $('custom-word').value = ''; clearResult(); renderCode(); updateProgress();
  status('Added “' + word + '”. Check the code.');
  $('suggestion-instruction').textContent = 'Want to try another word? You can change your choice.';
  return true;
@@ -189,8 +176,8 @@ function selectMission(index) {
  $('custom-word').value = ''; $('example-strip').replaceChildren();
  const example = current.examples?.[0];
  if (example) { const label = document.createElement('span'); label.textContent = 'For example'; const input = document.createElement('code'); input.textContent = example.input; const expected = document.createElement('span'); expected.className = 'example-output'; expected.textContent = 'returns ' + example.expected; $('example-strip').append(label,input,expected); }
- clearResult(); renderCode(); save(); showScreen('game');
- status(code().includes('___') ? 'Choose a word to fill the gap.' : 'Your saved code is ready to check.');
+ clearResult(); renderCode(); updateProgress(); showScreen('game');
+ status(code().includes('___') ? 'Choose a word to fill the gap.' : 'Your code is ready to check.');
  requestSuggestions();
  $('mission-title').focus({preventScroll:true});
 }
@@ -210,7 +197,7 @@ function displayResult(result) {
   state.completed.add(mission().id); $('success-message').hidden = false; $('mission-explanation').textContent = mission().explanation;
   $('check-code').hidden = true; $('next-mission').hidden = false;
   $('next-mission').textContent = state.completed.size === state.missions.length ? 'Finish exercises' : 'Next exercise';
-  status('All checks passed.'); save();
+  status('All checks passed.'); updateProgress();
  } else { status(result.message || 'A check failed. Try a hint or a different word.',true); }
 }
 async function checkCode() {
@@ -231,7 +218,7 @@ function finish() {
  $('finish-missions').replaceChildren(); state.missions.forEach(m => {const badge = document.createElement('span'); badge.className = 'finish-mission'; badge.append(icon('check'),document.createTextNode(m.title)); $('finish-missions').append(badge);});
  location.hash = 'finish'; showScreen('finish'); $('finish-title').focus({preventScroll:true});
 }
-function restart() { state.completed.clear(); state.codes = {}; state.current = 0; save(); location.hash = 'play'; selectMission(0); }
+function restart() { state.completed.clear(); state.codes = {}; state.current = 0; updateProgress(); location.hash = 'play'; selectMission(0); }
 function showAbout() { $('about-dialog').showModal(); }
 function buildAbout() {
  for (const project of state.meta.projects || []) { const row = document.createElement('div'); row.className = 'project-row'; const a = document.createElement('a'); a.href = project.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = project.repository; const split = document.createElement('span'); split.textContent = (project.split === 'train' ? 'Training' : 'Test') + ' · ' + project.license; row.append(a,split); $('project-list').append(row); }
@@ -262,7 +249,7 @@ async function init() {
   const [meta,data] = await Promise.all([api('/meta'),api('/missions')]); state.meta = meta; state.missions = data.missions;
   if (!state.missions.length) throw new Error('No exercises are available yet.');
   for (const [index,side] of ['a','b'].entries()) { for (const id of meta.models) { const option = document.createElement('option'); option.value = id; option.textContent = label(id); $('model-' + side).append(option); } $('model-' + side).value = meta.defaults[index]; }
-  load(); updateProgress(); buildAbout(); $('start-game').disabled = false;
+  updateProgress(); buildAbout(); $('start-game').disabled = false;
   if (location.hash === '#play') selectMission(state.current); else if (location.hash === '#finish' && state.completed.size === state.missions.length) finish();
  } catch(error) { $('start-game').querySelector('span').textContent = 'Exercises unavailable'; $('load-error').hidden = false; $('load-error').textContent = error.message + ' Keep the Python server running and refresh this page.'; }
 }

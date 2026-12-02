@@ -109,3 +109,19 @@ expanded comparison panel fit widths of 320, 375, and 390 pixels without page ov
 `suggestion-flow-results.json` records the new browser run, and
 `code-quest-suggestions.png` shows the last exercise with all five checks passed.
 The original benchmark files were not regenerated or modified.
+
+## Demo progress reset
+
+Progress now stays only in the current page's memory. Startup removes the exact
+legacy `codequest-progress-v1` key; exercise code, completion flags, and current
+exercise are neither loaded from nor written to browser storage. Refresh starts
+with exercise 1, zero completed exercises, and the original five starter functions.
+Navigation between exercises retains progress during the open page's session.
+
+A focused browser check seeded an old completed save and custom code, verified
+automatic cleanup while preserving an unrelated storage entry, completed the first
+exercise, navigated away and back, and refreshed. All five starters were restored,
+the progress count was zero, and no progress key was recreated in local or session
+storage. The complete `test_suggestion_flow.cjs` browser run also passed again:
+all five exercises completed, all 21 model options worked, and no browser runtime
+errors were observed. This frontend change did not rerun or modify the benchmark.

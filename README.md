@@ -44,8 +44,8 @@ not start its Python services.
    exercise's function. **Add** is optional if you only want to preview the word
    in the code first. Each result shows the expected and actual output.
 4. Use **Hint**, try a different word, or choose **Edit code** to
-   adjust the function. You can replace a saved word after reloading or revisiting
-   an exercise. **Reset exercise** restores its starter code.
+   adjust the function. You can replace a word when revisiting an exercise during
+   the current session. **Reset exercise** restores its starter code.
 5. After all five checks pass, continue with **Next exercise**. Finishing all five
    exercises opens the completion page.
 
@@ -58,8 +58,10 @@ that form valid Python in the displayed function and use its defined variables.
 This filter reads the whole visible function but does not run the exercise tests
 or insert the expected answer. For example, both `and` and `or` fit the Bonus
 points statement; running the checks shows which produces the required result.
-Written hints explain the relevant keyword. Progress and edited code are stored
-in this browser when local storage is available.
+Written hints explain the relevant keyword. Progress and edited code last only
+while the page is open. Refreshing starts a fresh demo with zero completed
+exercises and the original starter code. Old progress from earlier builds is
+cleared automatically; no exercise progress is written to browser storage.
 
 **Compare models** opens two model selectors without interrupting the game.
 It displays each model's raw, unfiltered predictions as text for comparison.
