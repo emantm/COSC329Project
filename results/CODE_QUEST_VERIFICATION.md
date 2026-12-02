@@ -1,0 +1,55 @@
+# Code Quest verification · December 1, 2026
+
+The working tree passed **42 automated tests** after the game pivot. This includes
+the original model/data tests, exercise API tests, and the restricted Python runner.
+Three corpus/model integration tests require local downloads and training artifacts;
+they are skipped when those inputs are absent.
+
+Verified behavior:
+
+- All five intended exercise functions execute real Python and pass their five
+  predefined checks: 25 functional examples in total.
+- A wrong return value fails the appropriate checks; the zero-game case exposes
+  division by zero when its guard is removed.
+- Match-points checks cover both branches and equality at the threshold. Bonus
+  checks fail when `or` is used in place of the required `and`.
+- Unfilled gaps and Python syntax errors produce concise feedback.
+- Imports, arbitrary calls, attribute access, while loops, changed signatures,
+  top-level effects, unknown exercises, and oversized input are rejected.
+- The parent timeout handles a worker that takes too long.
+- Unicode comments are accepted without truncating the worker request.
+- Exercise suggestions use the same code prefix for both real prediction models,
+  with no future suffix supplied and no correct keyword inserted into predictions.
+- The welcome route, exercise list, and Python checks remain available when model
+  artifacts are missing; suggestion requests explain that state.
+
+Python compilation and whitespace checks passed for the backend files. The command
+for the complete local suite is:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The five authored exercises and their 25 examples are teaching/functional checks.
+They do **not** replace the original 300-prompt held-out benchmark. The saved model
+results, prompt list, and 6,300 prediction records were not changed by this pivot.
+
+Browser verification used a separate headless Chromium context against the local
+Python service. The current five-exercise flow verified all 25 checks through the
+interface, a wrong answer followed by a correction, hints, real model suggestions,
+all 21 comparison options, five completion badges, and restart to a fresh first
+exercise. Earlier regression checks also covered saved progress, edits clearing
+passed checks, model changes preserving functional results, and delayed responses.
+
+The welcome copy and instructions use plain language. The former promotional
+phrases were checked as absent from the rendered page and title. Welcome and game
+layouts fit 320, 375, 390, and 1365 pixels without horizontal page overflow. No
+browser runtime errors were observed in the exercised flows.
+
+The header uses the original text wordmark and code icon. The welcome page shows
+the code-completion illustration. The supplied knight image is retained as an
+unused source asset; it is not displayed in the interface or used for the tab icon.
+The five exercises and direct instruction copy are unchanged.
+
+The current screenshots are `code-quest-welcome.png` and `code-quest-game.png`.
+The older `VERIFICATION.md` and `editor-preview.png` describe the pre-pivot editor.

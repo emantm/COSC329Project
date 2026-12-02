@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "lock_sha256": "082a4083f67a5493682d2feb2b70008fe824ee1e6d0def98f763fff5f66de9e8",
+  "training_projects": [
+    "andrewRowlinson/mplsoccer",
+    "coreyjs/nhl-api-py",
+    "jldbc/pybaseball",
+    "ML-KULeuven/socceraction",
+    "PySport/kloppy",
+    "swar/nba_api",
+    "theOehrly/Fast-F1"
+  ],
+  "statistics": {
+    "train": {
+      "projects": 7,
+      "files": 56,
+      "bytes": 308228
+    },
+    "test": {
+      "projects": 3,
+      "files": 22,
+      "bytes": 208971
+    }
+  },
+  "candidate_limit": 256,
+  "training_seconds": 7.32765025,
+  "ast_training_examples": 3380
+}

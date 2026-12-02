@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:1216",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 1216,
+    "target": "seasons"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8769",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8769,
+    "target": "def"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1171",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1171,
+    "target": "is"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:712",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 712,
+    "target": "seasons"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:9162",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 9162,
+    "target": "str"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:840",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 840,
+    "target": "seasons"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:3682",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 3682,
+    "target": "else"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4486",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4486,
+    "target": "print"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8333",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8333,
+    "target": "glob"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1731",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1731,
+    "target": "self"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6810",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6810,
+    "target": "if"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:205",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 205,
+    "target": "DataFrame"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:1281",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 1281,
+    "target": "or"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1136",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1136,
+    "target": "True"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6477",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6477,
+    "target": "get_config"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:50",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 50,
+    "target": "from"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:3399",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 3399,
+    "target": "cache_mode"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6701",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6701,
+    "target": "key"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2666",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2666,
+    "target": "int"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8572",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8572,
+    "target": "else"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:2207",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 2207,
+    "target": "cache_dir"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:1949",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 1949,
+    "target": "Field"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6922",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6922,
+    "target": "exists"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:3028",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 3028,
+    "target": "int"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:7312",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 7312,
+    "target": "stem"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:1192",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 1192,
+    "target": "True"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:1213",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 1213,
+    "target": "in"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:3901",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 3901,
+    "target": "_get_file_path"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:2240",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 2240,
+    "target": "default_factory"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:5480",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 5480,
+    "target": "_memory_cache"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:5887",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 5887,
+    "target": "def"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1554",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1554,
+    "target": "def"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:5315",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 5315,
+    "target": "None"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8497",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8497,
+    "target": "st_size"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:7033",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 7033,
+    "target": "for"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2634",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2634,
+    "target": "self"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1609",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1609,
+    "target": "return"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:193",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 193,
+    "target": "None"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:1164",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 1164,
+    "target": "get_current_season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:120",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 120,
+    "target": "get_current_season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4752",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4752,
+    "target": "bool"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:232",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 232,
+    "target": "pl"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:5828",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 5828,
+    "target": "print"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:7048",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 7048,
+    "target": "in"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1677",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1677,
+    "target": "how"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:954",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 954,
+    "target": "list"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6642",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6642,
+    "target": "self"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_trades.py:112",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_trades.py",
+    "offset": 112,
+    "target": "pl"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:36",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 36,
+    "target": "polars"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1074",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1074,
+    "target": "pathlib"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2692",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2692,
+    "target": "DataFrame"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:89",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 89,
+    "target": "from"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1683",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1683,
+    "target": "season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2128",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2128,
+    "target": "hashlib"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:5201",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 5201,
+    "target": "value"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1040",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1040,
+    "target": "seasons"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:5143",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 5143,
+    "target": "if"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4686",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4686,
+    "target": "self"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1624",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1624,
+    "target": "downloader"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1778",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1778,
+    "target": "downloader"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2468",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2468,
+    "target": "get_config"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2660",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2660,
+    "target": "str"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1749",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1749,
+    "target": "kwargs"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4107",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4107,
+    "target": "st_mtime"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:5799",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 5799,
+    "target": "verbose"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8323",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8323,
+    "target": "cache_dir"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:971",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 971,
+    "target": "current_roster_year"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1769",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1769,
+    "target": "float"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:197",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 197,
+    "target": "list"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1203",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1203,
+    "target": "int"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_trades.py:587",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_trades.py",
+    "offset": 587,
+    "target": "df"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:191",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 191,
+    "target": "int"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:1157",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 1157,
+    "target": "in"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:944",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 944,
+    "target": "seasons"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1716",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1716,
+    "target": "_get_cache_key"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:7216",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 7216,
+    "target": "for"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4711",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4711,
+    "target": "DataFrame"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_teams.py:41",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_teams.py",
+    "offset": 41,
+    "target": "as"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:7104",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 7104,
+    "target": "cache_file"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6763",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6763,
+    "target": "key"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:1644",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 1644,
+    "target": "self"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:5372",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 5372,
+    "target": "kwargs"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4268",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4268,
+    "target": "else"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1078",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1078,
+    "target": "get_current_season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:74",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 74,
+    "target": "get_downloader"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:3506",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 3506,
+    "target": "cached_item"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:4744",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 4744,
+    "target": "float"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:5216",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 5216,
+    "target": "else"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:720",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 720,
+    "target": "is"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:229",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 229,
+    "target": "pydantic_settings"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:3251",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 3251,
+    "target": "None"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:8141",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 8141,
+    "target": "_memory_cache"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_injuries.py:979",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_injuries.py",
+    "offset": 979,
+    "target": "get_current_season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:5101",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 5101,
+    "target": "for"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_participation.py:1130",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_participation.py",
+    "offset": 1130,
+    "target": "get_current_season"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:2640",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 2640,
+    "target": "url"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/config.py:939",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/config.py",
+    "offset": 939,
+    "target": "BaseSettings"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_players.py:859",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_players.py",
+    "offset": 859,
+    "target": "df"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/cache.py:6539",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/cache.py",
+    "offset": 6539,
+    "target": "is"
+  },
+  {
+    "id": "nflverse/nflreadpy/src/nflreadpy/load_rosters.py:36",
+    "repository": "nflverse/nflreadpy",
+    "path": "src/nflreadpy/load_rosters.py",
+    "offset": 36,
+    "target": "polars"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:13740",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 13740,
+    "target": "TEAMNAME_REPLACEMENTS"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:2361",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 2361,
+    "target": "date"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:9613",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 9613,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:7994",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 7994,
+    "target": "season_data"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:13152",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 13152,
+    "target": "TEAMNAME_REPLACEMENTS"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:171",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 171,
+    "target": "import"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:904",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 904,
+    "target": "lkey"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:12174",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 12174,
+    "target": "subbed_out"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:9174",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 9174,
+    "target": "round"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:13512",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 13512,
+    "target": "items"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/_config.py:2136",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/_config.py",
+    "offset": 2136,
+    "target": "logging"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:7961",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 7961,
+    "target": "and"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:43",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 43,
+    "target": "re"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/_config.py:2853",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/_config.py",
+    "offset": 2853,
+    "target": "else"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:3996",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 3996,
+    "target": "in"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/_config.py:42",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/_config.py",
+    "offset": 42,
+    "target": "logging"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:4131",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 4131,
+    "target": "current_season"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:618",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 618,
+    "target": "date_format"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:15970",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 15970,
+    "target": "iterator"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12822",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12822,
+    "target": "filepath"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:16281",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 16281,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:3458",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 3458,
+    "target": "join"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:3103",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 3103,
+    "target": "leagues"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:6191",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 6191,
+    "target": "sort_index"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:3026",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 3026,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:1979",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 1979,
+    "target": "def"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:4667",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 4667,
+    "target": "x"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:8370",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 8370,
+    "target": "not"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:7579",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 7579,
+    "target": "read_seasons"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12890",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12890,
+    "target": "parse"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:8725",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 8725,
+    "target": "if"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:7567",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 7567,
+    "target": "else"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:5874",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 5874,
+    "target": "len"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:3936",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 3936,
+    "target": "pipe"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:1227",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 1227,
+    "target": "else"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:4386",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 4386,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:4436",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 4436,
+    "target": "read_versions"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:6735",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 6735,
+    "target": "get"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:3585",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 3585,
+    "target": "urlmask"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:10026",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 10026,
+    "target": "df"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:2001",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 2001,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:6928",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 6928,
+    "target": "match"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:3335",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 3335,
+    "target": "lambda"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:11729",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 11729,
+    "target": "map"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:11163",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 11163,
+    "target": "isinstance"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:17894",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 17894,
+    "target": "pipe"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:11438",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 11438,
+    "target": "if"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:2342",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 2342,
+    "target": "NOCACHE"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:5158",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 5158,
+    "target": "tree"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:2297",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 2297,
+    "target": "str"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:6457",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 6457,
+    "target": "else"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:3992",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 3992,
+    "target": "lkey"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12276",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12276,
+    "target": "for"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12213",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12213,
+    "target": "product"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:2941",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 2941,
+    "target": "no_cache"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:4608",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 4608,
+    "target": "leagues"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12808",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12808,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:8940",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 8940,
+    "target": "iterator"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:342",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 342,
+    "target": "NOCACHE"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:2393",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 2393,
+    "target": "str"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:3325",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 3325,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:3878",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 3878,
+    "target": "x"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:179",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 179,
+    "target": "timezone"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:3417",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 3417,
+    "target": "filepath"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:3180",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 3180,
+    "target": "no_store"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:2344",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 2344,
+    "target": "str"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:16572",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 16572,
+    "target": "tree"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:4014",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 4014,
+    "target": "set_index"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:2335",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 2335,
+    "target": "bool"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:5555",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 5555,
+    "target": "_parse_csv"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:221",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 221,
+    "target": "html"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:12795",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 12795,
+    "target": "None"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:6236",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 6236,
+    "target": "DataFrame"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:5589",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 5589,
+    "target": "pipe"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:2681",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 2681,
+    "target": "seasons"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/_config.py:2186",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/_config.py",
+    "offset": 2186,
+    "target": "captureWarnings"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:11094",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 11094,
+    "target": "e"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/_config.py:89",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/_config.py",
+    "offset": 89,
+    "target": "sys"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:1902",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 1902,
+    "target": "None"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:7347",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 7347,
+    "target": "cols"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:2272",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 2272,
+    "target": "self"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12115",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12115,
+    "target": "leagues"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:9555",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 9555,
+    "target": "_match"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:2650",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 2650,
+    "target": "DataFrame"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:6109",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 6109,
+    "target": "is"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:3319",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 3319,
+    "target": "def"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:9559",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 9559,
+    "target": "range"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:2542",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 2542,
+    "target": "proxy"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:4051",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 4051,
+    "target": "read_team_history"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:4886",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 4886,
+    "target": "replace"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:7244",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 7244,
+    "target": "data"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:12708",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 12708,
+    "target": "league_id"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:7984",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 7984,
+    "target": "replace"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:7901",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 7901,
+    "target": "reader1"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/clubelo.py:2098",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/clubelo.py",
+    "offset": 2098,
+    "target": "NOCACHE"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:9629",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 9629,
+    "target": "filemask"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofascore.py:8342",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofascore.py",
+    "offset": 8342,
+    "target": "no_cache"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/match_history.py:4086",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/match_history.py",
+    "offset": 4086,
+    "target": "url"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/sofifa.py:2424",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/sofifa.py",
+    "offset": 2424,
+    "target": "str"
+  },
+  {
+    "id": "probberechts/soccerdata/soccerdata/espn.py:5178",
+    "repository": "probberechts/soccerdata",
+    "path": "soccerdata/espn.py",
+    "offset": 5178,
+    "target": "x"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:14094",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 14094,
+    "target": "change"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:15900",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 15900,
+    "target": "dataframe_extended"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:7877",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 7877,
+    "target": "_result"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:12300",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 12300,
+    "target": "personal_fouls"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:16102",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 16102,
+    "target": "_games"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15178",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15178,
+    "target": "SCHEDULE_URL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:15417",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 15417,
+    "target": "property"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:5923",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 5923,
+    "target": "continue"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:640",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 640,
+    "target": "class"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:4678",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 4678,
+    "target": "team"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:13002",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 13002,
+    "target": "_true_shooting_percentage"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:9910",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 9910,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:17059",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 17059,
+    "target": "date"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:8811",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 8811,
+    "target": "_losses"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:58",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 58,
+    "target": "from"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15010",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15010,
+    "target": "SCHEDULE_URL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/ncaab_utils.py:4043",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/ncaab_utils.py",
+    "offset": 4043,
+    "target": "in"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15410",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15410,
+    "target": "game"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:10032",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 10032,
+    "target": "day"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:3392",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 3392,
+    "target": "None"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:9645",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 9645,
+    "target": "hour"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:19810",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 19810,
+    "target": "_add_games_to_schedule"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:10099",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 10099,
+    "target": "return"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:15382",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 15382,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:15339",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 15339,
+    "target": "__init__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:15940",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 15940,
+    "target": "not"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15039",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15039,
+    "target": "lower"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:5762",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 5762,
+    "target": "return"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:1076",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 1076,
+    "target": "_date"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/constants.py:16468",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/constants.py",
+    "offset": 16468,
+    "target": "PLAYER_URL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:1580",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 1580,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:15207",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 15207,
+    "target": "game"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:6837",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 6837,
+    "target": "sorted"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:7666",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 7666,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:3353",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 3353,
+    "target": "_assists"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:17015",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 17015,
+    "target": "and"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:8218",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 8218,
+    "target": "def"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:11763",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 11763,
+    "target": "__str__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:17164",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 17164,
+    "target": "ValueError"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:8122",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 8122,
+    "target": "NEUTRAL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/ncaab_utils.py:1221",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/ncaab_utils.py",
+    "offset": 1221,
+    "target": "utils"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:6414",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 6414,
+    "target": "field_stats"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15484",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15484,
+    "target": "def"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:9330",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 9330,
+    "target": "date"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:11220",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 11220,
+    "target": "team"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:2791",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 2791,
+    "target": "except"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:6562",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 6562,
+    "target": "return"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:15792",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 15792,
+    "target": "property"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/ncaab_utils.py:3192",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/ncaab_utils.py",
+    "offset": 3192,
+    "target": "and"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:4642",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 4642,
+    "target": "dataframe"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/ncaab_utils.py:3921",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/ncaab_utils.py",
+    "offset": 3921,
+    "target": "adv_teams_list"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:15621",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 15621,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:15026",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 15026,
+    "target": "abbreviation"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:5160",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 5160,
+    "target": "int"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:5195",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 5195,
+    "target": "date"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:7995",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 7995,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:15636",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 15636,
+    "target": "keys"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/ncaab_utils.py:3783",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/ncaab_utils.py",
+    "offset": 3783,
+    "target": "year"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:4784",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 4784,
+    "target": "except"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:9101",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 9101,
+    "target": "None"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:12822",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 12822,
+    "target": "_games"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:119",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 119,
+    "target": "constants"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:87",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 87,
+    "target": "import"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:3887",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 3887,
+    "target": "RANKINGS_URL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:3232",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 3232,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:12231",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 12231,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:5562",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 5562,
+    "target": "def"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:12704",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 12704,
+    "target": "CFP_RANKINGS_URL"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:16436",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 16436,
+    "target": "None"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:7020",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 7020,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:4737",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 4737,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:13566",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 13566,
+    "target": "int"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:7462",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 7462,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:1926",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 1926,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:15599",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 15599,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:6022",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 6022,
+    "target": "if"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:2999",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 2999,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:8156",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 8156,
+    "target": "lower"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:19606",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 19606,
+    "target": "except"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:5893",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 5893,
+    "target": "field"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:8226",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 8226,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:13773",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 13773,
+    "target": "__len__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:3446",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 3446,
+    "target": "_parse_game_data"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:5575",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 5575,
+    "target": "for"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:16358",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 16358,
+    "target": "__iter__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:13875",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 13875,
+    "target": "abbreviation"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:11485",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 11485,
+    "target": "def"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:2791",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 2791,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:5959",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 5959,
+    "target": "__dict__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:9179",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 9179,
+    "target": "time"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:1888",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 1888,
+    "target": "__str__"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:9494",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 9494,
+    "target": "year"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:7310",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 7310,
+    "target": "property"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/rankings.py:12930",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/rankings.py",
+    "offset": 12930,
+    "target": "str"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:5789",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 5789,
+    "target": "def"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:320",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 320,
+    "target": "LOSS"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaaf/schedule.py:8407",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaaf/schedule.py",
+    "offset": 8407,
+    "target": "_rank"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/ncaab/player.py:3908",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/ncaab/player.py",
+    "offset": 3908,
+    "target": "_steal_percentage"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/fb/schedule.py:10491",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/fb/schedule.py",
+    "offset": 10491,
+    "target": "self"
+  },
+  {
+    "id": "roclark/sportsipy/sportsipy/nba/schedule.py:15285",
+    "repository": "roclark/sportsipy",
+    "path": "sportsipy/nba/schedule.py",
+    "offset": 15285,
+    "target": "not"
+  }
+]

@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-12-01",
+  "split_seed": 329,
+  "selection": "SHA256(path) order; up to 8 complete package Python files per project; 300..24000 bytes; no __init__, tests, docs, examples or vendored directories",
+  "projects": [
+    {
+      "repository": "andrewRowlinson/mplsoccer",
+      "url": "https://github.com/andrewRowlinson/mplsoccer",
+      "topic": "Soccer pitch plotting",
+      "description": "Football pitch plotting library for matplotlib",
+      "revision": "150be3f5d891526506a4c35b03256f173a70a14a",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/LICENSE",
+          "sha256": "2f40715f2f4e9af2dbe593130303bdc44d86d069b4163a5eb8b53d5cf2c97478",
+          "local_path": "data/licenses/andrewRowlinson__mplsoccer/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "mplsoccer/scatterutils.py",
+          "sha256": "402176973739b4f3f4acd5c739aeb9a4b4d2ae43bc2342f36785ca83df596fce",
+          "git_blob_sha": "22e1071b79059e6b3201fd57ad65cc2e5f1795b8",
+          "bytes": 3146,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/scatterutils.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/scatterutils.py"
+        },
+        {
+          "path": "mplsoccer/soccer/pitch.py",
+          "sha256": "dce789b8be040aafd47b350136f3674e8de1206b19896d18b18598389f14e510",
+          "git_blob_sha": "1e950e02a5143276425353192c448db7a4b93a10",
+          "bytes": 11781,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/soccer/pitch.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/soccer/pitch.py"
+        },
+        {
+          "path": "mplsoccer/quiver.py",
+          "sha256": "045a1d75066308b692baa45015c607a16aeafe607392e7230c57f5e8e097612c",
+          "git_blob_sha": "5a8cb045ab3961467d4d2314c5fa039953b2349d",
+          "bytes": 6124,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/quiver.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/quiver.py"
+        },
+        {
+          "path": "mplsoccer/_dimensions_base.py",
+          "sha256": "1e27a2172abb00dc846886941f87c546abe6aa03e4f85bfd28171ef7c435dbf7",
+          "git_blob_sha": "23e5450dbd84b41c1bed7c94628347f3378d1fa7",
+          "bytes": 1577,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/_dimensions_base.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/_dimensions_base.py"
+        },
+        {
+          "path": "mplsoccer/linecollection.py",
+          "sha256": "9b10316c868921e8998d08c88947b87c15ba3bd995e0a4e4ff90795e3bee3877",
+          "git_blob_sha": "37e1cbc950c7d1bc40d5d3c0c1a5a1e7f90588dd",
+          "bytes": 10634,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/linecollection.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/linecollection.py"
+        },
+        {
+          "path": "mplsoccer/utils.py",
+          "sha256": "63d988c8be1ec74bc61d0f7e578ee4a06c59a59c02e707fdef5dd083f7f3df26",
+          "git_blob_sha": "cb4afc81ee925e285665251295ce4c0a11bff0e3",
+          "bytes": 12874,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/utils.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/utils.py"
+        },
+        {
+          "path": "mplsoccer/bumpy_chart.py",
+          "sha256": "35f4ca5a859e1eecd3a6c21b04396c63d05cb150ec4b079d3aeea1aafeeef3a1",
+          "git_blob_sha": "d176b324a0c7022fcfe50c17d58396a521ca86eb",
+          "bytes": 11474,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/bumpy_chart.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/bumpy_chart.py"
+        },
+        {
+          "path": "mplsoccer/cm.py",
+          "sha256": "baf92f932ec9130af2a122baddf3a9cad4f9e3cb050e4c76e1bd1d1e9a8d656c",
+          "git_blob_sha": "2dd79b325d3431931cd96e5e2700f6de3e178019",
+          "bytes": 2314,
+          "url": "https://raw.githubusercontent.com/andrewRowlinson/mplsoccer/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/cm.py",
+          "source_url": "https://github.com/andrewRowlinson/mplsoccer/blob/150be3f5d891526506a4c35b03256f173a70a14a/mplsoccer/cm.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "coreyjs/nhl-api-py",
+      "url": "https://github.com/coreyjs/nhl-api-py",
+      "topic": "NHL ice hockey API client",
+      "description": "NHL API (2026/2027 Updated) - For accessing most of the NHL EDGE statistical API's, scores, schedules and more",
+      "revision": "1532b5877713bf2915a5521fd7956476b15ea42c",
+      "license": "Apache-2.0",
+      "github_license_detection": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "local_path": "data/licenses/coreyjs__nhl-api-py/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "nhlpy/api/standings.py",
+          "sha256": "e08f0a530228f78d926ac2e30027909233ab2f9150895f6fc69fbaa8d1b868cf",
+          "git_blob_sha": "93c5cea9bfa9dc7fd6887ed36b1f6e7c0e8fce00",
+          "bytes": 4347,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/standings.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/standings.py"
+        },
+        {
+          "path": "nhlpy/http_client.py",
+          "sha256": "bf9a60bedf9de24442dcd2027dbd5f876da94b8b496a9e076dcb312e9da7a373",
+          "git_blob_sha": "e8db0d5348bbad4d4ab9c2dd2b281dca441f3238",
+          "bytes": 5292,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/http_client.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/http_client.py"
+        },
+        {
+          "path": "nhlpy/api/query/filters/nationality.py",
+          "sha256": "444d794f9441c1964e226f9232d6b705fdc7e780eb050191a9cc6a2435bbe6c8",
+          "git_blob_sha": "888c35e8981c10eec2d89202012b541a5a5517b3",
+          "bytes": 948,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/nationality.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/nationality.py"
+        },
+        {
+          "path": "nhlpy/api/schedule.py",
+          "sha256": "5c5a09418ec563bcc494fb9a0bd3e3b7e1433ffebf89c179d445457a31a03d6a",
+          "git_blob_sha": "15b0fcc88704b4afd4da63813a197a466bfa1065",
+          "bytes": 12728,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/schedule.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/schedule.py"
+        },
+        {
+          "path": "nhlpy/api/query/filters/decision.py",
+          "sha256": "1863a7921d9856c4268f308462fd8da7e1102d9ff0d28268ae64842e5abeb1e5",
+          "git_blob_sha": "7257d9688b889b7ee725ba28447b6baf5d0c4efe",
+          "bytes": 788,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/decision.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/decision.py"
+        },
+        {
+          "path": "nhlpy/config.py",
+          "sha256": "192009c336d31515ed845120ba1c41fc9ba7da49ced4066160b4dc368030ddc7",
+          "git_blob_sha": "fb2745ec7491232e1ab7597c59240041caef32e8",
+          "bytes": 455,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/config.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/config.py"
+        },
+        {
+          "path": "nhlpy/api/query/filters/season.py",
+          "sha256": "53e570cad282e47370490ec394e164d5722bcb6f8bc0624c6a42936b2b846af9",
+          "git_blob_sha": "c774b628cf7b4255608e2ee5e2c994fd41e3f947",
+          "bytes": 719,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/season.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/query/filters/season.py"
+        },
+        {
+          "path": "nhlpy/api/helpers.py",
+          "sha256": "3485f1d292b36f3e0f932fb66652100e46a8fa529701d4cafe76ff69b24cf1ce",
+          "git_blob_sha": "4fe1cb51d0a83a67ab776a2f1ae4b4228ca68f02",
+          "bytes": 17785,
+          "url": "https://raw.githubusercontent.com/coreyjs/nhl-api-py/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/helpers.py",
+          "source_url": "https://github.com/coreyjs/nhl-api-py/blob/1532b5877713bf2915a5521fd7956476b15ea42c/nhlpy/api/helpers.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "jldbc/pybaseball",
+      "url": "https://github.com/jldbc/pybaseball",
+      "topic": "Baseball statistics",
+      "description": "Pull current and historical baseball statistics using Python (Statcast, Baseball Reference, FanGraphs)",
+      "revision": "e588989359059ba04a510cc12aefa972f0a715d6",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/LICENSE",
+          "sha256": "ce30d566acedb9d75b78357000dbfd6882df1418bcc2168e82300a177862dba0",
+          "local_path": "data/licenses/jldbc__pybaseball/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "pybaseball/analysis/trajectories/utils.py",
+          "sha256": "f7798c9ec85c04eec078701329d53d80c063e2dee8f73be68f42c0a08a9d4a0e",
+          "git_blob_sha": "deb6ec1e3d89e54437cee1884b04d2382d6d5579",
+          "bytes": 1973,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/trajectories/utils.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/trajectories/utils.py"
+        },
+        {
+          "path": "pybaseball/datasources/statcast.py",
+          "sha256": "ea11fa003e48c3186cf3571e778d28d9fea70a5ae479ff47fc60567b5da4a905",
+          "git_blob_sha": "d703f06423de60f3dbc18abb69c46888a7e0fd12",
+          "bytes": 1112,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/datasources/statcast.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/datasources/statcast.py"
+        },
+        {
+          "path": "pybaseball/analysis/projections/marcels/marcels_pitching.py",
+          "sha256": "fde3748083a518150f3a6ee6328d2e8bf41df6574e4f13ffce3af82e8e064b27",
+          "git_blob_sha": "a8e9350dbd694d9b535f141ad78db37a2d0cc166",
+          "bytes": 2122,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/projections/marcels/marcels_pitching.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/projections/marcels/marcels_pitching.py"
+        },
+        {
+          "path": "pybaseball/amateur_draft_by_team.py",
+          "sha256": "945439c2b667245bda9876555eb75917e7796c1092d648cb3a3b71da8e3a24c2",
+          "git_blob_sha": "31e040d381e8e8524af928044b8c7edc56a99ba0",
+          "bytes": 1782,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/amateur_draft_by_team.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/amateur_draft_by_team.py"
+        },
+        {
+          "path": "pybaseball/enums/fangraphs/fielding_data_enum.py",
+          "sha256": "2c6dca2a8f20ddd9ba1bffc08ee6925e23b6fa7dbd7f198a34af6f6f6d5ec16e",
+          "git_blob_sha": "9d3143ff5f6c03bbb1f922070b014e8398b2c07f",
+          "bytes": 4501,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/enums/fangraphs/fielding_data_enum.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/enums/fangraphs/fielding_data_enum.py"
+        },
+        {
+          "path": "pybaseball/analysis/trajectories/batted_balls/parameters.py",
+          "sha256": "9aa1c9ed898f2d26b79058fe59251794cb5426a6defa00ef7a83257aefb58eaa",
+          "git_blob_sha": "901b409532671ffabed8eb08c71bb1daee938080",
+          "bytes": 2399,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/trajectories/batted_balls/parameters.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/trajectories/batted_balls/parameters.py"
+        },
+        {
+          "path": "pybaseball/cache/func_utils.py",
+          "sha256": "1097d917b860ae2af4147e2239bdfe2d1072557650982446ca3399e50a86cb04",
+          "git_blob_sha": "bcff0d855a68814c77f8f452fa76460b8ee8b1be",
+          "bytes": 516,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/cache/func_utils.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/cache/func_utils.py"
+        },
+        {
+          "path": "pybaseball/analysis/projections/marcels/age_adjustment.py",
+          "sha256": "1a73ccef7eccecbc9be4933e9e4bd297d86f53cc3395ee5be7f4eb46a1815e00",
+          "git_blob_sha": "9c041099126d2a3a454e0758df1841a1a30adbf6",
+          "bytes": 428,
+          "url": "https://raw.githubusercontent.com/jldbc/pybaseball/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/projections/marcels/age_adjustment.py",
+          "source_url": "https://github.com/jldbc/pybaseball/blob/e588989359059ba04a510cc12aefa972f0a715d6/pybaseball/analysis/projections/marcels/age_adjustment.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "ML-KULeuven/socceraction",
+      "url": "https://github.com/ML-KULeuven/socceraction",
+      "topic": "Soccer action valuation",
+      "description": "Convert soccer event stream data to SPADL and value player actions using VAEP or xT",
+      "revision": "93a1242d46c104889205753accaabadb00c45c6d",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE.rst",
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/LICENSE.rst",
+          "sha256": "9d797bf10fa078933563dba791f9d04dcf66b1827744e7242eee71b80d717532",
+          "local_path": "data/licenses/ML-KULeuven__socceraction/LICENSE.rst"
+        }
+      ],
+      "files": [
+        {
+          "path": "socceraction/spadl/statsbomb.py",
+          "sha256": "9c1b41f629ba7f79f5d2fd2505822662ab033b53e64a83cb045ad67d45b88cc8",
+          "git_blob_sha": "9df0a8d07c1b40cc82079446d2f79b8bbe69ee21",
+          "bytes": 15844,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/spadl/statsbomb.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/spadl/statsbomb.py"
+        },
+        {
+          "path": "socceraction/data/opta/parsers/ma1_json.py",
+          "sha256": "cdecae15d21a3d45c17914c0faddbf888333509f56b2308c6cfaa901841a04ea",
+          "git_blob_sha": "25f0f44f7b6098477a0a7caded128579e4f9e8f9",
+          "bytes": 11475,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/ma1_json.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/ma1_json.py"
+        },
+        {
+          "path": "socceraction/atomic/spadl/utils.py",
+          "sha256": "b8e1e735ba2660d08dbe3ee421881bad402cb7eadb8027eb524caf5e1375be3f",
+          "git_blob_sha": "4633867a278f09f3f4788ae459156993f6abb7f9",
+          "bytes": 2042,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/atomic/spadl/utils.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/atomic/spadl/utils.py"
+        },
+        {
+          "path": "socceraction/spadl/utils.py",
+          "sha256": "59b72a2d88f8afe1d4d1a586ba3d778dfca7c33cefbc83eb1cc0b17f7285f2aa",
+          "git_blob_sha": "8c5d2748813d58a16dbf3cd452607e6665bffc54",
+          "bytes": 2000,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/spadl/utils.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/spadl/utils.py"
+        },
+        {
+          "path": "socceraction/data/opta/parsers/f24_json.py",
+          "sha256": "f42256e5c3163b8542e19f04f20fd4a8b28db8c7e322e5e4e4467dd74abc8922",
+          "git_blob_sha": "06cca73e6d721933a5bcb84d0e46ee285c3c8c5f",
+          "bytes": 4561,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/f24_json.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/f24_json.py"
+        },
+        {
+          "path": "socceraction/data/statsbomb/schema.py",
+          "sha256": "3edd9a699a48753b233799012b889aee50e0091d4f4933755b856fbe5be059e2",
+          "git_blob_sha": "9d3184b76b84d97fe028f7660a7deba3c70d601d",
+          "bytes": 4208,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/statsbomb/schema.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/statsbomb/schema.py"
+        },
+        {
+          "path": "socceraction/data/opta/parsers/base.py",
+          "sha256": "0a52ef5d4557ab39de0e916a41118526266b7d33ca31d8a197255603493d35c1",
+          "git_blob_sha": "c1573f9d27e3f6130bf3d48046f7cd6da98f4a4b",
+          "bytes": 4855,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/base.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/base.py"
+        },
+        {
+          "path": "socceraction/data/opta/parsers/f9_json.py",
+          "sha256": "17518bbbab3a788663b847692041700326bb7ecacd20748b905bb2b9a6b64f1c",
+          "git_blob_sha": "c2bb0857815f39c4e1c6069ec9c3057172349518",
+          "bytes": 11914,
+          "url": "https://raw.githubusercontent.com/ML-KULeuven/socceraction/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/f9_json.py",
+          "source_url": "https://github.com/ML-KULeuven/socceraction/blob/93a1242d46c104889205753accaabadb00c45c6d/socceraction/data/opta/parsers/f9_json.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "nflverse/nflreadpy",
+      "url": "https://github.com/nflverse/nflreadpy",
+      "topic": "American football data loaders",
+      "description": "python port of nflreadr package for loading nflverse data",
+      "revision": "e7e87b2ef626b8672279db25432b1554ee13348a",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/LICENSE.md",
+          "sha256": "1b967c8c71bc631f25fc11cb4ecc2e64a8811112e107b74d39e95d143299ce94",
+          "local_path": "data/licenses/nflverse__nflreadpy/LICENSE.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "src/nflreadpy/load_participation.py",
+          "sha256": "fc4fff247c3488a3b9bc3e282e7030d4e36961a0da82ae4c990bfe30999606dd",
+          "git_blob_sha": "b81fd20f9aa17524f86f91f1af0f1ab927f676c0",
+          "bytes": 1996,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_participation.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_participation.py"
+        },
+        {
+          "path": "src/nflreadpy/load_trades.py",
+          "sha256": "061965185e32ca8626a796b4f7ef4b0df58a24a5b6ba170847813fc8ee81a201",
+          "git_blob_sha": "337e7cd934459bb598c1def05d01735991ea3674",
+          "bytes": 590,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_trades.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_trades.py"
+        },
+        {
+          "path": "src/nflreadpy/load_injuries.py",
+          "sha256": "e1e700865bef234e31c147010342bb3cc8e503ce011b41d9319b8633c659efd4",
+          "git_blob_sha": "ea2d0f744582dfa8d661813245615df5b18ce864",
+          "bytes": 1750,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_injuries.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_injuries.py"
+        },
+        {
+          "path": "src/nflreadpy/config.py",
+          "sha256": "42e0956a4568e46462a518b0f5d93671aff76c94280fd04a126f6598f80245ff",
+          "git_blob_sha": "68c93aae6117aff3ef6f14da6fd98bbaf75c64b3",
+          "bytes": 5827,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/config.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/config.py"
+        },
+        {
+          "path": "src/nflreadpy/load_teams.py",
+          "sha256": "2d86f88e94c0e25a77ae0ef9923c9a33a26b3e061e8181a9afe2e58eff70cf00",
+          "git_blob_sha": "96cc3aa3cd72c923e1aa2f924538fe7af3f8b05f",
+          "bytes": 562,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_teams.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_teams.py"
+        },
+        {
+          "path": "src/nflreadpy/load_rosters.py",
+          "sha256": "3172c0ee1f074ead60f6906d5f5576292a45cfe4d1add24a12cb908f56c4f3d7",
+          "git_blob_sha": "be3c4abb91b2eb7c18d6633024cc3156478a8c4b",
+          "bytes": 1701,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_rosters.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_rosters.py"
+        },
+        {
+          "path": "src/nflreadpy/cache.py",
+          "sha256": "65df5016c136f146cb69998011907d40ef93484d22971141acc5d42b7c329e2e",
+          "git_blob_sha": "8a0e14649c9eec60a30bf255eb3140236f318238",
+          "bytes": 10172,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/cache.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/cache.py"
+        },
+        {
+          "path": "src/nflreadpy/load_players.py",
+          "sha256": "ac5945f850a85afca6fd9610ba6778e856f05b3a973e98e9a53d1e7501a3da78",
+          "git_blob_sha": "9c8a3a748424ed67095be111e54ea218aa683caf",
+          "bytes": 935,
+          "url": "https://raw.githubusercontent.com/nflverse/nflreadpy/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_players.py",
+          "source_url": "https://github.com/nflverse/nflreadpy/blob/e7e87b2ef626b8672279db25432b1554ee13348a/src/nflreadpy/load_players.py"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "repository": "probberechts/soccerdata",
+      "url": "https://github.com/probberechts/soccerdata",
+      "topic": "Soccer data scrapers",
+      "description": "\u26cf\u26bd Scrape soccer data from Club Elo, ESPN, FBref, Football-Data.co.uk, Sofascore, SoFIFA, Understat and WhoScored. ",
+      "revision": "b507432742119ba3897533895c92ac3a4f2b9259",
+      "license": "Apache-2.0",
+      "github_license_detection": "NOASSERTION",
+      "licenses": [
+        {
+          "path": "LICENSE.rst",
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/LICENSE.rst",
+          "sha256": "e52180f25ab58ac501f04b590f6de3b6afd1e00e7112c1780a2bd22bea11b238",
+          "local_path": "data/licenses/probberechts__soccerdata/LICENSE.rst"
+        }
+      ],
+      "files": [
+        {
+          "path": "soccerdata/sofascore.py",
+          "sha256": "937c065850c6ac6b87036bb7c6d7233ae0d63aee4d2b29e7fc91ce10d11d1d5f",
+          "git_blob_sha": "80cd06f7f50c3874cf52e20fc70ee23b37278228",
+          "bytes": 10134,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/sofascore.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/sofascore.py"
+        },
+        {
+          "path": "soccerdata/_config.py",
+          "sha256": "96d792bd246a6178eaf5144b4d6fb5af2248303ce66b7e348702e1e1900f7c5a",
+          "git_blob_sha": "a056bf9765fc2a8e9fad913799be477e1b75700d",
+          "bytes": 6080,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/_config.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/_config.py"
+        },
+        {
+          "path": "soccerdata/clubelo.py",
+          "sha256": "9cd96368a90af53f31598bd47b74d72e41596472decb6b127f6d9418074c0b0c",
+          "git_blob_sha": "1a1603765a76bbb0780b019ac407d0435862a6e1",
+          "bytes": 6131,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/clubelo.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/clubelo.py"
+        },
+        {
+          "path": "soccerdata/espn.py",
+          "sha256": "d1e64ad55419e62ede2a6fc79f34520d30200d1d676383257b3cf17ad9e27af5",
+          "git_blob_sha": "6401808a47f7f30ee33bd492bb78f1aaf9631c89",
+          "bytes": 13323,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/espn.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/espn.py"
+        },
+        {
+          "path": "soccerdata/sofifa.py",
+          "sha256": "611a319d34661c14d221ea5dc9154fd72550710add4e154b115a9742790c9578",
+          "git_blob_sha": "9d35c49d372cad68f6b1ede6ea4d8e74ef348c8e",
+          "bytes": 18748,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/sofifa.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/sofifa.py"
+        },
+        {
+          "path": "soccerdata/match_history.py",
+          "sha256": "9f1a124fd6b027bb4e4d1c4b5c583eff3e7b2df9ac2e008ceec671384d66a8f2",
+          "git_blob_sha": "4be0ab56ac32e0f2412c3b58d6d922a2aab052a9",
+          "bytes": 5355,
+          "url": "https://raw.githubusercontent.com/probberechts/soccerdata/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/match_history.py",
+          "source_url": "https://github.com/probberechts/soccerdata/blob/b507432742119ba3897533895c92ac3a4f2b9259/soccerdata/match_history.py"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "repository": "PySport/kloppy",
+      "url": "https://github.com/PySport/kloppy",
+      "topic": "Soccer tracking and event processing",
+      "description": "kloppy: standardizing soccer tracking- and event data",
+      "revision": "a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11",
+      "license": "BSD-3-Clause",
+      "github_license_detection": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/LICENSE",
+          "sha256": "19bc8312a113faef877bbaee1707e82428a3d875fc26d024b90a00fb6341702d",
+          "local_path": "data/licenses/PySport__kloppy/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "kloppy/_providers/signality.py",
+          "sha256": "c4a889bf8fb7178c3de23080f05a585122497e1d01642d1c82b22f64bc087e49",
+          "git_blob_sha": "678263d58edad102a027de2a45200d3bb218bbdc",
+          "bytes": 1840,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/signality.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/signality.py"
+        },
+        {
+          "path": "kloppy/infra/serializers/event/wyscout/wyscout_tags.py",
+          "sha256": "029808a5ac1f99e31a3f93868632b5bd020b1e4450e524b0f53b41d6b32bd2c2",
+          "git_blob_sha": "28f9d5fb0ff1239c9cb1588be660fb09a6bcb64b",
+          "bytes": 1330,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/event/wyscout/wyscout_tags.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/event/wyscout/wyscout_tags.py"
+        },
+        {
+          "path": "kloppy/infra/serializers/tracking/deserializer.py",
+          "sha256": "10d12f9a650927e45eb35ec3105fd3a3303eccc52a8843d0fb4130d63acce427",
+          "git_blob_sha": "67a38c5bb599b1bdd5198b8acc438c168c9617a7",
+          "bytes": 1383,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/tracking/deserializer.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/tracking/deserializer.py"
+        },
+        {
+          "path": "kloppy/config.py",
+          "sha256": "5755ac9216115ad6172ebcbdf0129c109744876bbd695c114e02e6da8450a6f7",
+          "git_blob_sha": "a33f1d01fd816ddcb5c01ab3cdfc71e85fd19c52",
+          "bytes": 2502,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/config.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/config.py"
+        },
+        {
+          "path": "kloppy/_providers/metrica.py",
+          "sha256": "e8afe80d70b596798ce51327b3e41944489dc9262d092194b1aefe804f95062b",
+          "git_blob_sha": "d103f92625fcaf0bb581a3f4cf795cb5d15cd732",
+          "bytes": 6668,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/metrica.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/metrica.py"
+        },
+        {
+          "path": "kloppy/_providers/skillcorner.py",
+          "sha256": "719926c17c1cf011f16ae5fb22e4a522395d70540a70cf0ca93615e0104e6089",
+          "git_blob_sha": "4f4265fe47871b2fcb1695da19612e2250b4f3f0",
+          "bytes": 4651,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/skillcorner.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/_providers/skillcorner.py"
+        },
+        {
+          "path": "kloppy/infra/serializers/tracking/skillcorner.py",
+          "sha256": "3247e831241f71bd7bb4db56134e008df7cde0fca84cf2fe8d76af3f468beb78",
+          "git_blob_sha": "9905d573eed21d8b4e22323caa24eda35525391f",
+          "bytes": 20388,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/tracking/skillcorner.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/tracking/skillcorner.py"
+        },
+        {
+          "path": "kloppy/infra/serializers/event/statsperform/parsers/f24_xml.py",
+          "sha256": "3cad47b5f142eb289ed66d16ce1dc9d625742e1e4eb1474d6608840c59495e35",
+          "git_blob_sha": "c86e826e16c3cc86e9de18b1a0c5c999eb2285e4",
+          "bytes": 3214,
+          "url": "https://raw.githubusercontent.com/PySport/kloppy/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/event/statsperform/parsers/f24_xml.py",
+          "source_url": "https://github.com/PySport/kloppy/blob/a9651eba7c4dbbe2d2fc6d4cffb4aea63fadac11/kloppy/infra/serializers/event/statsperform/parsers/f24_xml.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "roclark/sportsipy",
+      "url": "https://github.com/roclark/sportsipy",
+      "topic": "Multi-sport statistics API",
+      "description": "A free sports API written for python",
+      "revision": "fffb7c8170454720622089cf794ebcb106245e4d",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/LICENSE",
+          "sha256": "c33d23ca3a8a5ed628af56215ba0b4c6152cfedf3948885b62971b06dc0122eb",
+          "local_path": "data/licenses/roclark__sportsipy/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "sportsipy/nba/schedule.py",
+          "sha256": "6c96e70a83d85736a35e5e0238bcc46bd29157bbaffdc31c761a9bd63371e2a9",
+          "git_blob_sha": "af408cc2838edb4c47425bfbe30c2f06bcd74ff2",
+          "bytes": 16066,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/nba/schedule.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/nba/schedule.py"
+        },
+        {
+          "path": "sportsipy/ncaab/ncaab_utils.py",
+          "sha256": "db574ed42908d680eff3d9a0d74d13161ab3c2011517e87688f035b5ed18667a",
+          "git_blob_sha": "0076ff45e05909190fc3893e757263923ed36b92",
+          "bytes": 4201,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/ncaab_utils.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/ncaab_utils.py"
+        },
+        {
+          "path": "sportsipy/ncaaf/schedule.py",
+          "sha256": "ba529ceb331d4b4a3f54063647da0c80132bda7bd4dbffb817b486fe83619753",
+          "git_blob_sha": "f0ad61ec5781288af95990a88c89546d1922e97c",
+          "bytes": 16558,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaaf/schedule.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaaf/schedule.py"
+        },
+        {
+          "path": "sportsipy/ncaab/player.py",
+          "sha256": "99d71eea92992e526523f88349bc29f1d4067a8941d3d54c8d9859d72c5a57dc",
+          "git_blob_sha": "cdca74134f31175ddb7038cfe38e6e27ebe8872b",
+          "bytes": 15807,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/player.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/player.py"
+        },
+        {
+          "path": "sportsipy/fb/schedule.py",
+          "sha256": "90483043d8f6a37250a594110183c726de99265bd1223fa0e147e8126045793f",
+          "git_blob_sha": "0012e1a928fc0ce2532ba3e2b12e6b30a1f13026",
+          "bytes": 19843,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/fb/schedule.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/fb/schedule.py"
+        },
+        {
+          "path": "sportsipy/ncaab/constants.py",
+          "sha256": "84c4fa07742dc2108dea3fbecf151960cdf9c4f860fd366b6e90b996ed380d13",
+          "git_blob_sha": "bd24c9ec63c640c779e8dd7474e3b2f174ebd870",
+          "bytes": 16702,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/constants.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaab/constants.py"
+        },
+        {
+          "path": "sportsipy/nba/constants.py",
+          "sha256": "ad288ae01897e2be393b5a17803b61c71dba6863b08aaff16ba169b276013232",
+          "git_blob_sha": "07709ff2c4b86639071a590831823970875a9fae",
+          "bytes": 18479,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/nba/constants.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/nba/constants.py"
+        },
+        {
+          "path": "sportsipy/ncaaf/rankings.py",
+          "sha256": "a14f5a6d688d6e57d7bca8b87744217ec2ddbfbc31bdee1cd079b0e1af4db53f",
+          "git_blob_sha": "3fb628af4541d7e4c9997ae9e43fd8ae4337500b",
+          "bytes": 18011,
+          "url": "https://raw.githubusercontent.com/roclark/sportsipy/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaaf/rankings.py",
+          "source_url": "https://github.com/roclark/sportsipy/blob/fffb7c8170454720622089cf794ebcb106245e4d/sportsipy/ncaaf/rankings.py"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "repository": "swar/nba_api",
+      "url": "https://github.com/swar/nba_api",
+      "topic": "NBA basketball API client",
+      "description": "An API Client package to access the APIs for NBA.com",
+      "revision": "e077ba5fd381f50bf97c3e834f7eedf56a9c5f52",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/LICENSE",
+          "sha256": "8177a1a7718444dddfee53e17336b0a44f5a6245caa62645fe17db1524a61cb8",
+          "local_path": "data/licenses/swar__nba_api/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "src/nba_api/stats/endpoints/teamdashlineups.py",
+          "sha256": "fc0154c07dc8f2e6a506428c81554387f9f5eac5b9447b6b383818fc37f9827a",
+          "git_blob_sha": "d1bbd00e986202ec40ae60d4a9a945f56a6f3f71",
+          "bytes": 6544,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamdashlineups.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamdashlineups.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/_parsers/boxscorescoringv3.py",
+          "sha256": "a1d004836b13e2e2a1b945fb5682408d7ee78b365e0f6a3b8473794c648c70c3",
+          "git_blob_sha": "0dba2b69fc443f9c0131d820c3d15c74fab4bdd8",
+          "bytes": 5533,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/_parsers/boxscorescoringv3.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/_parsers/boxscorescoringv3.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/playbyplayv3.py",
+          "sha256": "583fbdb951fb49cac17129657de6ef851c172fcc75b2f3f83b52577b8e8addf4",
+          "git_blob_sha": "b6a4c8ed126fa7b6baff6ca3fa024e8da18c42af",
+          "bytes": 2280,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/playbyplayv3.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/playbyplayv3.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/teamyearbyyearstats.py",
+          "sha256": "8bc25a51aeec6d2fb5ac1d49351fd2b76130e4c73a4b2823eb873bacf2115225",
+          "git_blob_sha": "39cc4a4e44db65a152df754198bcfa95bce5758f",
+          "bytes": 2435,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamyearbyyearstats.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamyearbyyearstats.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/teamplayeronoffsummary.py",
+          "sha256": "e36e86f50cf2fd66cc93b6d838325fe10a4432657862367d939e24e56e52db81",
+          "git_blob_sha": "718fbd0e935c842e0636eee3ce47ee59ec833121",
+          "bytes": 6020,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamplayeronoffsummary.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/teamplayeronoffsummary.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/boxscoretraditionalv3.py",
+          "sha256": "5a79a93e8f3a17e875e98dd6444272e5d332035b7e91333764e0f0b15b323509",
+          "git_blob_sha": "0a90f6952a050ee6ca299399251991366669a356",
+          "bytes": 4739,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/boxscoretraditionalv3.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/boxscoretraditionalv3.py"
+        },
+        {
+          "path": "src/nba_api/stats/endpoints/draftcombinenonstationaryshooting.py",
+          "sha256": "610bed9f09c43f4f251db52f20baba926c84fe188ee378499ebbc3b8c28916ae",
+          "git_blob_sha": "c8f457723214e4dff390f6390ac325c8bd316f5f",
+          "bytes": 2740,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/draftcombinenonstationaryshooting.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/endpoints/draftcombinenonstationaryshooting.py"
+        },
+        {
+          "path": "src/nba_api/stats/library/playbyplayregex.py",
+          "sha256": "58d05fe34f0a68651ea3f0069057b2972987d311fc995fd67b0752beb0ee5cfb",
+          "git_blob_sha": "c6e2fe57c133fa906af70161e0980c3f977b529f",
+          "bytes": 7839,
+          "url": "https://raw.githubusercontent.com/swar/nba_api/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/library/playbyplayregex.py",
+          "source_url": "https://github.com/swar/nba_api/blob/e077ba5fd381f50bf97c3e834f7eedf56a9c5f52/src/nba_api/stats/library/playbyplayregex.py"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "repository": "theOehrly/Fast-F1",
+      "url": "https://github.com/theOehrly/Fast-F1",
+      "topic": "Formula 1 timing and telemetry",
+      "description": "FastF1 is a python package for accessing and analyzing Formula 1 results, schedules, timing data and telemetry",
+      "revision": "b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d",
+      "license": "MIT",
+      "github_license_detection": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/LICENSE",
+          "sha256": "a7f66fb0d00563e964ac231872101cd8ca740476753929111b9eba4555d231c6",
+          "local_path": "data/licenses/theOehrly__Fast-F1/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fastf1/internals/f1account/login.py",
+          "sha256": "ad9de6dd84bb70b3af913e6248d8cef8dd9f22f25896957584661bf3456e1380",
+          "git_blob_sha": "cb89baa476e3a65feef7d42b64e4867441bdff6f",
+          "bytes": 7849,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/internals/f1account/login.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/internals/f1account/login.py"
+        },
+        {
+          "path": "fastf1/plotting/_base.py",
+          "sha256": "418768dcabbd496ab1ffd18de18a4c788cb576c52ff4745cc6481cb75327af83",
+          "git_blob_sha": "84de51905adad4b7ae70deeec4c8c9408268b5ed",
+          "bytes": 4234,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/plotting/_base.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/plotting/_base.py"
+        },
+        {
+          "path": "fastf1/livetiming/__main__.py",
+          "sha256": "de054ca14eae8e99fcf7c8d76b2877504457c009b33f878da0510ef4ab611b35",
+          "git_blob_sha": "6556fc8c2244a7fc16c58fe9610af985871d6404",
+          "bytes": 2810,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/livetiming/__main__.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/livetiming/__main__.py"
+        },
+        {
+          "path": "fastf1/mvapi/data.py",
+          "sha256": "4a58c8cc893f0f9e772d08239703801ddbee466b91d12caf9d93177950817432",
+          "git_blob_sha": "0494230f21c777da78d9587326ae4b32b1411126",
+          "bytes": 5869,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/mvapi/data.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/mvapi/data.py"
+        },
+        {
+          "path": "fastf1/livetiming/client.py",
+          "sha256": "04a6a948eaf70da19cf2fb4c853ef4dbbf0528f25f2e72946bb3107351895721",
+          "git_blob_sha": "e1e38c816caa81b328bae60c0eddeae2e9d9eb1e",
+          "bytes": 8586,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/livetiming/client.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/livetiming/client.py"
+        },
+        {
+          "path": "fastf1/ergast/structure.py",
+          "sha256": "d8a29c3745cb3b1fd16381978cbe76d1a5aa0156aa8d6501314c6c99d595b5b8",
+          "git_blob_sha": "7330c84dbc04c63b87f288d170babe9fc4aa4238",
+          "bytes": 19630,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/ergast/structure.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/ergast/structure.py"
+        },
+        {
+          "path": "fastf1/api.py",
+          "sha256": "37707e38c22adaea00a8728bc2db5aadacdbe5845b3a3056533f88c7a0d59fc3",
+          "git_blob_sha": "4913920dc670edc944953d555b7207b278544178",
+          "bytes": 819,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/api.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/api.py"
+        },
+        {
+          "path": "fastf1/exceptions.py",
+          "sha256": "1c8d1c958eb7ebf00837b5c58395921d68b749c778163b0e055b474e7b30b21b",
+          "git_blob_sha": "a0d5face01d8df6a63d2e0a0797c745b27efd7e8",
+          "bytes": 3607,
+          "url": "https://raw.githubusercontent.com/theOehrly/Fast-F1/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/exceptions.py",
+          "source_url": "https://github.com/theOehrly/Fast-F1/blob/b43e7b32d80ffdeac14ecdaeb03a9a288a91d44d/fastf1/exceptions.py"
+        }
+      ],
+      "split": "train"
+    }
+  ]
+}
