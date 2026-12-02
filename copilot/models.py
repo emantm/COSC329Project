@@ -118,15 +118,20 @@ class SyntaxModel:
             self.unigram[token.value] += 1
             self.training_examples += 1
 
-    def rank(self, source, tokens, candidates, k=3):
-        if not candidates:
-            return []
-        structure, base_errors = syntax_context(source)
+    def ranked_candidates(self, source, tokens, candidates):
+        """Return the learned ordering before the prefix-only parser filter."""
+        structure, _ = syntax_context(source)
         previous = tokens[-1] if tokens else ''
         counts = (self.specific.get((structure, previous)) or
                   self.structural.get(structure) or self.unigram)
         # Add-one smoothing; unigram frequency provides a deterministic tie break.
-        ranked = sorted(candidates, key=lambda w: (-counts.get(w, 0), -self.unigram[w], w))
+        return sorted(candidates, key=lambda w: (-counts.get(w, 0), -self.unigram[w], w))
+
+    def rank(self, source, tokens, candidates, k=3):
+        if not candidates:
+            return []
+        _, base_errors = syntax_context(source)
+        ranked = self.ranked_candidates(source, tokens, candidates)
         valid = []
         for word in ranked[:20]:
             errors = tree_errors(parser().parse((source + word).encode()).root_node)

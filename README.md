@@ -39,11 +39,13 @@ not start its Python services.
 
 1. Read the welcome page's three steps, then click **Start exercises**.
 2. Find the gap marked `___`. Click a suggested word or type one under
-   **Or type your own word** and choose **Add**.
-3. Click **Check code** to run five examples of the exercise's function. Each
-   result shows what was expected and what the function returned.
+   **Or type your own word**. Clicking the gap focuses that answer box.
+3. Click **Check code** to apply the word you typed and run five examples of the
+   exercise's function. **Add** is optional if you only want to preview the word
+   in the code first. Each result shows the expected and actual output.
 4. Use **Hint**, try a different word, or choose **Edit code** to
-   adjust the function. **Reset exercise** restores its starter code.
+   adjust the function. You can replace a saved word after reloading or revisiting
+   an exercise. **Reset exercise** restores its starter code.
 5. After all five checks pass, continue with **Next exercise**. Finishing all five
    exercises opens the completion page.
 
@@ -51,12 +53,16 @@ The five exercises are **Win percentage**, **Total score**, **Count wins**,
 **Match points**, and **Bonus points**. They cover `return`, `for`, `if`, `else`,
 and `and`. Their starter code, hints, explanations, and test examples are authored teaching material in `copilot/missions.py`.
 
-Suggestions are predictions from the selected models and can be wrong. The
-answer is not inserted into the prediction list. Written hints explicitly explain
-which keyword helps, so players can always progress using manual entry. Progress
-and edited exercise code are stored in this browser when local storage is available.
+The main suggestions are ranked by the selected models, then filtered to words
+that form valid Python in the displayed function and use its defined variables.
+This filter reads the whole visible function but does not run the exercise tests
+or insert the expected answer. For example, both `and` and `or` fit the Bonus
+points statement; running the checks shows which produces the required result.
+Written hints explain the relevant keyword. Progress and edited code are stored
+in this browser when local storage is available.
 
 **Compare models** opens two model selectors without interrupting the game.
+It displays each model's raw, unfiltered predictions as text for comparison.
 The recorded defaults are **AST** and **word n=6**; each selector includes all 21
 configurations. **About the project** contains the ten-source list and the saved
 model benchmark. Technical settings are optional for playing the exercises.
@@ -119,10 +125,18 @@ Their reported scores are not an independent estimate after selection. Re-runnin
 python -m unittest discover -s tests -v
 ```
 
-The current local working tree passed **42 automated tests**, including model,
+The current local working tree passed **50 automated tests**, including model,
 dataset, HTTP, and exercise-runner checks. Three corpus/model integration tests
 require the downloaded dataset and training artifacts; they are skipped when those
 inputs are absent. The remaining tests do not require a corpus download.
+
+For optional browser regression checks, start the server with trained models and
+run `node tools/test_answer_entry.cjs http://127.0.0.1:8765` and
+`node tools/test_suggestion_flow.cjs http://127.0.0.1:8765` using a development
+installation of Playwright. The second script plays all five exercises by clicking
+every displayed suggestion, checks that each exercise can be completed, and
+compares all 21 model options. Script headers document optional module/browser
+paths. Playwright is not required to play the game.
 
 Corpus downloads live in `data/corpus/`; locally trained artifacts live in
 `artifacts/`. Both are excluded from Git and reconstructed using the commands above.

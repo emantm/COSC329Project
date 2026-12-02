@@ -205,7 +205,17 @@ def check_mission(mission_id, code):
     except (ValueError, TypeError):
         return failed_checks(mission, 'The check could not finish. Reset the exercise and try again.')
     if result.get('error'):
-        return failed_checks(mission, result['error'])
+        message = result['error']
+        if result.get('error_kind') == 'syntax':
+            before, _, after = mission['starter_code'].partition(BLANK)
+            if code.startswith(before) and code.endswith(after):
+                end = len(code) - len(after) if after else len(code)
+                word = code[len(before):end]
+                if word.isidentifier():
+                    location = f'line {result["line"]}' if result.get('line') else 'this statement'
+                    message = (f'The word “{word}” does not complete {location}. '
+                               'Replace it with another keyword or select Hint.')
+        return failed_checks(mission, message)
     tests = result['tests']
     passed_count = sum(test['passed'] for test in tests)
     passed = passed_count == len(tests)

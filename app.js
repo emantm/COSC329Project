@@ -3,11 +3,25 @@
 const $ = id => document.getElementById(id);
 const screens = ['welcome-screen', 'game-screen', 'finish-screen'];
 const STORAGE_KEY = 'codequest-progress-v1';
-const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
+const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], gamePredictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
 let page = 'welcome';
 const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-' + name); svg.append(use); return svg; };
 const mission = () => state.missions[state.current];
 const code = () => state.codes[mission().id] ?? mission().starter_code;
+const WORD_PATTERN = /^[_\p{ID_Start}][\p{ID_Continue}]*$/u;
+const isWord = word => WORD_PATTERN.test(word) && WORD_PATTERN.test(word.normalize('NFKC'));
+function recoverInsertion(source) {
+ const parts = mission().starter_code.split('___');
+ if (parts.length !== 2) return null;
+ const [before, after] = parts;
+ if (!source.startsWith(before) || !source.endsWith(after)) return null;
+ const end = source.length - after.length;
+ if (end <= before.length) return null;
+ const word = source.slice(before.length, end);
+ if (word === '___' || !isWord(word)) return null;
+ // Recover only a single-word edit; never replace a player's changed function body.
+ return {index: before.length, word};
+}
 const label = id => id === 'ast' ? 'Syntax model (AST)' : (id.startsWith('word') ? 'Word' : 'Letter') + ' model · n = ' + id.split('-')[1];
 function status(message, error = false) { $('action-status').textContent = message; $('action-status').classList.toggle('is-error', error); }
 async function api(path, data) {
@@ -62,7 +76,7 @@ function syntaxLine(text) {
  for (const match of text.matchAll(pattern)) {
   fragment.append(document.createTextNode(text.slice(end, match.index)));
   if (match[0] === '___') {
-   const blank = document.createElement('button'); blank.type = 'button'; blank.className = 'blank-word'; blank.textContent = '___'; blank.setAttribute('aria-label','Edit the missing word'); blank.addEventListener('click', () => toggleEditor(true)); fragment.append(blank);
+   const blank = document.createElement('button'); blank.type = 'button'; blank.className = 'blank-word'; blank.textContent = '___'; blank.setAttribute('aria-label','Enter the missing word'); blank.addEventListener('click', focusAnswer); fragment.append(blank);
   } else {
    const span = document.createElement('span'); span.className = /^\d/.test(match[0]) ? 'code-number' : match[0].startsWith('#') ? 'code-comment' : 'code-keyword'; span.textContent = match[0]; fragment.append(span);
   }
@@ -80,9 +94,20 @@ function renderCode() {
  if ($('code-input').value !== source) $('code-input').value = source;
  const blanks = source.split('___').length - 1;
  $('editor-state').textContent = blanks === 1 ? 'One word is missing' : blanks === 0 ? 'Ready to check your code' : 'Keep just one ___ gap';
- $('check-code').disabled = state.checking || source.includes('___') || !source.trim();
+ const hasPendingAnswer = $('custom-word').value.length > 0;
+ $('check-code').disabled = state.checking || (!hasPendingAnswer && (source.includes('___') || !source.trim()));
  $('code-preview').hidden = state.editing; $('code-input').hidden = !state.editing;
  $('toggle-editor').textContent = state.editing ? 'Done editing' : 'Edit code'; $('toggle-editor').setAttribute('aria-expanded',state.editing);
+}
+function focusAnswer() {
+ const input = $('custom-word'); input.focus(); input.select();
+ status('Type a word, then select Check code.');
+}
+function answerChanged() {
+ state.checkRequest++; state.checking = false; state.completed.delete(mission().id);
+ clearResult(); renderCode(); save();
+ const word = $('custom-word').value.trim();
+ status(word && isWord(word) ? 'Check code will use “' + word + '”.' : word ? 'Use one Python word, such as a keyword or a name.' : 'Type a word or choose a suggestion.');
 }
 function toggleEditor(force) {
  state.editing = typeof force === 'boolean' ? force : !state.editing; renderCode();
@@ -99,27 +124,30 @@ function clearResult() {
 }
 function edited(source) {
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source;
- state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = null; clearResult(); renderCode(); save();
+ $('custom-word').value = '';
+ state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); save();
  status(source.includes('___') ? 'Choose a suggestion, type a word, or open a hint.' : 'Code updated. Run the checks to test it.');
- if (source.includes('___')) requestSuggestions(); else { state.predictions = []; renderSuggestions(); }
+ if (source.includes('___')) requestSuggestions(); else { state.predictions = []; state.gamePredictions = []; renderSuggestions(); }
 }
 function wordButton(word) {
  const button = document.createElement('button'); button.type = 'button'; button.className = 'word-button'; button.textContent = word; button.addEventListener('click', () => insert(word)); return button;
 }
 function renderSuggestions() {
  const container = $('suggestions'); container.replaceChildren();
- const words = [...new Set(state.predictions.flatMap(result => result.predictions))];
+ const words = [...new Set(state.gamePredictions.flatMap(result => result.predictions))];
  words.forEach(word => container.append(wordButton(word)));
  ['a','b'].forEach((side,index) => {
   const part = $('compare-' + side); part.replaceChildren();
-  for (const word of state.predictions[index]?.predictions || []) part.append(wordButton(word));
+  for (const word of state.predictions[index]?.predictions || []) {
+   const prediction = document.createElement('span'); prediction.className = 'raw-prediction'; prediction.textContent = word; part.append(prediction);
+  }
  });
  if (!words.length) {
   const note = document.createElement('p'); note.className = 'suggestion-empty'; note.textContent = code().includes('___') ? 'You can always type your own word or open a hint.' : 'Word added. Check your code, or edit it to try another idea.'; container.append(note);
  }
 }
 async function requestSuggestions() {
- const token = ++state.request, id = mission().id, source = code(); state.predictions = []; renderSuggestions();
+ const token = ++state.request, id = mission().id, source = code(); state.predictions = []; state.gamePredictions = []; renderSuggestions();
  let prompt = source;
  if (!prompt.includes('___') && state.lastInsertion) {
   const {index,word} = state.lastInsertion;
@@ -131,8 +159,8 @@ async function requestSuggestions() {
  try {
   const data = await api('/suggest',{mission_id:id,code:prompt,models:[$('model-a').value,$('model-b').value]});
   if (token !== state.request || id !== mission().id || source !== code()) return;
-  state.predictions = data.results; renderSuggestions();
-  $('suggestion-instruction').textContent = 'These are guesses. Choose one, or type your own.';
+  state.predictions = data.results; state.gamePredictions = data.game_results || []; renderSuggestions();
+  $('suggestion-instruction').textContent = state.gamePredictions.some(result => result.predictions.length) ? 'Choose a word that fits the code, then run the checks.' : 'Type your answer or select Hint for help.';
  } catch (error) {
   if (token !== state.request) return;
   $('suggestion-instruction').textContent = 'Suggestions aren’t available right now.';
@@ -140,18 +168,21 @@ async function requestSuggestions() {
  }
 }
 function insert(word) {
- if (!/^[_\p{L}][\p{L}\p{N}_]*$/u.test(word)) { status('Use one Python word, such as a keyword or a name.',true); return; }
+ if (!isWord(word)) { status('Use one Python word, such as a keyword or a name.',true); return false; }
  const source = code(); let index = source.indexOf('___'), length = 3;
- if (index < 0 && state.lastInsertion && source.slice(state.lastInsertion.index,state.lastInsertion.index + state.lastInsertion.word.length) === state.lastInsertion.word) { index = state.lastInsertion.index; length = state.lastInsertion.word.length; }
- if (index < 0) { status('Use Edit code or Reset exercise to try another word.',true); return; }
+ const previous = state.lastInsertion || recoverInsertion(source);
+ if (index < 0 && previous && source.slice(previous.index,previous.index + previous.word.length) === previous.word) { index = previous.index; length = previous.word.length; }
+ if (index < 0) { status('Use Edit code or Reset exercise to try another word.',true); return false; }
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source.slice(0,index) + word + source.slice(index + length); state.lastInsertion = {index,word};
- state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); clearResult(); renderCode(); save();
- $('custom-word').value = ''; status('Added “' + word + '”. Check the code.');
+ state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); $('custom-word').value = ''; clearResult(); renderCode(); save();
+ status('Added “' + word + '”. Check the code.');
  $('suggestion-instruction').textContent = 'Want to try another word? You can change your choice.';
+ return true;
 }
 function selectMission(index) {
- state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = [];
+ state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = []; state.gamePredictions = [];
  const current = mission();
+ state.lastInsertion = recoverInsertion(code());
  $('mission-concept').textContent = current.concept || 'Python basics'; $('mission-index').textContent = 'EXERCISE ' + (index + 1) + ' / ' + state.missions.length;
  $('mission-title').textContent = current.title; $('mission-description').textContent = current.instruction || current.description;
  $('code-filename').textContent = current.id.replaceAll('-','_') + '.py'; $('hint-text').textContent = current.hint; $('hint-content').hidden = true; $('hint-button').setAttribute('aria-expanded','false');
@@ -184,6 +215,8 @@ function displayResult(result) {
 }
 async function checkCode() {
  if (state.checking) return;
+ const pending = $('custom-word').value;
+ if (pending.length && !insert(pending.trim())) return;
  const id = mission().id, source = code(), token = ++state.checkRequest;
  if (source.includes('___')) { status('Fill the gap before checking your code.',true); return; }
  state.checking = true; renderCode(); $('check-code').textContent = 'Checking your code…'; status('Running the Python checks…');
@@ -216,6 +249,7 @@ $('toggle-editor').addEventListener('click', () => toggleEditor());
 $('code-input').addEventListener('input',event => edited(event.target.value));
 $('code-input').addEventListener('keydown',event => { if (event.key === 'Tab') {event.preventDefault(); event.target.setRangeText('    ',event.target.selectionStart,event.target.selectionEnd,'end'); edited(event.target.value);} });
 $('reset-mission').addEventListener('click', () => { edited(mission().starter_code); state.editing = false; renderCode(); });
+$('custom-word').addEventListener('input',answerChanged);
 $('custom-word-form').addEventListener('submit',event => {event.preventDefault(); const word = $('custom-word').value.trim(); if (word) insert(word); else {$('custom-word').focus();status('Type the word you want to try.');} });
 $('hint-button').addEventListener('click', () => { const open = $('hint-content').hidden; $('hint-content').hidden = !open; $('hint-button').setAttribute('aria-expanded',open); });
 $('check-code').addEventListener('click',checkCode);

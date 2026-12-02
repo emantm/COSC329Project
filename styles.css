@@ -16,6 +16,7 @@
 @media(max-width:760px){.game-layout{display:flex;flex-direction:column;align-items:stretch;gap:0}.mission-main{display:contents}.coach-column{order:2;margin-top:22px;width:100%}.checks-section{order:3;margin-top:22px;width:100%}.mission-heading{margin-bottom:12px}.mission-main h1{margin-bottom:12px}}
 
 /* Legible task text and controls at every size. */
+.raw-prediction{display:inline-block;margin:3px 5px 3px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--secondary);font:12px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;max-width:100%}
 .step p{font-size:16px;line-height:1.75}.mission-description{font-size:16px}.mission-pill{font-size:14px}.suggestion-instruction,.action-status,.hint-content p{font-size:14px}.custom-word-form label,.hint-button{font-size:14px}.custom-word-form input{font-size:14px}.word-button{font-size:14px}.test-row{font-size:14px}.test-row p{font-size:12px}.compare-panel summary,.model-select,.compare-model label,.compare-body>p{font-size:14px}.compare-words .word-button{font-size:13px}.code-preview,.code-input{font-size:13px}
 @media(max-width:480px){.mission-pill{font-size:12px}.step p{font-size:15px}.code-preview,.code-input{font-size:12.5px}.test-row{font-size:13px}.compare-body>.small-note{font-size:12px}}
 @media(pointer:coarse){.custom-word-form input,.code-input{font-size:16px}}
