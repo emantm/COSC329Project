@@ -146,7 +146,7 @@ async function requestSuggestions() {
   const data = await api('/suggest',{mission_id:id,code:prompt,models:[$('model-a').value,$('model-b').value]});
   if (token !== state.request || id !== mission().id || source !== code()) return;
   state.predictions = data.results; renderSuggestions();
-  $('suggestion-instruction').textContent = 'These are guesses. Choose one, or type your own.';
+  $('suggestion-instruction').textContent = 'Choose a suggested word or type your own.';
  } catch (error) {
   if (token !== state.request) return;
   $('suggestion-instruction').textContent = 'Suggestions aren’t available right now.';

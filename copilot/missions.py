@@ -212,9 +212,9 @@ def check_mission(mission_id, code):
                 end = len(code) - len(after) if after else len(code)
                 word = code[len(before):end]
                 if word.isidentifier():
-                    location = f' on line {result["line"]}' if result.get('line') else ''
-                    message = (f'The word “{word}” does not fit this gap{location}. '
-                               'Copilot suggestions can be wrong. Try another word or open Hint.')
+                    location = f'line {result["line"]}' if result.get('line') else 'this statement'
+                    message = (f'The word “{word}” does not complete {location}. '
+                               'Replace it with another keyword or select Hint.')
         return failed_checks(mission, message)
     tests = result['tests']
     passed_count = sum(test['passed'] for test in tests)

@@ -79,8 +79,9 @@ class MissionTests(unittest.TestCase):
         mission = get_mission('win-percentage')
         wrong = check_mission(mission['id'], mission['starter_code'].replace('___', 'self'))
         self.assertFalse(wrong['passed'])
-        self.assertIn('“self” does not fit this gap on line 4', wrong['message'])
-        self.assertIn('open Hint', wrong['message'])
+        self.assertIn('“self” does not complete line 4', wrong['message'])
+        self.assertIn('select Hint', wrong['message'])
+        self.assertNotIn('Copilot suggestions can be wrong', wrong['message'])
         self.assertNotIn('return', wrong['message'])
         self.assertTrue(all(test['actual'] == 'Not run' for test in wrong['tests']))
         corrected = check_mission(mission['id'], mission['starter_code'].replace('___', 'return'))
@@ -95,7 +96,7 @@ class MissionTests(unittest.TestCase):
         self.assertFalse(result['passed'])
         self.assertIn('line 4', result['message'])
         self.assertIn('indentation', result['message'])
-        self.assertNotIn('“return” does not fit', result['message'])
+        self.assertNotIn('“return” does not complete', result['message'])
 
     def test_calls_imports_attributes_and_infinite_loops_are_rejected(self):
         bodies = ['import os\n    return 0', 'return sum(scores)',

@@ -42,9 +42,9 @@ def validate(payload):
         tree = ast.parse(code)
     except (SyntaxError, ValueError) as error:
         line = getattr(error, 'lineno', None)
-        location = f' on line {line}' if line else ''
+        location = f'line {line}' if line else 'the code'
         raise CodeSyntaxError(
-            f'Python could not read the code{location}. Check the keyword and indentation.', line
+            f'Check {location} for a missing keyword, colon, or incorrect indentation.', line
         ) from None
     nodes = list(ast.walk(tree))
     if len(nodes) > 300:
