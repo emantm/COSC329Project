@@ -78,7 +78,7 @@
   </section>
   <aside class="coach-column" aria-label="Copilot help">
    <section class="coach-card">
-    <div class="coach-heading"><span class="copilot-mark"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Copilot suggestions</h2><p>Suggested words for the gap.</p></div></div>
+    <div class="coach-heading"><span class="copilot-mark"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Copilot suggestions</h2><p>Words that fit this Python statement.</p></div></div>
     <p id="suggestion-instruction" class="suggestion-instruction">Try one of these words, or add your own.</p>
     <div id="suggestions" class="suggestions" aria-label="Copilot word suggestions"></div>
     <form id="custom-word-form" class="custom-word-form"><label for="custom-word">Or type your own word</label><div><input id="custom-word" name="word" placeholder="Type a Python word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button id="insert-word" class="button button-small" type="submit">Add</button></div></form>
@@ -88,7 +88,7 @@
     <button id="hint-button" class="hint-button" aria-expanded="false" aria-controls="hint-content"><svg class="icon"><use href="#i-light"/></svg>Hint</button>
     <div id="hint-content" class="hint-content" hidden><span>HINT</span><p id="hint-text"></p></div>
    </section>
-   <details class="compare-panel" id="compare-panel"><summary><svg class="icon"><use href="#i-sliders"/></svg>Compare models<span class="chevron"></span></summary><div class="compare-body"><p>Select two models to compare their suggestions.</p><div class="compare-model"><label for="model-a">Copilot A</label><select id="model-a" class="model-select"></select><div id="compare-a" class="compare-words"></div></div><div class="compare-model"><label for="model-b">Copilot B</label><select id="model-b" class="model-select"></select><div id="compare-b" class="compare-words"></div></div><p class="small-note">Suggestions come from trained models. Hints are written for each exercise.</p></div></details>
+   <details class="compare-panel" id="compare-panel"><summary><svg class="icon"><use href="#i-sliders"/></svg>Compare models<span class="chevron"></span></summary><div class="compare-body"><p>Raw predictions from each model, before checking whether they fit the code.</p><div class="compare-model"><label for="model-a">Copilot A</label><select id="model-a" class="model-select"></select><div id="compare-a" class="compare-words"></div></div><div class="compare-model"><label for="model-b">Copilot B</label><select id="model-b" class="model-select"></select><div id="compare-b" class="compare-words"></div></div><p class="small-note">The game filters suggestions using Python syntax. Run the checks to test what your function does. Hints are written for each exercise.</p></div></details>
 
   </aside>
  </div>

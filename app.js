@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const screens = ['welcome-screen', 'game-screen', 'finish-screen'];
 const STORAGE_KEY = 'codequest-progress-v1';
-const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
+const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], gamePredictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
 let page = 'welcome';
 const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-' + name); svg.append(use); return svg; };
 const mission = () => state.missions[state.current];
@@ -127,25 +127,27 @@ function edited(source) {
  $('custom-word').value = '';
  state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); save();
  status(source.includes('___') ? 'Choose a suggestion, type a word, or open a hint.' : 'Code updated. Run the checks to test it.');
- if (source.includes('___')) requestSuggestions(); else { state.predictions = []; renderSuggestions(); }
+ if (source.includes('___')) requestSuggestions(); else { state.predictions = []; state.gamePredictions = []; renderSuggestions(); }
 }
 function wordButton(word) {
  const button = document.createElement('button'); button.type = 'button'; button.className = 'word-button'; button.textContent = word; button.addEventListener('click', () => insert(word)); return button;
 }
 function renderSuggestions() {
  const container = $('suggestions'); container.replaceChildren();
- const words = [...new Set(state.predictions.flatMap(result => result.predictions))];
+ const words = [...new Set(state.gamePredictions.flatMap(result => result.predictions))];
  words.forEach(word => container.append(wordButton(word)));
  ['a','b'].forEach((side,index) => {
   const part = $('compare-' + side); part.replaceChildren();
-  for (const word of state.predictions[index]?.predictions || []) part.append(wordButton(word));
+  for (const word of state.predictions[index]?.predictions || []) {
+   const prediction = document.createElement('span'); prediction.className = 'raw-prediction'; prediction.textContent = word; part.append(prediction);
+  }
  });
  if (!words.length) {
   const note = document.createElement('p'); note.className = 'suggestion-empty'; note.textContent = code().includes('___') ? 'You can always type your own word or open a hint.' : 'Word added. Check your code, or edit it to try another idea.'; container.append(note);
  }
 }
 async function requestSuggestions() {
- const token = ++state.request, id = mission().id, source = code(); state.predictions = []; renderSuggestions();
+ const token = ++state.request, id = mission().id, source = code(); state.predictions = []; state.gamePredictions = []; renderSuggestions();
  let prompt = source;
  if (!prompt.includes('___') && state.lastInsertion) {
   const {index,word} = state.lastInsertion;
@@ -157,8 +159,8 @@ async function requestSuggestions() {
  try {
   const data = await api('/suggest',{mission_id:id,code:prompt,models:[$('model-a').value,$('model-b').value]});
   if (token !== state.request || id !== mission().id || source !== code()) return;
-  state.predictions = data.results; renderSuggestions();
-  $('suggestion-instruction').textContent = 'Choose a suggested word or type your own.';
+  state.predictions = data.results; state.gamePredictions = data.game_results || []; renderSuggestions();
+  $('suggestion-instruction').textContent = state.gamePredictions.some(result => result.predictions.length) ? 'Choose a word that fits the code, then run the checks.' : 'Type your answer or select Hint for help.';
  } catch (error) {
   if (token !== state.request) return;
   $('suggestion-instruction').textContent = 'Suggestions aren’t available right now.';
@@ -178,7 +180,7 @@ function insert(word) {
  return true;
 }
 function selectMission(index) {
- state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = [];
+ state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = []; state.gamePredictions = [];
  const current = mission();
  state.lastInsertion = recoverInsertion(code());
  $('mission-concept').textContent = current.concept || 'Python basics'; $('mission-index').textContent = 'EXERCISE ' + (index + 1) + ' / ' + state.missions.length;

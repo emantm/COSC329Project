@@ -55,20 +55,29 @@ class EditorTests(unittest.TestCase):
         self.assertFalse(json.loads(body)['model_ready'])
 
     def test_two_models_receive_same_prefix(self):
-        with patch('editor.complete', side_effect=lambda bundle, model, source: {'model': model}) as predict:
+        with patch('editor.complete', side_effect=lambda bundle, model, source: {'model': model}) as predict, \
+                patch('editor.complete_game') as game_predict:
             headers, body = request('POST', '/complete', {'source': 'team.', 'models': ['word-3', 'ast']})
         self.assertIn(b'200 OK', headers)
         self.assertEqual([c.args[2] for c in predict.call_args_list], ['team.', 'team.'])
         self.assertEqual(len(json.loads(body)['results']), 2)
+        self.assertNotIn('game_results', json.loads(body))
+        game_predict.assert_not_called()
 
     def test_mission_suggestions_use_only_text_before_blank(self):
         code = 'def team_total(scores):\n    total = 0\n    ___ score in scores:\n        total += score\n    return total'
-        with patch('editor.complete', side_effect=lambda bundle, model, source: {'model': model}) as predict:
+        with patch('editor.complete', side_effect=lambda bundle, model, source: {'model': model, 'predictions': ['self']}) as predict, \
+                patch('editor.complete_game', side_effect=lambda bundle, model, mission_id, source:
+                      {'model': model, 'predictions': ['for']}) as game_predict:
             headers, body = request('POST', '/suggest',
                                     {'mission_id': 'team-total', 'code': code, 'models': ['word-6', 'ast']})
         self.assertIn(b'200 OK', headers)
         self.assertEqual([c.args[2] for c in predict.call_args_list], [code.split('___')[0]] * 2)
-        self.assertEqual(json.loads(body)['placeholder'], '___')
+        self.assertEqual([c.args[3] for c in game_predict.call_args_list], [code] * 2)
+        result = json.loads(body)
+        self.assertEqual(result['placeholder'], '___')
+        self.assertEqual([row['predictions'] for row in result['results']], [['self']] * 2)
+        self.assertEqual([row['predictions'] for row in result['game_results']], [['for']] * 2)
 
     def test_real_mission_checks_do_not_require_models(self):
         headers, body = request('POST', '/check',

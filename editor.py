@@ -10,6 +10,7 @@ from copilot.dataset import ROOT, load_lock
 from copilot.predict import MODEL_IDS, complete
 from copilot.train import load_models
 from copilot.missions import check_mission, public_missions, suggestion_prefix
+from copilot.game_suggestions import complete_game
 
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
           '/index.html': ('index.html', 'text/html; charset=utf-8'),
@@ -107,7 +108,10 @@ class Handler(BaseHTTPRequestHandler):
         # A parser instance is shared; serialize inference in the threaded server.
         with self.server.inference_lock:
             results = [complete(self.server.bundle, model, source) for model in models]
-        self.respond({'results': results, **({'placeholder': '___'} if path == '/suggest' else {})})
+            game_results = ([complete_game(self.server.bundle, model, data['mission_id'], data['code'])
+                             for model in models] if path == '/suggest' else None)
+        self.respond({'results': results, **({'placeholder': '___', 'game_results': game_results}
+                                            if path == '/suggest' else {})})
 
     def log_message(self, *args):
         pass

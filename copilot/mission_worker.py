@@ -4,7 +4,8 @@ This is a restricted teaching runner, not a general-purpose Python sandbox.
 Only the syntax required by the exercises is accepted, with no calls, imports,
 attributes, subscripts, or access to builtins. The parent imposes a wall timeout.
 """
-import ast
+import importlib.util
+from pathlib import Path
 import json
 import math
 import sys
@@ -18,68 +19,14 @@ except (ImportError, OSError, ValueError):
     # The syntax restrictions and parent wall timeout also apply on Windows.
     pass
 
-ALLOWED = {
-    ast.Module, ast.FunctionDef, ast.arguments, ast.arg, ast.Return, ast.Assign,
-    ast.AugAssign, ast.For, ast.If, ast.Compare, ast.BinOp, ast.Name, ast.Load,
-    ast.Store, ast.Constant, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv,
-    ast.Mod, ast.Eq, ast.NotEq, ast.Gt, ast.GtE, ast.Lt, ast.LtE, ast.And,
-    ast.Or, ast.BoolOp, ast.UnaryOp, ast.Not, ast.UAdd, ast.USub, ast.Pass,
-    ast.Break, ast.Continue, ast.Expr,
-}
-
-
-class CodeSyntaxError(ValueError):
-    def __init__(self, message, line):
-        super().__init__(message)
-        self.line = line
-
-
-def validate(payload):
-    code = payload['code']
-    if not isinstance(code, str) or len(code) > 4000:
-        raise ValueError('Keep this short exercise under 4,000 characters.')
-    try:
-        tree = ast.parse(code)
-    except (SyntaxError, ValueError) as error:
-        line = getattr(error, 'lineno', None)
-        location = f'line {line}' if line else 'the code'
-        raise CodeSyntaxError(
-            f'Check {location} for a missing keyword, colon, or incorrect indentation.', line
-        ) from None
-    nodes = list(ast.walk(tree))
-    if len(nodes) > 300:
-        raise ValueError('This exercise needs only a few lines. Try a shorter version.')
-    if len(tree.body) != 1 or not isinstance(tree.body[0], ast.FunctionDef):
-        raise ValueError('Keep one function for this exercise, with no code outside it.')
-    function = tree.body[0]
-    if function.name != payload['function_name']:
-        raise ValueError(f'Keep the function name {payload["function_name"]} so the checks can find it.')
-    args = function.args
-    if ([a.arg for a in args.args] != payload['arguments'] or args.posonlyargs or
-            args.kwonlyargs or args.defaults or args.kw_defaults or args.vararg or args.kwarg or
-            function.decorator_list or function.returns or any(a.annotation for a in args.args)):
-        raise ValueError('Keep the original function name and inputs from the exercise.')
-    for node in nodes:
-        if type(node) not in ALLOWED:
-            raise ValueError('Use the exercise’s basic Python only: calculations, loops, conditions, and return. Imports and function calls are not needed.')
-        if isinstance(node, ast.FunctionDef) and node is not function:
-            raise ValueError('One function is enough for this exercise.')
-        if isinstance(node, ast.Name) and (node.id.startswith('_') or len(node.id) > 40):
-            raise ValueError('Use simple variable names for this exercise.')
-        if isinstance(node, ast.Constant):
-            value = node.value
-            if type(value) not in (int, float, str, bool, type(None)):
-                raise ValueError('Use ordinary numbers or short text in this exercise.')
-            if isinstance(value, str) and len(value) > 64:
-                raise ValueError('This exercise needs only short text values.')
-            if isinstance(value, (int, float)) and (not math.isfinite(value) or abs(value) > 10000):
-                raise ValueError('Keep numbers between -10,000 and 10,000 for this exercise.')
-        if isinstance(node, ast.For):
-            if not isinstance(node.iter, ast.Name) or node.iter.id not in payload['arguments']:
-                raise ValueError('Loop directly over the list supplied to the function.')
-            if any(isinstance(child, ast.For) for statement in node.body for child in ast.walk(statement)):
-                raise ValueError('This exercise only needs one loop at a time.')
-    return tree
+# -I -S intentionally omits this script's directory from sys.path. Load only
+# the owned sibling validator, without importing a package or touching limits
+# in the parent web server.
+_spec = importlib.util.spec_from_file_location(
+    '_exercise_validation', Path(__file__).with_name('exercise_validation.py'))
+_validator = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_validator)
+CodeSyntaxError, validate = _validator.CodeSyntaxError, _validator.validate
 
 
 def display(value):

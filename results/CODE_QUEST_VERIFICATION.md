@@ -1,6 +1,6 @@
-# Code Quest verification · December 1, 2026
+# Code Quest verification · December 2, 2026
 
-The working tree passed **44 automated tests** after the game pivot. This includes
+The working tree passed **50 automated tests** after the suggestion-flow fix. This includes
 the original model/data tests, exercise API tests, and the restricted Python runner.
 Three corpus/model integration tests require local downloads and training artifacts;
 they are skipped when those inputs are absent.
@@ -20,8 +20,10 @@ Verified behavior:
   top-level effects, unknown exercises, and oversized input are rejected.
 - The parent timeout handles a worker that takes too long.
 - Unicode comments are accepted without truncating the worker request.
-- Exercise suggestions use the same code prefix for both real prediction models,
-  with no future suffix supplied and no correct keyword inserted into predictions.
+- Raw comparison predictions use the same code prefix for both real models, with
+  no suffix supplied. The main game's separate syntax filter checks the whole
+  visible function and its bound variables, without executing tests or injecting
+  an expected answer. Raw benchmark predictions remain unchanged.
 - The welcome route, exercise list, and Python checks remain available when model
   artifacts are missing; suggestion requests explain that state.
 
@@ -72,3 +74,38 @@ of checks, including all five direct typed answers (25/25 function checks), repl
 an earlier incorrect word, invalid input without stale submission, reset, explicit
 Add/Enter, full editing, preserved custom bodies, and delayed-check invalidation.
 `code-quest-answer-entry.png` shows a passing direct-entry answer.
+
+The earlier browser checks supplied known answers and missed a usability defect:
+raw top-three model predictions offered no passing answer for three exercises.
+The main list now ranks the full training vocabulary with the selected models,
+then filters candidates using Python syntax and the shared runner constraints.
+Raw predictions remain visible as noninteractive text in Compare models.
+
+On December 2, the complete 50-test Python suite passed locally (no skips), and
+`tools/test_suggestion_flow.cjs` clicked every displayed main suggestion through
+all five exercises in a fresh headless Chromium context. These are observed game
+checks, separate from the held-out benchmark:
+
+| Exercise | Displayed word and functional checks passed |
+|---|---|
+| Win percentage | `return` 5/5; `not` 1/5 |
+| Total score | `for` 5/5 |
+| Count wins | `if` 5/5 |
+| Match points | `else` 5/5 |
+| Bonus points | `or` 3/5; `and` 5/5 |
+
+All seven displayed choices executed the checks, with no syntax/runner rejection.
+Each exercise had a passing suggestion, and the full game reached five completion
+badges. Retaining incorrect but syntactically valid `not` and `or` demonstrates
+that the filter does not select choices by functional test outcomes. The browser
+test also switched all 21 model options, checked raw comparison rendering, checked
+manual entry when filtered choices are empty, and rejected a stale response from
+an earlier exercise. No browser runtime errors were observed.
+
+The nine answer-entry regression groups were rerun successfully after this change.
+An additional browser check saved `self` in Win percentage, reloaded the page,
+replaced it with the displayed `return` choice, and passed all five checks. The
+expanded comparison panel fit widths of 320, 375, and 390 pixels without page overflow.
+`suggestion-flow-results.json` records the new browser run, and
+`code-quest-suggestions.png` shows the last exercise with all five checks passed.
+The original benchmark files were not regenerated or modified.

@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "exercises": [
+    {
+      "exercise": "Win percentage",
+      "offered": [
+        "return",
+        "not"
+      ],
+      "attempts": [
+        {
+          "word": "return",
+          "passed": true,
+          "checksPassed": 5,
+          "total": 5
+        },
+        {
+          "word": "not",
+          "passed": false,
+          "checksPassed": 1,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "exercise": "Total score",
+      "offered": [
+        "for"
+      ],
+      "attempts": [
+        {
+          "word": "for",
+          "passed": true,
+          "checksPassed": 5,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "exercise": "Count wins",
+      "offered": [
+        "if"
+      ],
+      "attempts": [
+        {
+          "word": "if",
+          "passed": true,
+          "checksPassed": 5,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "exercise": "Match points",
+      "offered": [
+        "else"
+      ],
+      "attempts": [
+        {
+          "word": "else",
+          "passed": true,
+          "checksPassed": 5,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "exercise": "Bonus points",
+      "offered": [
+        "or",
+        "and"
+      ],
+      "attempts": [
+        {
+          "word": "or",
+          "passed": false,
+          "checksPassed": 3,
+          "total": 5
+        },
+        {
+          "word": "and",
+          "passed": true,
+          "checksPassed": 5,
+          "total": 5
+        }
+      ]
+    }
+  ],
+  "modelConfigurationsChecked": [
+    "letter-1",
+    "letter-2",
+    "letter-3",
+    "letter-4",
+    "letter-5",
+    "letter-6",
+    "letter-7",
+    "letter-8",
+    "letter-9",
+    "letter-10",
+    "word-1",
+    "word-2",
+    "word-3",
+    "word-4",
+    "word-5",
+    "word-6",
+    "word-7",
+    "word-8",
+    "word-9",
+    "word-10",
+    "ast"
+  ],
+  "finishBadges": 5,
+  "regressions": [
+    "Empty filtered lists never expose raw choices; manual entry still works.",
+    "A delayed old-exercise response cannot overwrite either current suggestion list."
+  ],
+  "errors": []
+}
