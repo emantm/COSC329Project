@@ -33,8 +33,7 @@ code; model suggestions become available after the training steps below.
 
 On macOS, after installing the dependencies, double-click
 `Start Mini Copilot.command` to launch the game. Opening `index.html` directly does
-not start its Python services. The header and welcome page use the supplied
-CodeQuest artwork in `assets/codequest-logo.png`.
+not start its Python services.
 
 ## Play Code Quest
 

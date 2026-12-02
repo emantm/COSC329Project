@@ -46,9 +46,10 @@ phrases were checked as absent from the rendered page and title. Welcome and gam
 layouts fit 320, 375, 390, and 1365 pixels without horizontal page overflow. No
 browser runtime errors were observed in the exercised flows.
 
-The supplied CodeQuest logo is served from `assets/codequest-logo.png`. Its bytes
-match the uploaded image exactly; the app displays it without cropping or
-recolouring. It appears in the header and welcome page, and is also the tab icon.
+The header uses the original text wordmark and code icon. The welcome page shows
+the code-completion illustration. The supplied knight image is retained as an
+unused source asset; it is not displayed in the interface or used for the tab icon.
+The five exercises and direct instruction copy are unchanged.
 
 The current screenshots are `code-quest-welcome.png` and `code-quest-game.png`.
 The older `VERIFICATION.md` and `editor-preview.png` describe the pre-pivot editor.
