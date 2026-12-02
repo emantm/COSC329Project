@@ -75,6 +75,28 @@ class MissionTests(unittest.TestCase):
         self.assertIn('line 1', syntax['message'])
         self.assertNotIn('Traceback', json.dumps(syntax))
 
+    def test_wrong_suggestion_explains_retry_and_correct_answer_passes(self):
+        mission = get_mission('win-percentage')
+        wrong = check_mission(mission['id'], mission['starter_code'].replace('___', 'self'))
+        self.assertFalse(wrong['passed'])
+        self.assertIn('“self” does not fit this gap on line 4', wrong['message'])
+        self.assertIn('open Hint', wrong['message'])
+        self.assertNotIn('return', wrong['message'])
+        self.assertTrue(all(test['actual'] == 'Not run' for test in wrong['tests']))
+        corrected = check_mission(mission['id'], mission['starter_code'].replace('___', 'return'))
+        self.assertTrue(corrected['passed'])
+        self.assertEqual(corrected['passed_count'], 5)
+
+    def test_edited_indentation_is_not_reported_as_a_bad_suggestion(self):
+        mission = get_mission('win-percentage')
+        source = mission['starter_code'].replace('___', 'return').replace(
+            '    return wins / games * 100', '  return wins / games * 100')
+        result = check_mission(mission['id'], source)
+        self.assertFalse(result['passed'])
+        self.assertIn('line 4', result['message'])
+        self.assertIn('indentation', result['message'])
+        self.assertNotIn('“return” does not fit', result['message'])
+
     def test_calls_imports_attributes_and_infinite_loops_are_rejected(self):
         bodies = ['import os\n    return 0', 'return sum(scores)',
                   'return scores.__class__', 'while True:\n        pass']

@@ -8,6 +8,20 @@ let page = 'welcome';
 const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-' + name); svg.append(use); return svg; };
 const mission = () => state.missions[state.current];
 const code = () => state.codes[mission().id] ?? mission().starter_code;
+const WORD_PATTERN = /^[_\p{ID_Start}][\p{ID_Continue}]*$/u;
+const isWord = word => WORD_PATTERN.test(word) && WORD_PATTERN.test(word.normalize('NFKC'));
+function recoverInsertion(source) {
+ const parts = mission().starter_code.split('___');
+ if (parts.length !== 2) return null;
+ const [before, after] = parts;
+ if (!source.startsWith(before) || !source.endsWith(after)) return null;
+ const end = source.length - after.length;
+ if (end <= before.length) return null;
+ const word = source.slice(before.length, end);
+ if (word === '___' || !isWord(word)) return null;
+ // Recover only a single-word edit; never replace a player's changed function body.
+ return {index: before.length, word};
+}
 const label = id => id === 'ast' ? 'Syntax model (AST)' : (id.startsWith('word') ? 'Word' : 'Letter') + ' model · n = ' + id.split('-')[1];
 function status(message, error = false) { $('action-status').textContent = message; $('action-status').classList.toggle('is-error', error); }
 async function api(path, data) {
@@ -99,7 +113,7 @@ function clearResult() {
 }
 function edited(source) {
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source;
- state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = null; clearResult(); renderCode(); save();
+ state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); save();
  status(source.includes('___') ? 'Choose a suggestion, type a word, or open a hint.' : 'Code updated. Run the checks to test it.');
  if (source.includes('___')) requestSuggestions(); else { state.predictions = []; renderSuggestions(); }
 }
@@ -140,9 +154,10 @@ async function requestSuggestions() {
  }
 }
 function insert(word) {
- if (!/^[_\p{L}][\p{L}\p{N}_]*$/u.test(word)) { status('Use one Python word, such as a keyword or a name.',true); return; }
+ if (!isWord(word)) { status('Use one Python word, such as a keyword or a name.',true); return; }
  const source = code(); let index = source.indexOf('___'), length = 3;
- if (index < 0 && state.lastInsertion && source.slice(state.lastInsertion.index,state.lastInsertion.index + state.lastInsertion.word.length) === state.lastInsertion.word) { index = state.lastInsertion.index; length = state.lastInsertion.word.length; }
+ const previous = state.lastInsertion || recoverInsertion(source);
+ if (index < 0 && previous && source.slice(previous.index,previous.index + previous.word.length) === previous.word) { index = previous.index; length = previous.word.length; }
  if (index < 0) { status('Use Edit code or Reset exercise to try another word.',true); return; }
  state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source.slice(0,index) + word + source.slice(index + length); state.lastInsertion = {index,word};
  state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); clearResult(); renderCode(); save();
@@ -152,6 +167,7 @@ function insert(word) {
 function selectMission(index) {
  state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = [];
  const current = mission();
+ state.lastInsertion = recoverInsertion(code());
  $('mission-concept').textContent = current.concept || 'Python basics'; $('mission-index').textContent = 'EXERCISE ' + (index + 1) + ' / ' + state.missions.length;
  $('mission-title').textContent = current.title; $('mission-description').textContent = current.instruction || current.description;
  $('code-filename').textContent = current.id.replaceAll('-','_') + '.py'; $('hint-text').textContent = current.hint; $('hint-content').hidden = true; $('hint-button').setAttribute('aria-expanded','false');

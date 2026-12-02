@@ -28,6 +28,12 @@ ALLOWED = {
 }
 
 
+class CodeSyntaxError(ValueError):
+    def __init__(self, message, line):
+        super().__init__(message)
+        self.line = line
+
+
 def validate(payload):
     code = payload['code']
     if not isinstance(code, str) or len(code) > 4000:
@@ -37,7 +43,9 @@ def validate(payload):
     except (SyntaxError, ValueError) as error:
         line = getattr(error, 'lineno', None)
         location = f' on line {line}' if line else ''
-        raise ValueError(f'Python could not read the code{location}. Check the keyword and indentation.') from None
+        raise CodeSyntaxError(
+            f'Python could not read the code{location}. Check the keyword and indentation.', line
+        ) from None
     nodes = list(ast.walk(tree))
     if len(nodes) > 300:
         raise ValueError('This exercise needs only a few lines. Try a shorter version.')
@@ -117,6 +125,8 @@ if __name__ == '__main__':
         # JSON escapes can expand a 4,000-character Unicode comment substantially.
         payload = json.loads(sys.stdin.read(65536))
         result = run(payload)
+    except CodeSyntaxError as error:
+        result = {'error': str(error), 'error_kind': 'syntax', 'line': error.line}
     except ValueError as error:
         result = {'error': str(error)}
     except Exception:

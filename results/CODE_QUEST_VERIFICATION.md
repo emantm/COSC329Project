@@ -1,6 +1,6 @@
 # Code Quest verification · December 1, 2026
 
-The working tree passed **42 automated tests** after the game pivot. This includes
+The working tree passed **44 automated tests** after the game pivot. This includes
 the original model/data tests, exercise API tests, and the restricted Python runner.
 Three corpus/model integration tests require local downloads and training artifacts;
 they are skipped when those inputs are absent.
@@ -13,7 +13,9 @@ Verified behavior:
   division by zero when its guard is removed.
 - Match-points checks cover both branches and equality at the threshold. Bonus
   checks fail when `or` is used in place of the required `and`.
-- Unfilled gaps and Python syntax errors produce concise feedback.
+- Unfilled gaps and Python syntax errors produce concise feedback. A syntax error
+  caused solely by an inserted word names that word and suggests retrying or Hint;
+  separate indentation edits retain syntax/indentation feedback.
 - Imports, arbitrary calls, attribute access, while loops, changed signatures,
   top-level effects, unknown exercises, and oversized input are rejected.
 - The parent timeout handles a worker that takes too long.
@@ -53,3 +55,9 @@ The five exercises and direct instruction copy are unchanged.
 
 The current screenshots are `code-quest-welcome.png` and `code-quest-game.png`.
 The older `VERIFICATION.md` and `editor-preview.png` describe the pre-pivot editor.
+
+Retry regression checks also verified replacing an incorrect saved word after a
+reload, after revisiting an exercise, and after editing only the keyword. Recovery
+requires the exact starter-code prefix and suffix, so custom function-body edits
+are preserved. All five corrected functions passed their 25 checks in the browser.
+`code-quest-retry.png` shows a corrected first exercise.

@@ -43,7 +43,8 @@ not start its Python services.
 3. Click **Check code** to run five examples of the exercise's function. Each
    result shows what was expected and what the function returned.
 4. Use **Hint**, try a different word, or choose **Edit code** to
-   adjust the function. **Reset exercise** restores its starter code.
+   adjust the function. You can replace a saved word after reloading or revisiting
+   an exercise. **Reset exercise** restores its starter code.
 5. After all five checks pass, continue with **Next exercise**. Finishing all five
    exercises opens the completion page.
 
@@ -119,7 +120,7 @@ Their reported scores are not an independent estimate after selection. Re-runnin
 python -m unittest discover -s tests -v
 ```
 
-The current local working tree passed **42 automated tests**, including model,
+The current local working tree passed **44 automated tests**, including model,
 dataset, HTTP, and exercise-runner checks. Three corpus/model integration tests
 require the downloaded dataset and training artifacts; they are skipped when those
 inputs are absent. The remaining tests do not require a corpus download.

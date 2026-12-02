@@ -209,7 +209,7 @@ add actual correct/incorrect outputs, zero-game handling, unsupported-code
 rejection, preserved function signatures, Unicode input, and timeout handling.
 HTTP checks cover the new exercise routes and operation without model artifacts.
 
-The five-exercise Code Quest working tree passed all 42 local automated tests. Its current
+The five-exercise Code Quest working tree passed all 44 local automated tests. Its current
 backend verification is recorded in `results/CODE_QUEST_VERIFICATION.md`. Browser
 verification is tracked separately and should not be inferred from unit-test
 results.
