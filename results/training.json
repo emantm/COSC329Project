@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lock_sha256": "082a4083f67a5493682d2feb2b70008fe824ee1e6d0def98f763fff5f66de9e8",
   "training_projects": [
     "andrewRowlinson/mplsoccer",
@@ -23,6 +23,7 @@
     }
   },
   "candidate_limit": 256,
-  "training_seconds": 7.32765025,
-  "ast_training_examples": 3380
+  "training_seconds": 11.388736041,
+  "ast_training_examples": 3380,
+  "ast_token_examples": 17318
 }

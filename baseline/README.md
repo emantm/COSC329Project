@@ -1,9 +1,7 @@
 # Supplied baseline
 
-`Assignment-Copilot.zip` is the unmodified user-provided attachment from the
-prior “Build Code Copilot Models” conversation. The referenced `/mnt/data` path
-was not present on this Mac; the attachment was recovered from the conversation's
-local file-preview path.
+`Assignment-Copilot.zip` is the starter project supplied for this assignment,
+kept here unmodified.
 
 SHA256: `3066098a87e7869fe289da6d337608c1b6f18011a72220efd2aaa0ed3255afb0`
 

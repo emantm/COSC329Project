@@ -1,26 +1,49 @@
-# Mini-Copilot implementation and evaluation
+# Mini-Copilot: code autocompletion with n-gram and syntax-tree models
 
-## Assignment scope and baseline
+## Introduction
 
-The supplied `Assignment-Copilot.zip` is an assignment-retrieval chatbot with ten
-mock coursework exercises, a BM25 JavaScript engine, an HTML interface, a standard
-library Python server, and socket-free server tests. It contains no sports source
-dataset, n-gram model implementation, or AST completion benchmark. Its existing
-chatbot measurements do not describe this project and were not reused as results.
+Mini-Copilot is a small code autocompleter for Python. While the user types in a
+browser editor, a model suggests the rest of the current word or the next piece of
+code, shown as grey text at the cursor and accepted with Tab. The aim of the project
+was to build and compare three families of language models for code, trained on the
+same data:
 
-Mini-Copilot keeps that local-browser delivery approach, adapts the server and its
-allowlisted asset handling, and extends the same socket-free HTTP testing approach.
-The original ZIP is kept unchanged, with its checksum in `baseline/README.md`.
+- **letter n-grams**, which predict the next character from the previous n−1
+  characters;
+- **word n-grams**, which predict the next Python token from the previous n−1 tokens;
+- an **AST model**, which predicts the next token from the position in the syntax
+  tree, recovered with an error-tolerant parser even when the code is unfinished.
 
-An intermediate version of this project (“Code Quest”) turned the editor into a
-fill-in-one-keyword exercise game. That did not meet the brief of a code
-autocompleter: the player chose one word for a marked gap rather than writing code
-with suggestions. This version replaces the game with an autocompleting editor and
-extends the models to predict any next token. The game remains in the Git history.
+Letter and word models are built for every n from 1 to 10, giving 21 configurations.
+All are trained on 7 sports-related open-source Python projects and tested on 3
+other projects they never saw. The editor shows any two configurations side by side,
+with an Inspector that explains each prediction.
 
-The available prior conversation specifies the one-person scope below. No separate
-assignment rubric was present in the ZIP, so this mapping covers the requirements in
-the request and prior chat, not an unseen marking rubric.
+The main result is that the AST model is the best autocompleter: it predicts the
+exact next token 43.0% of the time (61.3% within its top 3), against 36.0% for the
+best word model and 24.7% for the best letter model. Once the user has typed two
+characters of a name, all three families finish it correctly about two-thirds of the
+time. The report describes the editor, the data, the models and their training, the
+evaluation, testing, and a discussion of the results.
+
+## Background and starting point
+
+The project started from a supplied starter project, `Assignment-Copilot.zip`: an
+assignment-retrieval chatbot with ten mock coursework exercises, a BM25 JavaScript
+search engine, an HTML interface, a standard-library Python server and server tests.
+It contains no source-code dataset, n-gram models or completion benchmark, so its
+chatbot measurements were not reused. Mini-Copilot keeps its approach of a local
+Python server and a plain browser page, adapts its server code, and extends its
+server tests. The original ZIP is kept unchanged in `baseline/`, with its checksum.
+
+An earlier version of this project (“Code Quest”) turned the editor into an exercise
+game in which the player chose one keyword for a marked gap. That did not meet the
+brief of a code autocompleter, because the user was not writing code with
+suggestions. This version replaces the game with an autocompleting editor and
+extends the models to predict any next token, not just names. The game remains in
+the Git history.
+
+The project requirements, and where each is met:
 
 | Requirement | Implementation / evidence |
 |---|---|
@@ -183,6 +206,35 @@ syntax but cannot guarantee semantic validity, name availability, or valid full
 programs. Tree-sitter is loaded explicitly; no silent substitution is used if the
 required dependencies are missing.
 
+## Training
+
+`python -m copilot.train` fits all 21 configurations in one pass over the 56
+training files (7 projects); nothing from the 3 test projects is read. Training is
+counting, not gradient descent:
+
+1. **Tokenize** each file with Python's tokenizer (see *Data and preprocessing*).
+2. **Count n-grams.** For every position, the word model counts the next token after
+   each of the previous 0–9 tokens, and the letter model does the same over characters.
+   One set of counts serves every n, because an n-gram model only reads the counts of
+   order n−1 and below. The result has a word vocabulary of 2,034 tokens and a
+   letter vocabulary of 84 characters.
+3. **Probe the AST model.** For each sampled position the code *before* it is parsed
+   with Tree-sitter, the syntax path at that point is recovered, and the next token
+   is counted under each of the six context levels: **17,318 next-token examples**
+   and 3,380 identifier examples (for the original benchmark). Parsing only the
+   prefix makes training look like use: the model learns from incomplete code, which
+   is what it sees in the editor.
+4. **Save** the models to `artifacts/models.pkl.gz` with a schema version, so the
+   editor refuses model files from an older version instead of misreading them.
+
+Training takes about 11 seconds on a laptop. The fixed
+settings are: add-one smoothing (α = 1), orders 1–10, a 256-name candidate list for
+the identifier benchmark, a beam of 8 for letter models, a 40% confidence threshold
+for continuations, and cache weights of 0.3 (word completion) and 0.5 (next name).
+They were set by hand while building the editor, by checking its behaviour on small
+examples. They were not searched over on the test benchmark, and no validation set
+was used, which the Discussion returns to.
+
 ## Evaluation protocol
 
 ### Identifier benchmark (original)
@@ -245,9 +297,11 @@ are names or keywords. Each prompt is the code before the token.
 | Letter n=4 | 23.7% | 24.7% | 47.0% | 64.2% |
 | Letter n=1 | 0.0% | 1.3% | 1.7% | 54.1% |
 
-The AST model is clearly best at predicting the next token, largely because it knows
-which punctuation a construct needs next (it predicts the next name/keyword 18.3% of
-the time, against at most 10.3% for word models). Letter models generate plausible
+The AST model is best at predicting the next token. Its lead over word n=3 (129
+against 108 correct of 300) is unlikely to be chance: in a paired McNemar test, AST
+alone was right on 48 prompts and word n=3 alone on 27 (exact p = 0.02). The lead
+comes both from names and keywords (18.3% against 8.7%) and from punctuation and
+literals (60.9% against 55.7%). Letter models generate plausible
 punctuation but rarely the exact next name. Typed completion is close across
 families once two characters are known (52–67%). The file-name cache changes overall
 next-token accuracy by at most about one percentage point on these long library
@@ -259,32 +313,147 @@ another family (word n=3). As with the identifier benchmark, choosing them from 
 test results is **descriptive**, not an independent estimate. Full rows for all 21
 configurations are in `results/RESULTS.md` and `results/editor_evaluation.json`.
 
-## Checks and practical limits
+## Testing
 
-The test suite covers probability normalization and positive unknown probabilities
-for all n, backoff behavior, n-dependent predictions, file boundaries,
-error-tolerant parsing and construct recovery, Unicode offsets, prefix-only AST
-training (identifier and next-token), fragment handling, known edit distances,
-split integrity, checksum rejection, cross-split duplicate rejection, and HTTP
-request handling. Autocomplete tests cover Python spacing and block indentation,
-string/comment detection, the exactness of the fast word ranking, finishing words
-with every model, insertable next-token suggestions from every model, the new-name
-rule after `def`, names from the user's file, use of only the code before the
-cursor, Inspector fields, and literal placeholder selection. The local working tree
-passes all 46 tests; `results/VERIFICATION.md` records the run and the browser check.
+Testing has three parts, each with its own pass criterion.
 
-Results describe only this small, fixed code sample and 300-prompt samples per
-benchmark. Keywords, punctuation and repeated library patterns can make next-token
-accuracy look high; the 18% name/keyword accuracy of the best model is a better
-guide to how often a name suggestion is right. There are only three held-out
-projects, no confidence intervals and no study with users. Results may not
-generalize to other sports programs or repositories. The training corpus is
-library code, so suggestions favour its idioms (`self.`, `""` arguments) over
-beginner scripts. The token stream has no newline tokens, so models cannot
-predict line breaks; the editor relies on block headers and statement heuristics
-for line structure. Prefix parsing is tolerant, but lexical tokenization may
-recover only an initial portion of a malformed input. Probabilities are smoothed
-model scores, not calibrated confidence.
+| Kind of test | Passes when | Result |
+|---|---|---|
+| 46 unit and integration tests (`python -m unittest discover -s tests -v`) | Every test passes | 46/46 locally; GitHub Actions passes on Python 3.9 and 3.12 |
+| Model evaluation (`python -m copilot.evaluate`) | It produces the measurements in this report, and the identifier benchmark reproduces its 6,300 saved predictions exactly | Reproduced exactly; results above |
+| Browser test (`tools/test_editor.cjs`, Playwright) | Every scripted action in the real editor page succeeds with no page errors | Passed |
+
+The unit tests check the models directly: n-gram probabilities sum to 1 and stay
+positive for unknown symbols for every n, backoff works, n-grams never cross file
+boundaries, n changes predictions, Tree-sitter recovers incomplete code and Unicode
+offsets, AST training only parses code before each position, and edit distance
+gives known values. Dataset tests check the 10-project, 7/3 split and reject
+corrupted downloads, unsafe paths and duplicates across train and test. Autocomplete
+tests check Python spacing and indentation, string and comment detection, that the
+fast word ranking equals a brute-force ranking, that every model finishes a word and
+suggests insertable code, the new-name rule after `def`, names from the user's file,
+that only code before the cursor is used, the Inspector fields and literal
+placeholders. Server tests check the routes, request validation and cross-site
+protection. Four integration tests run on the real downloaded corpus and trained
+models, checking that no test prompt contains code after its target and that every
+one of the 21 models suggests code.
+
+The browser test types into the real editor: it accepts `ret` → `return` with Tab,
+checks that a bracket is suggested after `def add`, checks auto-indent after a block
+header, reads the Inspector for each model family, cycles alternatives with Alt+↓,
+dismisses with Esc, switches the active model, clicks a suggestion, and checks that
+no suggestion appears inside a string. `results/VERIFICATION.md` records the runs.
+
+## Discussion
+
+**What was expected.** The AST model being the best next-token predictor was
+expected. An n-gram model makes the Markov assumption: it sees only the last n−1
+tokens. Code structure reaches further back than that. Whether the next token should
+be `)`, `,` or `:` depends on a bracket or keyword that may be twenty tokens back. The
+syntax path summarises the whole left context, much as a context-free grammar tracks
+structure that a finite-window model cannot. It was also expected that typed
+completion would be similar across families (52–67%). Once two characters are typed,
+few known words match, and how frequent each word is matters more than the context.
+Word n=1, which ignores context entirely, still finishes 63.3% of names, although it
+predicts the next token only 4.7% of the time.
+
+**Word models stop improving after a few tokens of context.** Next-token accuracy
+rises from word n=1 (4.7%) to n=3 (36.0%) and then stays flat. On the identifier
+benchmark, n=6 to n=10 all score 48/300, and n=7 to n=10 differ on only a single
+prediction. This is the sparse-data
+problem from the course. The training set has about 300 KB of code, so long token
+sequences are rarely seen twice. On the test prompts, word n=3 finds its full 2-token
+context in training 62% of the time, but word n=10 finds its full 9-token context
+only 13% of the time. The rest back off to the same shorter contexts that smaller
+models use, so larger n adds almost nothing. Small n underfits (too little context);
+large n has too little data per context.
+
+**Letter models get worse with longer contexts. This was unexpected.** Letter
+accuracy peaks at n=4–5 (24.7% next token, 11.7% identifiers) and then falls (16.7% at
+n=8, and about 2% identifier accuracy from n=7 on). It does not plateau the way word models
+do. The cause is add-one smoothing together with how backoff works here: the model
+backs off only when a context was *never* seen. Character contexts are almost always
+seen (letter n=10 uses its full 9-character context 59% of the time), but often only a
+few times: 34% of letter n=10 predictions use a context seen fewer than five times.
+With 84 characters plus the unknown symbol, a context seen once gives its observed
+next character 2/86 ≈ 2.3% and every other character 1/86 ≈ 1.2%. The estimate is
+mostly the uniform prior, and the beam search multiplies these nearly flat
+distributions character after character. This is the known weakness of Laplace
+smoothing: it moves too much probability to unseen events when counts are small.
+
+**Other unusual results.**
+
+- *Very short letter models prefer short names.* Letter n=1 and 2 get 0–0.3% on the
+  identifier benchmark: they give the same answer to all 300 prompts, the one-letter
+  names `e` and `s`. A candidate's score is a product of character probabilities, so
+  every extra character lowers it, and with little context the shortest candidate
+  wins. This is the length bias of comparing sequences by raw probability.
+- *Word models memorise one training project.* Word n=7 to n=10 predict
+  `API_WEB_V1`, a constant repeated throughout the NHL API training project, for
+  48 of the 300 identifier prompts. A long context that matches that project's
+  repetitive code wins even in unrelated test files. This is overfitting to one
+  repetitive training project, and a reason to limit how much any one project can
+  contribute to the counts.
+- *Results go up and down between neighbouring n.* For example, word n=3 gets 35.3%
+  (model only) but n=4 gets 30.7%, and letter n=9 gets 21.0% against 16.7% for n=8.
+  With 300 prompts the 95% confidence interval around 43% is about ±5.6 points, so
+  differences of a few points between neighbouring n are mostly noise. The large gaps
+  are real: in paired McNemar tests, AST beats word n=3 (p = 0.02), and word n=3 beats
+  letter n=4 (p < 0.001).
+- *The names-in-file cache had almost no effect* (about ±1 point), although Tu et al.
+  found a cache helps code models. The test files are long library modules whose
+  most common names (such as `self`) the models already know from training, and the
+  cache only moves probability the model has already given to "some name". It should
+  matter more in short files a user writes, where the names just defined are new to
+  the model, but this benchmark does not measure that.
+- *Overall accuracy flatters the models.* Punctuation is easy: AST is right 60.9% of
+  the time on operators, brackets and literals, but only 18.3% on names and keywords.
+  The identifier benchmark has a hard ceiling. Only 160 of its 300 targets are in the
+  256-name candidate list, so the best 48/300 (16%) is 30% of the reachable cases.
+  This is the out-of-vocabulary problem.
+- *The metrics disagree.* Letter n=3 has the lowest mean edit distance but not the
+  highest accuracy, so "best model" depends on which metric is used.
+
+**How the results could be improved.**
+
+1. **Better smoothing.** Kneser–Ney or Witten–Bell smoothing, or interpolating all
+   orders (Jelinek–Mercer), would stop sparse long contexts from flattening the
+   distribution. They should remove the letter-model decline and let larger n help.
+   A quick first step is add-k smoothing with a small k (for example 0.01).
+2. **A validation set.** Holding out one training project for tuning would let n, k,
+   the cache weights and the confidence threshold be chosen from data instead of by
+   hand, and would keep the three test projects only for the final numbers. It would
+   also remove the caveat that the editor defaults were chosen on test results.
+3. **Combining models.** The AST model knows the structure and word n-grams know local
+   token sequences. Interpolating their probabilities, or using the syntax path as
+   extra context for an n-gram, should beat either alone.
+4. **Length normalisation** for letter scoring (average log probability per
+   character), to remove the bias towards short names.
+5. **Better tokens.** Adding NEWLINE and INDENT tokens would let models predict line
+   structure. Splitting names into parts (`load_games` → `load`, `games`) or using
+   byte-pair encoding would let models build names they never saw whole.
+6. **Scope information.** Suggesting only names that are defined and in scope at the
+   cursor (light static analysis) would cut wrong name suggestions.
+7. **More and more varied data.** Eight files per project is small, and library code
+   is not like a student's script. A larger corpus that includes beginner programs
+   would help every model, and would make a neural model (an LSTM or small
+   transformer) worth trying; with this little data it would probably overfit.
+8. **A fuller evaluation.** More prompts with bootstrap confidence intervals, a
+   keystrokes-saved measure, and a small user study would show how useful the editor
+   is to a person typing, which accuracy alone does not.
+
+## Limitations
+
+Results describe only this small, fixed code sample and 300 prompts per benchmark,
+from three held-out projects. There is no study with users, and results may not
+generalise to other sports programs or repositories. The training corpus is library
+code, so suggestions favour its idioms (`self.`, `""` arguments) over beginner
+scripts. The token stream has no newline tokens, so the editor relies on block
+headers and statement heuristics for line structure. Prefix parsing is tolerant,
+but lexical tokenization may use only the first part of a malformed input.
+Probabilities are smoothed model scores, not calibrated confidence. The AST model is
+the slowest (about 43 ms per suggestion, against 3–11 ms for n-grams), which is not
+noticeable while typing.
 
 The server binds to loopback, serves only explicitly listed routes, reads no
 arbitrary local paths, rejects oversized or malformed requests and cross-origin
@@ -292,3 +461,14 @@ posts, and never executes the user's code or the downloaded corpus. Corpus bytes
 locally trained pickle artifacts are excluded from Git. Only load artifacts you
 generated locally; the repository includes the downloader and complete input
 provenance instead.
+
+## Conclusion
+
+Mini-Copilot shows that simple, count-based models can drive a usable code
+autocompleter. They are trained in seconds on ten small projects. The
+syntax-tree model predicts the next token best (43.0%, 61.3% in the top 3), because
+the parser gives it structure that a fixed n-gram window cannot see. Word models
+stop improving after about three tokens of context because of sparse data. Letter
+models get worse with long contexts because add-one smoothing over-smooths rarely
+seen contexts. The clearest next steps are better smoothing, a validation set for
+tuning, and combining the syntax and n-gram models.

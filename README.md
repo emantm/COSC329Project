@@ -14,6 +14,90 @@ configurations** can be selected and compared side by side in the editor.
 
 ![The Mini-Copilot editor](results/editor-autocomplete.png)
 
+**Contents:** [Project status](#project-status) · [File structure](#file-structure) ·
+[Open the editor](#open-the-editor) · [Use the editor](#use-the-editor) ·
+[Reproduce the measurements](#reproduce-the-measurements) ·
+[Dataset and results](#dataset-and-measured-results) · [Testing](#testing) ·
+[Report](REPORT.md)
+
+## Project status
+
+**All planned features are complete and tested.** Last verified December 13, 2026
+(46/46 automated tests and the browser check pass; see
+[results/VERIFICATION.md](results/VERIFICATION.md)).
+
+| Planned feature | Status | Where it is shown |
+|---|---|---|
+| Dataset of exactly 10 sports-related Python projects, 7 train / 3 test | ✅ Done | [DATASET.md](DATASET.md), `python -m copilot.dataset` |
+| Letter n-gram models, n = 1..10, with smoothing | ✅ Done | Model selector in the editor; [results/RESULTS.md](results/RESULTS.md) |
+| Word n-gram models, n = 1..10, with smoothing | ✅ Done | Same as above |
+| Error-tolerant AST model (Tree-sitter) | ✅ Done | Editor Inspector shows the syntax path and grammar recovery |
+| Code autocompletion: finish the word, predict the next code, Tab to accept | ✅ Done | The editor; screenshot above |
+| Compare two models side by side, with an Inspector explaining each prediction | ✅ Done | Model A / Model B cards |
+| Evaluation: accuracy and edit distance for all 21 configurations | ✅ Done | [results/RESULTS.md](results/RESULTS.md), `python -m copilot.evaluate` |
+| Reproducible results and automated tests | ✅ Done | [Testing](#testing), GitHub Actions workflow |
+
+The earlier "Code Quest" exercise game was **removed** in this version because a
+fill-in-one-word game did not meet the brief of a code autocompleter. It remains in
+the Git history (commit `aea5800`).
+
+**Known bugs and limitations** (none of these stop the editor from working):
+
+- **Weak letter models.** Letter n = 1 and 2 almost never predict the right next
+  token (0–5%), and letter n = 1–3 and 10 can treat a short training word as already
+  finished (for example, they may not extend `ret` to `return`, because `ret` is
+  itself a name in the training code). This is the models' real behaviour, not a
+  display error.
+- **Library-style suggestions.** The models learned from 56 library files, so they
+  favour library idioms such as `self.` and `""` arguments, even in a beginner script.
+- **No line breaks.** The token stream has no newline tokens, so models cannot
+  predict where a line ends. The editor starts a new line only after a block
+  header's `:` and stops a continuation where a new statement seems to begin, which
+  is occasionally a token too early or too late.
+- **Malformed input.** If the code before the cursor cannot be tokenized (for example,
+  an unclosed triple-quoted string), only the part before the problem is used.
+- **Speed.** The AST model averages about 43 ms per suggestion, against 3–11 ms for
+  n-grams; this is not noticeable while typing.
+- **Not measured.** The boost for names already written in your file is not shown to
+  help on the benchmark's long library files (about ±1 point); it is designed for
+  small files a user writes.
+
+## File structure
+
+```text
+COSC329Project/
+├── index.html, app.js, styles.css  Editor page: grey suggestion text, Tab to accept,
+│                                   two model cards, Inspector, examples, open/save
+├── editor.py                       Local web server: serves the page, answers POST /complete
+├── copilot/                        The models and the experiment (Python package)
+│   ├── dataset.py                  Downloads and verifies the 10 locked projects; 7/3 split; audit
+│   ├── tokens.py                   Python tokenizer; strings/numbers become <STR>/<NUM>
+│   ├── models.py                   Letter and word n-grams (n = 1..10, add-one + backoff)
+│   │                               and the Tree-sitter AST model
+│   ├── train.py                    Fits all 21 configurations, saves them to artifacts/
+│   ├── autocomplete.py             Turns model predictions into editor suggestions
+│   │                               (word completion, next token, spacing, continuation)
+│   ├── predict.py                  Identifier ranking used by the identifier benchmark
+│   └── evaluate.py                 Runs both benchmarks and writes results/
+├── data/
+│   ├── sources.lock.json           Exact files, commits, checksums and licenses (the dataset)
+│   ├── licenses/                   License notice of each source project
+│   └── corpus/                     Downloaded source files (created by copilot.dataset; not in Git)
+├── artifacts/                      Trained models (created by copilot.train; not in Git)
+├── results/                        Measured results, test prompts, predictions, screenshot,
+│                                   verification record
+├── tests/                          Automated tests (see Testing)
+├── tools/
+│   ├── test_editor.cjs             Browser test of the editor (Playwright)
+│   └── lock_sources.py             How the dataset lock was created (do not rerun)
+├── baseline/                       The supplied starter project, kept unchanged
+├── DATASET.md                      The ten projects, licenses and split
+├── REPORT.md                       Report: method, training, results and discussion
+├── requirements.txt                Python dependencies (pinned)
+├── Start Mini Copilot.command      macOS double-click launcher
+└── .github/workflows/tests.yml     Runs the tests on every push (Python 3.9 and 3.12)
+```
+
 ## Open the editor
 
 Use Python **3.9–3.12** and Git. These commands work on macOS/Linux; on Windows use
@@ -141,23 +225,37 @@ reproduce exactly.
 Editor defaults (AST and word n=3) were chosen from the test comparison. Their
 scores are descriptive, not an independent estimate after selection.
 
-## Checks
+## Testing
 
-```sh
-python -m unittest discover -s tests -v
-```
+The project is tested in three ways, each with its own pass criterion.
 
-The local working tree passes **46 automated tests**: models, the autocomplete engine
-(spacing, word completion, next-token prediction, the file-name cache, the
-before-the-cursor-only rule, strings and comments), dataset handling and the HTTP
-server. Four corpus/model integration tests need the downloaded dataset and trained
-models and are skipped without them.
+| Kind of test | How to run it | Passes when | Result |
+|---|---|---|---|
+| **Unit and integration tests** (46) | `python -m unittest discover -s tests -v` | Every test passes | **46/46 pass** locally; GitHub Actions passes on Python 3.9 and 3.12 |
+| **Model evaluation** on the 3 held-out projects | `python -m copilot.evaluate` | Produces the measured accuracy, top-3 and edit distance for all 21 configurations, and the identifier benchmark reproduces its 6,300 saved predictions exactly | AST: 43.0% next token, 61.3% top 3, 67.0% typed completion ([all rows](results/RESULTS.md)) |
+| **Browser test** of the editor | Start the editor, then `node tools/test_editor.cjs http://127.0.0.1:8765` (needs Playwright) | Every scripted check in the real page succeeds with no page errors | Passed ([record](results/VERIFICATION.md), [screenshot](results/editor-autocomplete.png)) |
 
-For an optional browser check, start the editor with trained models and run
-`node tools/test_editor.cjs http://127.0.0.1:8765` with a development installation of
-Playwright. It types into the editor, accepts suggestions with Tab and by clicking,
-cycles alternatives, switches the active model, and checks the Inspector.
+What each test file covers:
+
+| Test file | Tests | Covers |
+|---|---:|---|
+| [tests/test_models.py](tests/test_models.py) | 12 | N-gram probabilities sum to 1 for every n, add-one smoothing and backoff, no n-grams across files, n changes predictions, AST parsing of incomplete code and Unicode, tokenizer, edit distance, exactly 21 configurations |
+| [tests/test_autocomplete.py](tests/test_autocomplete.py) | 17 | Python spacing and indentation, strings/comments detection, the names-in-file cache, fast ranking equals brute force, AST grammar recovery, every model finishes a word and suggests insertable code, `def` rule, only code before the cursor is used, Inspector fields, literal placeholders |
+| [tests/test_dataset.py](tests/test_dataset.py) | 4 | Exactly 10 projects and a 7/3 split, corrupted downloads rejected, unsafe paths rejected, duplicates across train/test rejected |
+| [tests/test_editor_server.py](tests/test_editor_server.py) | 9 | Web server routes, the `/complete` request and response, error messages, malformed requests, cross-site requests rejected |
+| [tests/test_reproduction.py](tests/test_reproduction.py) | 4 | On the real corpus and trained models: the split, prompts contain no future code, and every trained model finishes `ret` and suggests code |
+
+The four tests in `test_reproduction.py` need the downloaded dataset and trained
+models (run `copilot.dataset` and `copilot.train` first); without them they are
+skipped, not failed.
+
+**Test data:** the unit tests use small code snippets written inside the test files.
+The model evaluation uses the held-out projects listed in [DATASET.md](DATASET.md)
+(downloaded by `python -m copilot.dataset`), with the exact prompt positions saved in
+[results/editor_cases.json](results/editor_cases.json) and
+[results/cases.json](results/cases.json), and every identifier prediction in
+[results/predictions.jsonl](results/predictions.jsonl).
 
 Corpus downloads live in `data/corpus/` and trained models in `artifacts/`. Both are
 excluded from Git and rebuilt with the commands above. Only load model files you
-generated yourself. The GitHub workflow runs the tests on Python 3.9 and 3.12.
+generated yourself.
