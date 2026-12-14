@@ -3,6 +3,7 @@ import unittest
 
 from copilot.dataset import CORPUS, audit, read_sources
 from copilot.evaluate import make_cases
+from copilot.autocomplete import suggest
 from copilot.predict import MODEL_IDS, complete
 from copilot.train import ARTIFACT, load_models
 
@@ -30,6 +31,18 @@ class ReproductionTests(unittest.TestCase):
         for model in MODEL_IDS:
             result = complete(bundle, model, 'def score(team):\n    ret')
             self.assertEqual(result['predictions'], ['return'])
+
+    def test_editor_suggests_code_with_every_trained_model(self):
+        bundle = load_models()
+        self.assertGreater(bundle['ast'].token_examples, 0)
+        for model in MODEL_IDS:
+            finished = suggest(bundle, model, 'def score(team):\n    ret')
+            self.assertTrue(finished['suggestions'], model)
+            # 'ret' is itself a training token, so context-poor letter models may stop there.
+            if not model.startswith('letter'):
+                self.assertEqual(finished['suggestions'][0]['insert'], 'urn', model)
+            following = suggest(bundle, model, 'class Team(')
+            self.assertTrue(following['suggestions'], model)
 
 
 if __name__ == '__main__':

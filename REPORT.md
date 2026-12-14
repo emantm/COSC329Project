@@ -1,4 +1,4 @@
-# Code Quest implementation and evaluation
+# Mini-Copilot implementation and evaluation
 
 ## Assignment scope and baseline
 
@@ -8,16 +8,19 @@ library Python server, and socket-free server tests. It contains no sports sourc
 dataset, n-gram model implementation, or AST completion benchmark. Its existing
 chatbot measurements do not describe this project and were not reused as results.
 
-Code Quest retains that local-browser delivery approach, adapts the server and its
+Mini-Copilot keeps that local-browser delivery approach, adapts the server and its
 allowlisted asset handling, and extends the same socket-free HTTP testing approach.
-Python completion models trained from ten real sports-code projects power a new
-exercise-based game. The original ZIP is retained, unchanged, with its checksum in
-`baseline/README.md`. The game’s five short practice exercises are newly authored;
-they are separate from both the old chatbot assignments and the research corpus.
+The original ZIP is kept unchanged, with its checksum in `baseline/README.md`.
+
+An intermediate version of this project (“Code Quest”) turned the editor into a
+fill-in-one-keyword exercise game. That did not meet the brief of a code
+autocompleter: the player chose one word for a marked gap rather than writing code
+with suggestions. This version replaces the game with an autocompleting editor and
+extends the models to predict any next token. The game remains in the Git history.
 
 The available prior conversation specifies the one-person scope below. No separate
-assignment rubric was present in the ZIP; this mapping therefore covers the
-requirements in the request and prior chat, rather than an unseen marking rubric.
+assignment rubric was present in the ZIP, so this mapping covers the requirements in
+the request and prior chat, not an unseen marking rubric.
 
 | Requirement | Implementation / evidence |
 |---|---|
@@ -26,87 +29,85 @@ requirements in the request and prior chat, rather than an unseen marking rubric
 | Letter n-grams n=1..10 | `copilot/models.py`, `NGram('letter')`, all ten reported separately |
 | Word n-grams n=1..10 | `NGram('word')`, all ten reported separately |
 | Smoothing | Add-one probabilities, explicit unknown symbol, suffix backoff |
-| Tolerant AST prediction | Tree-sitter named-node context learned from prefix-only training probes |
-| Accuracy and edit distance | Identical held-out prompts for every configuration, exact match and Levenshtein distance |
-| Basic editor comparing two models | Exercise editor with an optional two-model panel; all 21 configurations selectable |
-| Clear interactive demonstration | Welcome page, five exercises, written hints, and real function checks |
+| Tolerant AST prediction | Tree-sitter syntax path with error-node recovery, learned from prefix-only probes |
+| Code autocompletion | `copilot/autocomplete.py`: word completion and next-token prediction at the cursor, Tab to accept |
+| Editor comparing two models | Two model cards with all 21 configurations, suggestions and an Inspector |
+| Accuracy and edit distance | Identifier benchmark (exact match, Levenshtein); editor benchmark (next token, typed completion) |
 | Measured results and reproducibility | `results/`, pinned inputs, dependency versions and hashes |
 
-## Player experience and teaching content
+## The editor
 
-The welcome page explains the game before a player starts: find the missing word,
-try a suggestion, and check the code. Each exercise then presents one short Python
-function, a visible gap, example input/output, and a small set of syntax-filtered
-suggestions ranked by two trained prediction models. A manual-word field and the optional Edit code
-view allow the player to try another answer. A hint explicitly teaches the relevant
-keyword. Successful checks unlock the next step and the final completion screen.
-Exercise code and completed-exercise markers are saved in browser-local storage when
-available; these markers represent local practice progress, not benchmark scores.
+`index.html`, `app.js` and `styles.css` implement a plain-browser code editor: a
+textarea under a syntax-highlighted overlay that also draws the suggestion as grey
+“ghost” text at the cursor, with line numbers, auto-indent, file open/save, and
+browser-local persistence. After each pause in typing or cursor move, the browser
+sends the whole file and the cursor offset to `POST /complete` with the two selected
+models. The server uses only the text before the cursor. The response gives each
+model's ranked suggestions, the exact text to insert, and Inspector data. Tab
+accepts the active model's suggestion and immediately asks for the next, so code
+can be written token by token; Alt+↓/↑ cycles alternatives in a list at the cursor.
 
-The five authored exercises practice `return` in a win-percentage calculation,
-`for` while adding team scores, `if` while counting wins, `else` while assigning
-match points, and `and` while checking bonus thresholds. Each has five fixed
-functional examples, for 25 checks across all exercises. They are hand-written
-teaching cases, not new repository samples, held-out research prompts, or additional
-training examples. Written hints and explanations are also authored material; they
-are not generated by the statistical models.
+Each model card shows the Inspector, the equivalent of the explanation in the
+course demo: for n-grams, the context the model wanted, the longest context matched
+in training, whether it backed off, and the smoothed probability (for letter models
+also the first-character probability); for the AST model, the syntax path at the
+cursor, grammar-recovery status, parse-error count, context level used, and syntax
+check results. Each card also shows the configuration's held-out scores.
 
-The default game view presents the task and actions in plain language. The optional
-Compare models panel exposes the two model selectors and their separate raw,
-unfiltered prediction lists as text. About the project shows the ten-source dataset and saved
-300-position benchmark. The general `/complete` API remains available, while the
-previous file-open/save interface and Tab-to-accept workflow have been replaced by
-the exercise interface.
+## From the models to a suggestion
 
-For an exercise suggestion request, the server supplies only the code prefix before
-`___` to the selected models. Both receive the same observed prefix. Their original
-top-three predictions are retained in the comparison panel. For the main game,
-the same learned scores rank the full 256-name training vocabulary, and a separate
-static filter checks candidate insertions in the whole visible function. It accepts
-only Python syntax supported by the exercise runner, the original signature, and
-defined variable names. This game filter uses the visible suffix; the raw predictions
-and held-out benchmark remain prefix-only.
+`copilot/autocomplete.py` turns any of the 21 configurations into editor suggestions.
 
-The filter never executes exercise tests or consults an answer list. Both `and`
-and `or` remain possible suggestions for Bonus points, although `or` fails two
-functional checks. In the first four exercises the surrounding code strongly
-constrains the missing keyword, often leaving a single suggestion. The guided
-game therefore demonstrates interaction with syntax constraints; passing it cannot
-establish raw model accuracy or a learning benefit. Manual entry and written hints
-remain available.
+**Where the cursor is.** No suggestion is made inside a string or comment (a small
+scanner tracks quotes, triple quotes, escapes and `#`) or in the middle of a word.
+A trailing identifier before the cursor is the *fragment* being typed.
 
-| Evidence | Inputs / count | What it establishes |
-|---|---|---|
-| Training corpus | 7 projects, 56 files | Patterns used to fit the models |
-| Held-out benchmark | 3 projects, 300 positions, 21 configurations | Recorded next-name accuracy and edit distance |
-| Game examples | 5 authored exercises, 25 functional checks | Whether a player's exercise function returns the expected values |
-| Automated regression suite | 50 local tests | Implementation behavior and failure handling |
+**Finishing a word.** With a fragment, the candidates are known words that start
+with it: training tokens plus names already written before the cursor. Each model
+scores every candidate at the position where the word starts. The word n-gram uses
+its add-one probability after backoff, the letter n-gram uses the product of
+character probabilities including the closing word boundary, and the AST model uses
+its next-token tables (below). Names in the file add a cache term (30% weight, by
+their frequency before the cursor). If the fragment is itself a known word, the
+editor finishes it only when an extension is strictly more likely than stopping.
+Otherwise the fragment is treated as complete and the next token is predicted after
+it. A name typed directly after `def` or `class` is new, so it is never completed
+into an existing name.
 
-## Exercise execution
+**Predicting the next token.** Without a fragment (or after a finished one), each
+model ranks the next token from an open vocabulary: names, keywords, operators,
+brackets and the `<STR>`/`<NUM>` literal placeholders.
 
-`GET /missions` returns starter code, hints, explanations, and visible examples.
-`POST /suggest` returns raw prefix completions in `results` and separately filtered
-game suggestions in `game_results`.
-`POST /check` checks a player's exercise function against its five curated cases.
-The welcome page and exercise checks remain usable without trained model artifacts;
-suggestions report their unavailable state until models are trained and the server
-is restarted.
+- *Word n-grams* find the longest observed context suffix (up to n−1 tokens) and rank
+  every symbol by add-one probability there; ties among unseen symbols are broken by
+  counts in successively shorter contexts. Only observed symbols are collected, order
+  by order, until there are enough candidates. A unit test checks that this matches a
+  brute-force ranking over the whole vocabulary.
+- *Letter n-grams* generate the next token one character at a time with a beam search
+  (width 8, up to 32 characters) until they produce the word-boundary space, so they
+  can build words never seen whole. This is the character-level behaviour of the model.
+- *The AST model* is described in the Models section.
 
-Exercise checks execute actual Python in a fresh isolated child process. The source
-is limited to 4,000 characters and 300 AST nodes. It must retain the exercise's one
-function and original inputs. Only the small syntax subset needed for calculations,
-conditions, simple assignments, returns, and loops over a supplied input list is
-accepted. Imports, arbitrary function calls, attribute/subscript access, nested
-functions, and while loops are rejected. Builtins are unavailable to the function.
-A parent-process wall timeout stops checks after two seconds; supported POSIX
-systems also apply CPU, address-space, and file-size limits. Syntax errors, wrong
-values, unsupported code, and timeouts produce concise feedback rather than a
-traceback.
+**File names (cache model).** Code is locally repetitive (Tu et al., *On the
+Localness of Software*). The model's top 20 candidates (10 for letter models) are
+renormalised, and the share of probability they give to user names is the *name
+share*. Half of that share is redistributed over names already written before the
+cursor, by frequency. Where the model expects an operator or bracket, the name share
+is small and the cache barely acts. The cache is off after a name or literal (two
+operands in a row are never valid Python), uses only attribute names after a dot,
+is off inside a `def` parameter list, and never offers a class or function its own
+name. Chips show this ranking score; the Inspector keeps the model's own probability.
 
-This runner supports the five teaching exercises; it is not intended as a public
-service for arbitrary Python programs. Downloaded repository source continues to
-be used only as text. It is never imported or executed by training, evaluation, or
-exercise checks.
+**Formatting and continuation.** Tokens are joined using common Python spacing: no
+space before `)`, `,`, `:` or `.`; none between a name and its call bracket; none
+around `=` in keyword arguments; a new indented line after a block header's `:`.
+Placeholders become `""` (cursor placed inside) or `0` (selected). Each suggestion is
+then extended greedily with the same model, up to the length chosen in the editor
+(1, 4 or 8 tokens). It stops when the next token's share of the top candidates falls
+below 40%, after a block header's `:`, at a literal, at an unmatched closing bracket,
+when the model repeats itself, or where a new statement would start. Because the
+token stream has no newline tokens, two operands in a row or a statement keyword at
+bracket depth 0 is taken as the end of the statement.
 
 ## Data and preprocessing
 
@@ -143,27 +144,38 @@ the specified order. For context h and next symbol x, the probability is
 `(count(h,x) + 1) / (count(h) + V)`, with V including one unknown symbol. An unseen
 context backs off to its longest observed suffix; seen contexts use add-one
 smoothing even for unseen continuations. This avoids zero probabilities without
-claiming to solve sparse-data problems.
-
-The shared completion candidate set is the 256 most frequent training NAME tokens
-(identifiers plus Python keywords), ties sorted lexically. Word n-grams rank these
-by next-token probability. Letter n-grams sum log character probabilities over
-each candidate followed by a boundary space. This is a whole-word likelihood,
-which favors shorter words at small n; no length normalization or test tuning is
-applied. The completion API can restrict candidates to a partially typed prefix;
-the exercise interface instead predicts an entire word at its marked gap.
+claiming to solve sparse-data problems. Add-one smoothing over a vocabulary of about
+2,000 tokens makes absolute probabilities small even for confident predictions, so
+the editor measures confidence relative to the top candidates.
 
 The AST model uses Tree-sitter's error-tolerant concrete syntax tree and its named
 nodes as an approximate AST. At a completion position a marker is appended to the
-observed prefix and parsed; up to four named ancestor types and the preceding
-lexical token form the context. Training uses up to 64 evenly spread identifier
-positions per source file, **3,380 prefix-only examples** total. It never parses the
-future suffix to obtain the training context. Counts back off from specific
-structure+previous-token contexts to structure alone, then identifier unigrams.
-Add-one rank order is equivalent to count order; unigram counts and lexical order
-break ties. The top twenty candidates are checked with the tolerant parser;
-predictions introducing more error/missing nodes than the marker parse are
-filtered when possible. If all fail, frequency-ranked candidates are returned.
+code before the cursor (after a space if the code ends in a name, so the marker never
+merges with it) and parsed. Up to four named ancestor types form the *syntax path*.
+When the marker lands inside an `ERROR` node, the model recovers the intended
+construct from the node's children: a leading keyword (`for`, `if`, `def`, `class`,
+`return`, `import`, …) names the statement, an `=` child marks an assignment, and an
+unmatched opening bracket marks an argument list, list/subscript or dictionary. These
+recovered types appear in the path marked `~` (shown as “recovered” in the Inspector).
+A slot with no recognisable construct is reported as unparsed.
+
+Next-token training probes up to 400 evenly spread token positions per training file
+(**17,318 examples**), parsing only the code before each position. Counts are kept at
+six levels, most specific first: syntax path + previous token; parent node + previous
+token; syntax path + previous-token kind; parent node + previous-token kind; syntax
+path only; token frequency. The previous-token *kind* maps user names to one class
+and keeps keywords and operators exact, so `def add` and `def total` share
+statistics. Prediction uses the most specific level observed in training, add-one
+probabilities there, and lower levels to break ties. The top 20 candidates are then
+checked with the parser: candidates whose insertion does not raise the parse-error
+count are listed first.
+
+The original identifier-only components are unchanged and still drive the identifier
+benchmark: the 256 most frequent training NAME tokens are the candidate set; word
+n-grams rank them by next-token probability; letter n-grams sum log character
+probabilities over each candidate plus a boundary space; the AST identifier model
+uses up to 64 identifier probes per file (**3,380 examples**) with backoff from
+structure+previous token to structure to unigrams, and a parser check of its top 20.
 
 This is a small learned syntax-context frequency model, not a neural model, type
 checker, static analysis engine, or AST generator. It can recover incomplete
@@ -172,6 +184,8 @@ programs. Tree-sitter is loaded explicitly; no silent substitution is used if th
 required dependencies are missing.
 
 ## Evaluation protocol
+
+### Identifier benchmark (original)
 
 All 21 configurations were fixed before evaluation. For each test repository,
 all eligible NAME-token positions in the selected files are ordered by SHA256 of
@@ -195,61 +209,86 @@ accuracy. Letter n=3 has the smallest overall mean edit distance (**5.417**),
 showing that the metrics can favor different configurations. The full twenty-one
 rows are in `results/RESULTS.md` and are generated by the evaluator, not hand-filled.
 
-Editor defaults select highest accuracy, then lowest mean edit distance, then
-lexical model ID; the second default is the best other model family. This chooses
-AST and word n=6. Choosing defaults from the test comparison is descriptive model
-selection, **not an independent estimate of the selected system**. A further
-validation/test design would be needed for that claim. No hyperparameter tuning
-or corpus changes were made using these scores.
+This benchmark previously also chose the editor defaults (AST and word n=6); the
+editor now uses the editor benchmark below. Choosing defaults from a test comparison
+is descriptive model selection, **not an independent estimate of the selected
+system**. No hyperparameter tuning or corpus changes were made using these scores.
+The extensions in this version add new tables and methods but leave this protocol's
+code paths unchanged: re-running it reproduces all 6,300 saved predictions exactly.
 
 The run used Python 3.9.6, tree-sitter 0.23.2 and tree-sitter-python 0.23.6. Training
-took about 7.3 seconds on this machine before artifact serialization. Timing in
+took about 11 seconds on this machine before artifact serialization. Timing in
 the benchmark includes ranking and metric bookkeeping, excludes initial loading
 and tokenization, and varies by hardware. Editor timing measures only ranking
 after prefix tokenization. JSON records platform, versions, dataset-lock hash and
 prompt-list hash so results can be tied to the actual run.
 
+### Editor benchmark
+
+The editor benchmark measures what the autocompleter does. Every lexical token
+position after the first in the held-out files is eligible (names, keywords,
+operators, brackets and literal placeholders); 100 positions per test project are
+chosen by SHA256 of `token:repository/path:offset`, giving 300 prompts, of which 126
+are names or keywords. Each prompt is the code before the token.
+
+- *Next token (model only)*: the model's own top prediction equals the target.
+- *Next token* and *top 3*: the editor ranking, including the file-name cache built
+  from the prompt only.
+- *Typed completion*: for the 109 name targets longer than two characters, the first
+  two characters are typed and the full editor pipeline must finish the exact word.
+
+| Model | Next token (model only) | Next token | Top 3 | Typed completion |
+|---|---:|---:|---:|---:|
+| AST | 43.3% | **43.0%** | **61.3%** | **67.0%** |
+| Word n=3 | 35.3% | 36.0% | 50.3% | 65.1% |
+| Word n=8..10 | 36.3% | 35.3% | 49.3% | 64.2% |
+| Letter n=4 | 23.7% | 24.7% | 47.0% | 64.2% |
+| Letter n=1 | 0.0% | 1.3% | 1.7% | 54.1% |
+
+The AST model is clearly best at predicting the next token, largely because it knows
+which punctuation a construct needs next (it predicts the next name/keyword 18.3% of
+the time, against at most 10.3% for word models). Letter models generate plausible
+punctuation but rarely the exact next name. Typed completion is close across
+families once two characters are known (52–67%). The file-name cache changes overall
+next-token accuracy by at most about one percentage point on these long library
+files. Its value is in small files a user writes, where the names just defined are
+the likely next names; that effect is shown in the editor but not measured here.
+
+Editor defaults are the highest next-token accuracy (AST) and the best model of
+another family (word n=3). As with the identifier benchmark, choosing them from the
+test results is **descriptive**, not an independent estimate. Full rows for all 21
+configurations are in `results/RESULTS.md` and `results/editor_evaluation.json`.
+
 ## Checks and practical limits
 
-Local verification covers probability normalization and positive unknown
-probabilities for all n, backoff behavior, n-dependent predictions, file
-boundaries, error-tolerant parsing, Unicode offsets, prefix-only AST training,
-fragment handling, known edit distances, split integrity, checksum rejection,
-cross-split duplicate rejection, and HTTP request handling. The test command and setup are documented in README.md. Exercise-runner checks
-add actual correct/incorrect outputs, zero-game handling, unsupported-code
-rejection, preserved function signatures, Unicode input, and timeout handling.
-HTTP checks cover the new exercise routes and operation without model artifacts.
+The test suite covers probability normalization and positive unknown probabilities
+for all n, backoff behavior, n-dependent predictions, file boundaries,
+error-tolerant parsing and construct recovery, Unicode offsets, prefix-only AST
+training (identifier and next-token), fragment handling, known edit distances,
+split integrity, checksum rejection, cross-split duplicate rejection, and HTTP
+request handling. Autocomplete tests cover Python spacing and block indentation,
+string/comment detection, the exactness of the fast word ranking, finishing words
+with every model, insertable next-token suggestions from every model, the new-name
+rule after `def`, names from the user's file, use of only the code before the
+cursor, Inspector fields, and literal placeholder selection. The local working tree
+passes all 46 tests; `results/VERIFICATION.md` records the run and the browser check.
 
-The five-exercise Code Quest working tree passed all 50 local automated tests. Its current
-backend verification is recorded in `results/CODE_QUEST_VERIFICATION.md`. Browser
-verification is tracked separately and should not be inferred from unit-test
-results.
-
-Before the game pivot, the original implementation passed 24 tests and a clean
-source copy downloaded, trained, and evaluated from scratch, reproducing all 21
-non-timing metric rows and all 6,300 prediction records exactly. The retained
-`results/VERIFICATION.md` and `editor-preview.png` document that earlier editor.
-The saved benchmark JSON, CSV, prompts, and prediction records have not been
-regenerated or changed for Code Quest. Their results remain the original research
-measurements, rather than measurements of the new game experience.
-
-Results describe only this small, fixed code sample and 300 deterministic prompts.
-Keywords and repeated library patterns can inflate apparent usefulness; 256
-candidates exclude almost half the target occurrences. There are only three
-held-out projects, no confidence intervals or human coding study, and no
-guarantee that results generalize to other sports programs or repositories.
-Prefix parsing is tolerant but lexical tokenization may recover only an initial
-portion of a malformed input. Long inputs may therefore produce weak context.
+Results describe only this small, fixed code sample and 300-prompt samples per
+benchmark. Keywords, punctuation and repeated library patterns can make next-token
+accuracy look high; the 18% name/keyword accuracy of the best model is a better
+guide to how often a name suggestion is right. There are only three held-out
+projects, no confidence intervals and no study with users. Results may not
+generalize to other sports programs or repositories. The training corpus is
+library code, so suggestions favour its idioms (`self.`, `""` arguments) over
+beginner scripts. The token stream has no newline tokens, so models cannot
+predict line breaks; the editor relies on block headers and statement heuristics
+for line structure. Prefix parsing is tolerant, but lexical tokenization may
+recover only an initial portion of a malformed input. Probabilities are smoothed
+model scores, not calibrated confidence.
 
 The server binds to loopback, serves only explicitly listed routes, reads no
-arbitrary local paths, and rejects oversized or malformed requests. Edited exercise
-functions execute only through the restricted child-process runner described
-above; downloaded corpus source is never executed. Corpus bytes and locally trained
-pickle artifacts are excluded from Git. Only load artifacts you generated locally;
-the repository includes the downloader and complete input provenance instead.
-
-The exercise examples have a single missing keyword and written hints that can
-reveal it. They therefore offer a small guided demonstration, not an independent
-measure of problem-solving ability, model improvement, or educational effectiveness.
-No human usability study or new model-accuracy experiment was conducted as part of
-this interface pivot.
+arbitrary local paths, rejects oversized or malformed requests and cross-origin
+posts, and never executes the user's code or the downloaded corpus. Corpus bytes and
+locally trained pickle artifacts are excluded from Git. Only load artifacts you
+generated locally; the repository includes the downloader and complete input
+provenance instead.

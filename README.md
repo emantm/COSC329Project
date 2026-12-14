@@ -1,16 +1,20 @@
-# COSC 329 · Code Quest
+# COSC 329 · Mini-Copilot
 
-Code Quest is a Python code-completion game with five exercises and a mini-copilot.
-A welcome page explains the game before the first exercise. Players fill one missing
-word, check the code against real Python examples, and use hints when they need help.
+Mini-Copilot is a Python code editor with autocomplete. As you type, two models
+suggest what comes next at the cursor: the rest of the word you are typing, or the
+next piece of code (a name, keyword, operator, bracket or literal), with a short
+continuation when the model is confident. The suggestion appears as grey text at
+the cursor; **Tab** accepts it.
 
-The research behind the game uses **exactly 10 distinct sports-related GitHub
-projects**: **7 training projects and 3 held-out test projects**. It implements
-letter and word n-grams for **every n from 1 to 10**, add-one smoothing with suffix
-backoff, and one tolerant Tree-sitter syntax-context model. All **21 configurations**
-are available in the optional model comparison panel.
+The models are trained on **exactly 10 distinct sports-related GitHub projects**:
+**7 training projects and 3 held-out test projects**. The project implements letter
+and word n-grams for **every n from 1 to 10** (add-one smoothing with suffix
+backoff) and one error-tolerant Tree-sitter syntax-tree (AST) model. All **21
+configurations** can be selected and compared side by side in the editor.
 
-## Open the game
+![The Mini-Copilot editor](results/editor-autocomplete.png)
+
+## Open the editor
 
 Use Python **3.9–3.12** and Git. These commands work on macOS/Linux; on Windows use
 `.venv\Scripts\activate` in place of the activation command.
@@ -18,106 +22,124 @@ Use Python **3.9–3.12** and Git. These commands work on macOS/Linux; on Window
 ```sh
 git clone https://github.com/emantm/COSC329Project.git
 cd COSC329Project
-git switch codex/sports-mini-copilot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m copilot.dataset     # download the locked source files (internet needed once)
+python -m copilot.train       # fit all 21 models, about 10 seconds
 python editor.py --open
 ```
 
 Open **http://127.0.0.1:8765/** if the browser does not open automatically. Keep the
-terminal running. Stop with Ctrl+C; use `--port 8766` if the port is already in use.
-The welcome page and exercise checks work before model training. When model files
-are missing, players can use the written hints, enter their own word, and check the
-code; model suggestions become available after the training steps below.
+terminal running and stop it with Ctrl+C; use `--port 8766` if the port is in use.
+On macOS, after installing and training, you can double-click
+`Start Mini Copilot.command`. Opening `index.html` directly does not start the
+Python service the models run in.
 
-On macOS, after installing the dependencies, double-click
-`Start Mini Copilot.command` to launch the game. Opening `index.html` directly does
-not start its Python services.
+## Use the editor
 
-## Play Code Quest
+Type Python in the editor. After a short pause the **active model** (Model A at
+first) shows its best suggestion as grey text at the cursor.
 
-1. Read the welcome page's three steps, then click **Start exercises**.
-2. Find the gap marked `___`. Click a suggested word or type one under
-   **Or type your own word**. Clicking the gap focuses that answer box.
-3. Click **Check code** to apply the word you typed and run five examples of the
-   exercise's function. **Add** is optional if you only want to preview the word
-   in the code first. Each result shows the expected and actual output.
-4. Use **Hint**, try a different word, or choose **Edit code** to
-   adjust the function. You can replace a saved word after reloading or revisiting
-   an exercise. **Reset exercise** restores its starter code.
-5. After all five checks pass, continue with **Next exercise**. Finishing all five
-   exercises opens the completion page.
+| Key | Action |
+|---|---|
+| **Tab** | Accept the grey suggestion (inserts four spaces when there is none) |
+| **Esc** | Dismiss the suggestion; Esc then Tab moves focus out of the editor |
+| **Alt + ↓ / ↑** | Show the next or previous alternative in a list at the cursor |
+| **Ctrl + Space** | Ask for suggestions again and show the list |
+| **Alt + 1 / 2** | Make Model A or Model B the active model |
+| **Enter** | New line, keeping the indent and indenting after a `:` |
 
-The five exercises are **Win percentage**, **Total score**, **Count wins**,
-**Match points**, and **Bonus points**. They cover `return`, `for`, `if`, `else`,
-and `and`. Their starter code, hints, explanations, and test examples are authored teaching material in `copilot/missions.py`.
+What a suggestion contains:
 
-The main suggestions are ranked by the selected models, then filtered to words
-that form valid Python in the displayed function and use its defined variables.
-This filter reads the whole visible function but does not run the exercise tests
-or insert the expected answer. For example, both `and` and `or` fit the Bonus
-points statement; running the checks shows which produces the required result.
-Written hints explain the relevant keyword. Progress and edited code are stored
-in this browser when local storage is available.
+- **Finishing a word.** After `ret`, models suggest `urn`. Completions come from words
+  the models know (training tokens) and names already written above the cursor,
+  ranked by each model's own probability.
+- **Predicting the next code.** After `for item in ` or `class Team`, models predict
+  the next token of any kind: `(`, `:`, `==`, a name, a keyword, `""` or `0`. A string
+  or number literal is inserted as a placeholder and selected so you can type over it.
+  After a block header such as `def add(a, b):`, the suggestion starts on a new,
+  indented line.
+- **A new name.** A name typed right after `def` or `class` is not completed into an
+  existing name; the models predict what follows it, usually `(` or `:`.
+- **Short continuations.** The *Suggestion length* menu allows up to 4 or 8 tokens
+  (or just the next token). A continuation stops when the model is no longer
+  confident, at the end of a block header, or where a new statement would begin.
 
-**Compare models** opens two model selectors without interrupting the game.
-It displays each model's raw, unfiltered predictions as text for comparison.
-The recorded defaults are **AST** and **word n=6**; each selector includes all 21
-configurations. **About the project** contains the ten-source list and the saved
-model benchmark. Technical settings are optional for playing the exercises.
+There are no suggestions inside strings or comments, or in the middle of a word.
+**Examples…** loads small starting files, **Open** and **Save** read and download
+`.py` files in the browser, and your code is kept in this browser's local storage.
 
-## Train the copilot and reproduce its benchmark
+### The two model cards and the Inspector
 
-Stop the server, then run these commands with the virtual environment active:
+Each card has a model selector (all 21 configurations), its ranked suggestions, and
+an Inspector explaining the prediction. Click a suggestion to insert it. Select
+*Tab uses this model* to make that card's model the one shown at the cursor.
+
+- **Word and letter n-grams:** the context the model wanted (the previous n−1 tokens
+  or characters), the context it actually matched in training, whether it had to
+  **back off** to a shorter context, and its probability. For letter models the
+  Inspector also shows the probability of the first character.
+- **AST:** the syntax path at the cursor (for example
+  `identifier ← for_statement (recovered) ← module`), the **grammar recovery**
+  status (*parsed*, *recovered* when the parser placed the cursor in an error node
+  but the construct could be inferred from its tokens, or *unparsed*), the number of
+  parse errors, which context level was used, and the syntax check of its top
+  candidates.
+- **Names in file:** how much of the model's probability for "some name" was shared
+  with names already written above the cursor (a small cache model).
+- **Held-out score** for the selected configuration.
+
+Both models see only the code before the cursor. Your code is sent only to the local
+Python server and is never executed.
+
+## Reproduce the measurements
 
 ```sh
 python -m copilot.dataset
 python -m copilot.train
 python -m copilot.evaluate
-python editor.py --open
 ```
 
 The dataset command downloads only the exact source files recorded in the lock and
-verifies their checksums. Training fits the models using only the seven training
-projects. Evaluation writes fresh results for all 21 configurations using the same
-held-out completion positions. Restarting the server loads the trained models.
+verifies their checksums. Training uses only the seven training projects. Evaluation
+runs two protocols on the three held-out projects and writes fresh results for all
+21 configurations. Restart the editor after training so it loads the new models.
 
-The initial source/dependency downloads require internet access. After that, the
-game, training, and evaluation work offline. No API keys, neural models, sports API
-access, or installation of the ten source libraries is needed. Corpus files are
-read as text and are never imported or executed. Only the player's short exercise
-function is executed during an exercise check, in the restricted child process
-explained in REPORT.md.
+After the initial downloads, the editor, training and evaluation work offline. No API
+keys, neural models, sports API access, or installation of the ten source libraries
+is needed. Corpus files are read as text and are never imported or executed.
 
 ## Dataset and measured results
 
-[DATASET.md](DATASET.md) lists the ten sources, fixed revisions, licenses, and split.
-The lock records every selected file, its source link, SHA256, and Git blob hash.
+[DATASET.md](DATASET.md) lists the ten sources, fixed revisions, licenses and split.
 The bounded sample contains 78 complete Python files: 56 for training and 22 for
-testing. It is a sample from ten projects, rather than all of their source code.
+testing.
 
-The original benchmark contains **300 held-out completion prompts**, 100 per test
-project. **AST and word n=6 both achieved 48/300 exact matches (16%)**. AST's mean
-edit distance was **5.483**; word n=6's was **5.890**. The 256-name candidate
-vocabulary covered **53.3%** of targets. These recorded measurements are unchanged
-by the game redesign.
+**Editor benchmark** (300 held-out positions drawn from every token kind):
 
-The **five authored game exercises and their 25 functional checks are a separate
-teaching demonstration**. Passing them does not measure model accuracy or replace
-the 300-prompt benchmark. Hints and manual answers can help a player finish even
-when a model's guesses are wrong.
+| Model | Next token | Next token, top 3 | Finishes a name after 2 typed characters |
+|---|---:|---:|---:|
+| AST | **43.0%** | **61.3%** | **67.0%** |
+| Word n=3 (best word model) | 36.0% | 50.3% | 65.1% |
+| Letter n=4 (best letter model) | 24.7% | 47.0% | 64.2% |
 
-- [All 21 benchmark results](results/RESULTS.md), [CSV](results/evaluation.csv), and [JSON](results/evaluation.json)
-- [Benchmark prompt positions](results/cases.json) and [all 6,300 predictions](results/predictions.jsonl)
-- [Code Quest verification](results/CODE_QUEST_VERIFICATION.md), [welcome preview](results/code-quest-welcome.png), and [game preview](results/code-quest-game.png)
-- [Original experiment verification](results/VERIFICATION.md); its screenshot shows the earlier editor
-- [Protocol, implementation, and limitations](REPORT.md)
+**Original identifier benchmark** (300 held-out name positions, fixed 256-name
+vocabulary): AST and word n=6 both achieved **48/300 exact matches (16%)**; AST's mean
+edit distance was 5.483. This benchmark is unchanged and its 6,300 predictions
+reproduce exactly.
+
+- [All 21 configurations for both benchmarks](results/RESULTS.md),
+  [editor JSON](results/editor_evaluation.json), [identifier JSON](results/evaluation.json)
+  and [CSV](results/evaluation.csv)
+- Prompt positions: [editor](results/editor_cases.json), [identifier](results/cases.json);
+  [all identifier predictions](results/predictions.jsonl)
+- [Verification record](results/VERIFICATION.md)
+- [Protocol, implementation and limitations](REPORT.md)
 - [Preserved baseline and attribution](baseline/README.md)
 
-Model defaults were selected descriptively from the original test comparison.
-Their reported scores are not an independent estimate after selection. Re-running
-`copilot.evaluate` replaces benchmark outputs; playing exercises does not.
+Editor defaults (AST and word n=3) were chosen from the test comparison. Their
+scores are descriptive, not an independent estimate after selection.
 
 ## Checks
 
@@ -125,20 +147,17 @@ Their reported scores are not an independent estimate after selection. Re-runnin
 python -m unittest discover -s tests -v
 ```
 
-The current local working tree passed **50 automated tests**, including model,
-dataset, HTTP, and exercise-runner checks. Three corpus/model integration tests
-require the downloaded dataset and training artifacts; they are skipped when those
-inputs are absent. The remaining tests do not require a corpus download.
+The local working tree passes **46 automated tests**: models, the autocomplete engine
+(spacing, word completion, next-token prediction, the file-name cache, the
+before-the-cursor-only rule, strings and comments), dataset handling and the HTTP
+server. Four corpus/model integration tests need the downloaded dataset and trained
+models and are skipped without them.
 
-For optional browser regression checks, start the server with trained models and
-run `node tools/test_answer_entry.cjs http://127.0.0.1:8765` and
-`node tools/test_suggestion_flow.cjs http://127.0.0.1:8765` using a development
-installation of Playwright. The second script plays all five exercises by clicking
-every displayed suggestion, checks that each exercise can be completed, and
-compares all 21 model options. Script headers document optional module/browser
-paths. Playwright is not required to play the game.
+For an optional browser check, start the editor with trained models and run
+`node tools/test_editor.cjs http://127.0.0.1:8765` with a development installation of
+Playwright. It types into the editor, accepts suggestions with Tab and by clicking,
+cycles alternatives, switches the active model, and checks the Inspector.
 
-Corpus downloads live in `data/corpus/`; locally trained artifacts live in
-`artifacts/`. Both are excluded from Git and reconstructed using the commands above.
-Only load model artifacts you generated yourself. The GitHub workflow runs tests
-on Python 3.9 and 3.12; remote workflow outcomes are separate from local results.
+Corpus downloads live in `data/corpus/` and trained models in `artifacts/`. Both are
+excluded from Git and rebuilt with the commands above. Only load model files you
+generated yourself. The GitHub workflow runs the tests on Python 3.9 and 3.12.
