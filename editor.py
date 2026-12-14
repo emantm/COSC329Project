@@ -1,4 +1,4 @@
-"""Serve Code Quest and the sports-code prediction models locally."""
+"""Serve the Mini-Copilot code editor and its completion models locally."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -6,35 +6,60 @@ import threading
 from urllib.parse import urlsplit
 import webbrowser
 
-from copilot.dataset import ROOT, load_lock
-from copilot.predict import MODEL_IDS, complete
+from copilot.autocomplete import complete
+from copilot.dataset import LOCK, ROOT, load_lock, sha256
+from copilot.predict import MODEL_IDS
 from copilot.train import load_models
-from copilot.missions import check_mission, public_missions, suggestion_prefix
-from copilot.game_suggestions import complete_game
 
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'),
           '/index.html': ('index.html', 'text/html; charset=utf-8'),
           '/editor.html': ('index.html', 'text/html; charset=utf-8'),
           '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
-          '/styles.css': ('styles.css', 'text/css; charset=utf-8'),
-          '/assets/codequest-logo.png': ('assets/codequest-logo.png', 'image/png')}
+          '/styles.css': ('styles.css', 'text/css; charset=utf-8')}
+MAX_SOURCE = 100000
+
+
+def read_report(name):
+    path = ROOT / 'results' / name
+    if not path.exists():
+        return None
+    report = json.loads(path.read_text())
+    return report if report.get('lock_sha256') == sha256(LOCK.read_bytes()) else None
 
 
 def metadata(model_ready=True):
-    result = {'models': MODEL_IDS, 'defaults': ['word-5', 'ast'],
-              'model_ready': model_ready,
+    result = {'models': MODEL_IDS, 'defaults': ['ast', 'word-6'], 'model_ready': model_ready,
               'projects': [{k: p[k] for k in ('repository', 'url', 'topic', 'split', 'license')}
                            for p in load_lock()['projects']]}
-    path = ROOT / 'results/evaluation.json'
-    if path.exists():
-        report = json.loads(path.read_text())
-        from copilot.dataset import LOCK, sha256
-        if report['lock_sha256'] == sha256(LOCK.read_bytes()):
-            result['defaults'] = report['editor_defaults']
-            result['case_count'] = report['models'][0]['cases']
-            result['results'] = [{k: row[k] for k in ('model', 'accuracy', 'mean_edit_distance')}
-                                 for row in report['models']]
+    identifiers, editor = read_report('evaluation.json'), read_report('editor_evaluation.json')
+    if identifiers:
+        result['identifier_cases'] = identifiers['models'][0]['cases']
+        result['identifier_results'] = {row['model']: {k: row[k] for k in ('accuracy', 'top3_accuracy', 'mean_edit_distance')}
+                                        for row in identifiers['models']}
+    if editor:
+        result['defaults'] = editor['editor_defaults']
+        result['editor_cases'] = editor['models'][0]['cases']
+        result['editor_results'] = {row['model']: {k: row[k] for k in (
+            'next_token_accuracy', 'next_token_top3', 'typed_completion_accuracy')} for row in editor['models']}
     return result
+
+
+def parse_completion(data):
+    source, cursor = data.get('source'), data.get('cursor', None)
+    if not isinstance(source, str) or len(source) > MAX_SOURCE:
+        raise ValueError(f'Source must be text, at most {MAX_SOURCE} characters')
+    if cursor is None:
+        cursor = len(source)
+    if not isinstance(cursor, int) or isinstance(cursor, bool) or not 0 <= cursor <= len(source):
+        raise ValueError('Cursor must be a position inside the source')
+    models = data.get('models')
+    if (not isinstance(models, list) or not 1 <= len(models) <= 2 or
+            any(not isinstance(m, str) or m not in MODEL_IDS for m in models)):
+        raise ValueError('Choose one or two known models')
+    length = data.get('max_tokens', 4)
+    if not isinstance(length, int) or isinstance(length, bool) or not 1 <= length <= 8:
+        raise ValueError('max_tokens must be between 1 and 8')
+    return source, cursor, models, length
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -54,9 +79,6 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/meta':
             self.respond(metadata(self.server.bundle is not None))
             return
-        if path == '/missions':
-            self.respond({'missions': public_missions()})
-            return
         asset = ASSETS.get(path)
         if not asset:
             self.send_error(404)
@@ -67,8 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(503, 'Missing app asset')
 
     def do_POST(self):
-        path = urlsplit(self.path).path
-        if path not in ('/complete', '/suggest', '/check'):
+        if urlsplit(self.path).path != '/complete':
             self.send_error(404)
             return
         origin = self.headers.get('Origin')
@@ -84,34 +105,18 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError('Expected a JSON object')
-            if path == '/check':
-                result = check_mission(data.get('mission_id'), data.get('code'))
-            else:
-                if path == '/suggest':
-                    source = suggestion_prefix(data.get('mission_id'), data.get('code'))
-                else:
-                    source = data.get('source')
-                    if not isinstance(source, str) or len(source) > 100000:
-                        raise ValueError('Source must be text, at most 100000 characters')
-                models = data.get('models')
-                if not isinstance(models, list) or len(models) != 2 or any(m not in MODEL_IDS for m in models):
-                    raise ValueError('Choose two known models')
+            source, cursor, models, max_tokens = parse_completion(data)
         except (ValueError, TypeError, UnicodeDecodeError) as error:
             self.respond({'error': str(error)}, status=400)
             return
-        if path == '/check':
-            self.respond(result)
-            return
         if self.server.bundle is None:
-            self.respond({'error': 'The copilot models are not trained yet. Run python -m copilot.train, then restart Code Quest.'}, status=503)
+            self.respond({'error': 'The models are not trained yet. Run python -m copilot.dataset and '
+                                   'python -m copilot.train, then restart the editor.'}, status=503)
             return
-        # A parser instance is shared; serialize inference in the threaded server.
+        # The Tree-sitter parser is shared; serialize inference in the threaded server.
         with self.server.inference_lock:
-            results = [complete(self.server.bundle, model, source) for model in models]
-            game_results = ([complete_game(self.server.bundle, model, data['mission_id'], data['code'])
-                             for model in models] if path == '/suggest' else None)
-        self.respond({'results': results, **({'placeholder': '___', 'game_results': game_results}
-                                            if path == '/suggest' else {})})
+            results = complete(self.server.bundle, models, source, cursor, max_tokens=max_tokens)
+        self.respond({'cursor': cursor, 'results': results})
 
     def log_message(self, *args):
         pass
@@ -128,8 +133,7 @@ def main():
         bundle = load_models()
     except (FileNotFoundError, ValueError) as error:
         bundle = None
-        print(f'Copilot suggestions are unavailable: {error}\n'
-              'The welcome page and mission checks still work. '
+        print(f'Suggestions are unavailable: {error}\n'
               'Run python -m copilot.dataset and python -m copilot.train, then restart.', flush=True)
     try:
         server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
@@ -137,7 +141,7 @@ def main():
         cli.exit(1, f'Could not start editor: {error}. Try --port 8766.\n')
     server.bundle, server.inference_lock = bundle, threading.Lock()
     url = f'http://127.0.0.1:{server.server_address[1]}/'
-    print(f'Code Quest: {url}\nKeep this terminal open. Ctrl+C stops it.', flush=True)
+    print(f'Mini-Copilot editor: {url}\nKeep this terminal open. Ctrl+C stops it.', flush=True)
     if args.open:
         webbrowser.open(url)
     try:

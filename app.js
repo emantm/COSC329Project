@@ -1,270 +1,399 @@
 'use strict';
 (() => {
 const $ = id => document.getElementById(id);
-const screens = ['welcome-screen', 'game-screen', 'finish-screen'];
-const STORAGE_KEY = 'codequest-progress-v1';
-const state = {missions: [], meta: null, current: 0, codes: {}, completed: new Set(), predictions: [], gamePredictions: [], result: null, request: 0, checkRequest: 0, checking: false, editing: false, lastInsertion: null, activeLine: -1};
-let page = 'welcome';
-const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-' + name); svg.append(use); return svg; };
-const mission = () => state.missions[state.current];
-const code = () => state.codes[mission().id] ?? mission().starter_code;
-const WORD_PATTERN = /^[_\p{ID_Start}][\p{ID_Continue}]*$/u;
-const isWord = word => WORD_PATTERN.test(word) && WORD_PATTERN.test(word.normalize('NFKC'));
-function recoverInsertion(source) {
- const parts = mission().starter_code.split('___');
- if (parts.length !== 2) return null;
- const [before, after] = parts;
- if (!source.startsWith(before) || !source.endsWith(after)) return null;
- const end = source.length - after.length;
- if (end <= before.length) return null;
- const word = source.slice(before.length, end);
- if (word === '___' || !isWord(word)) return null;
- // Recover only a single-word edit; never replace a player's changed function body.
- return {index: before.length, word};
+const code = $('code'), highlight = $('highlight'), gutter = $('gutter'), popup = $('popup');
+const STORAGE_KEY = 'minicopilot-editor-v1';
+const SIDES = ['a', 'b'];
+const EXAMPLES = {
+ 'Win percentage': 'def win_percentage(wins, games):\n    if games == 0:\n        return 0\n    return ',
+ 'Team total': 'def team_total(scores):\n    total = 0\n    for score in scores:\n        total += score\n    ret',
+ 'Load games with pandas': 'import pandas as pd\n\n\ndef load_games(path):\n    df = pd.',
+ 'Player class': 'class Player:\n    def __init__(self, name, team):\n        self.name = name\n        self.',
+ 'Empty file': '',
+};
+const KEYWORDS = new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+const BUILTINS = new Set('print len range int str float list dict set tuple bool open isinstance super self cls enumerate zip sorted sum min max abs any all map filter round type object Exception ValueError TypeError KeyError'.split(' '));
+const TOKEN = /(#[^\n]*)|("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d[\d_]*(?:\.\d*)?(?:[eE][+-]?\d+)?j?\b)|(^[ \t]*@[\w.]+)|([A-Za-z_À-￿][\wÀ-￿]*)/gm;
+
+const state = {meta: null, ready: false, results: null, resultFor: null, active: 'a', index: 0,
+               dismissed: false, popup: false, request: 0, timer: null, last: null,
+               accepted: 0, characters: 0, tabLeaves: false, announced: ''};
+
+// ---------- rendering ----------
+const escapeHTML = text => text.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function segments(text) {
+ const parts = []; let previousWord = '';
+ for (const match of text.matchAll(TOKEN)) {
+  const [all, comment, string, number, decorator, name] = match;
+  let cls = comment ? 'tok-com' : string ? 'tok-str' : number ? 'tok-num' : decorator ? 'tok-dec' : '';
+  if (name) {
+   cls = KEYWORDS.has(name) ? 'tok-kw' : (previousWord === 'def' || previousWord === 'class') ? 'tok-def' : BUILTINS.has(name) ? 'tok-builtin' : '';
+   previousWord = name;
+  } else previousWord = '';
+  if (cls) parts.push([match.index, match.index + all.length, cls]);
+ }
+ return parts;
 }
-const label = id => id === 'ast' ? 'Syntax model (AST)' : (id.startsWith('word') ? 'Word' : 'Letter') + ' model · n = ' + id.split('-')[1];
-function status(message, error = false) { $('action-status').textContent = message; $('action-status').classList.toggle('is-error', error); }
+function renderHighlight(text, cursor, ghost) {
+ let html = '', position = 0;
+ const emit = (from, to, cls) => {
+  if (to <= from) return;
+  const piece = escapeHTML(text.slice(from, to));
+  html += cls ? `<span class="${cls}">${piece}</span>` : piece;
+ };
+ const caret = () => {
+  html += '<span class="caret-anchor" id="caret-anchor"></span>';
+  if (ghost) html += `<span class="ghost">${escapeHTML(ghost)}</span>`;
+ };
+ let caretDone = false;
+ for (const [start, end, cls] of segments(text)) {
+  if (!caretDone && cursor < start) { emit(position, cursor); caret(); caretDone = true; position = cursor; }
+  emit(position, start);
+  if (!caretDone && cursor > start && cursor < end) { emit(start, cursor, cls); caret(); emit(cursor, end, cls); caretDone = true; }
+  else emit(start, end, cls);
+  position = end;
+ }
+ if (!caretDone && cursor >= position) { emit(position, cursor); caret(); position = cursor; caretDone = true; }
+ emit(position, text.length);
+ highlight.innerHTML = html + '\n';
+}
+function renderGutter(text, cursor) {
+ const lines = text.split('\n').length, current = text.slice(0, cursor).split('\n').length;
+ if (gutter.childElementCount !== lines) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 1; i <= lines; i++) { const row = document.createElement('div'); row.textContent = i; fragment.append(row); }
+  gutter.replaceChildren(fragment);
+ }
+ [...gutter.children].forEach((row, i) => row.classList.toggle('is-current', i + 1 === current));
+ const column = cursor - text.lastIndexOf('\n', cursor - 1);
+ $('cursor-position').textContent = `Ln ${current}, Col ${column}`;
+}
+function syncScroll() {
+ highlight.style.transform = `translate(${-code.scrollLeft}px, ${-code.scrollTop}px)`;
+ gutter.style.transform = `translateY(${-code.scrollTop}px)`;
+ placePopup();
+}
+
+// ---------- suggestions ----------
+const label = id => id === 'ast' ? 'AST · syntax tree' : (id.startsWith('word') ? 'Word n-gram' : 'Letter n-gram') + ' · n = ' + id.split('-')[1];
+const sideIndex = side => SIDES.indexOf(side);
+const inSync = () => state.results && state.resultFor && state.resultFor.source === code.value &&
+ state.resultFor.cursor === code.selectionStart && code.selectionStart === code.selectionEnd;
+function activeResult() { return inSync() ? state.results[sideIndex(state.active)] : null; }
+function currentSuggestion() {
+ const result = activeResult();
+ if (!result || state.dismissed || !result.suggestions.length) return null;
+ return result.suggestions[Math.min(state.index, result.suggestions.length - 1)];
+}
+const visible = text => text.replace(/\n/g, '↵').replace(/^ +/, '');
+const percent = p => p >= 0.1 ? (p * 100).toFixed(0) + '%' : p >= 0.001 ? (p * 100).toFixed(1) + '%' : p.toExponential(1);
+
+function render() {
+ const text = code.value, cursor = code.selectionStart, suggestion = currentSuggestion();
+ renderHighlight(text, cursor, suggestion ? suggestion.insert : '');
+ renderGutter(text, cursor);
+ syncScroll();
+ renderCards();
+ renderPopup();
+ renderStatus(suggestion);
+}
+function renderStatus(suggestion) {
+ const result = activeResult(), side = state.active.toUpperCase();
+ let message;
+ if (!state.ready) message = state.meta && !state.meta.model_ready ? 'The models are not trained yet. Run python -m copilot.train, then restart the editor.' : 'Loading models…';
+ else if (code.selectionStart !== code.selectionEnd) message = 'Text selected. Suggestions resume when you type.';
+ else if (!result) message = 'Thinking…';
+ else if (!result.suggestions.length) message = `Model ${side}: ${result.reason || 'no suggestion here.'}`;
+ else if (state.dismissed) message = `Model ${side}: suggestion dismissed. Keep typing, or press Ctrl+Space.`;
+ else message = `Model ${side}: ${result.reason} Tab accepts “${visible(suggestion.insert)}”.`;
+ $('status-reason').textContent = message;
+ $('accepted-count').textContent = state.accepted ? `${state.accepted} accepted · ${state.characters} characters written for you` : '';
+ const announcement = suggestion && !state.dismissed ? 'Suggestion: ' + visible(suggestion.insert) : '';
+ if (announcement !== state.announced) { state.announced = announcement; $('live').textContent = announcement; }
+}
+function chip(side, suggestion, index, mode) {
+ const button = document.createElement('button'); button.type = 'button'; button.className = 'chip';
+ if (side === state.active && index === state.index && !state.dismissed) button.classList.add('is-current');
+ const text = document.createElement('span');
+ text.textContent = mode === 'word' ? suggestion.token : visible(suggestion.insert) || suggestion.label;
+ const probability = document.createElement('small'); probability.textContent = percent(suggestion.score ?? suggestion.probability);
+ button.append(text, probability);
+ if (suggestion.from_file) { const note = document.createElement('span'); note.className = 'from-file'; note.textContent = 'in file'; button.append(note); }
+ button.title = `Insert ${JSON.stringify(suggestion.insert)} · model probability ${percent(suggestion.probability)}` + (suggestion.score !== undefined ? ` · ranking score ${percent(suggestion.score)}` : '');
+ button.addEventListener('mousedown', event => event.preventDefault());
+ button.addEventListener('click', () => accept(suggestion));
+ return button;
+}
+function row(list, term, value) {
+ const dt = document.createElement('dt'); dt.textContent = term;
+ const dd = document.createElement('dd');
+ if (value instanceof Node) dd.append(value); else dd.textContent = value;
+ list.append(dt, dd);
+}
+function codeText(text) { const element = document.createElement('code'); element.textContent = text; return element; }
+function badge(text, kind) { const element = document.createElement('span'); element.className = 'badge badge-' + kind; element.textContent = text; return element; }
+function contextText(info, key) {
+ const value = info[key];
+ if (Array.isArray(value)) return value.length ? value.join(' ') : '(start of file)';
+ return value ? value.replace(/ /g, '␣') : '(nothing)';
+}
+function renderInspector(list, result, modelId) {
+ list.replaceChildren();
+ if (!result) return;
+ const info = result.inspector || {};
+ row(list, 'Model ID', codeText(modelId));
+ row(list, 'Task', result.reason || '—');
+ if (info.family === 'word' || info.family === 'letter') {
+  const unit = info.family === 'word' ? 'tokens' : 'characters';
+  row(list, 'Wanted context', codeText(contextText(info, 'requested_context')));
+  row(list, 'Matched context', codeText(contextText(info, 'matched_context')));
+  const used = info.matched_order - 1, wanted = (info.requested_context || []).length;
+  row(list, 'Backoff', info.backoff ? badge(`yes: used ${used} of ${wanted} ${unit}`, 'warn') : badge('no: full context seen in training', 'ok'));
+  if (info.first_char !== undefined) {
+   const token = result.suggestions[0]?.token || '', literal = {'<STR>': 'a string literal', '<NUM>': 'a number'}[token];
+   row(list, 'First character', `“${info.first_char === ' ' ? '␣' : info.first_char}”${literal ? ` (start of ${token}, ${literal})` : ''} · p = ${percent(info.first_char_probability)}`);
+  }
+  if (info.top_probability !== undefined) row(list, info.family === 'letter' ? 'P(whole token)' : 'P(top token)', percent(info.top_probability));
+ } else if (info.family === 'ast') {
+  const path = (info.syntax_path || []).map(type => type.endsWith('~') ? type.slice(0, -1) + ' (recovered)' : type);
+  row(list, 'Syntax path', codeText(path.join(' ← ') || '—'));
+  const [outcome, ...detail] = (info.recovery || '').split(': ');
+  const kind = info.slot === 'unparsed' ? 'bad' : info.slot === 'recovered' ? 'warn' : 'ok';
+  const sentence = detail.join(': ') || outcome;
+  const recovery = document.createElement('span'); recovery.append(badge('slot ' + info.slot, kind), document.createTextNode(' ' + sentence.charAt(0).toUpperCase() + sentence.slice(1) + '.'));
+  row(list, 'Grammar recovery', recovery);
+  row(list, 'Parse errors', String(info.parse_errors ?? 0));
+  row(list, 'Context used', info.context_level || '—');
+  if (info.syntax_check) row(list, 'Syntax check', `${info.syntax_check.passed} of ${info.syntax_check.checked} top candidates keep the parse error count`);
+  if (info.top_probability !== undefined) row(list, 'P(top token)', percent(info.top_probability));
+ }
+ if (info.file_names) {
+  const {names, name_share} = info.file_names;
+  row(list, 'Names in file', names && name_share ? `${names} usable here; the model gives ${percent(name_share)} of its top candidates to names, half of which is shared among them` : names ? `${names}, but the model expects no name here` : 'none usable at this position');
+ }
+ row(list, 'Latency', `${result.latency_ms.toFixed(1)} ms`);
+ const editorScore = state.meta?.editor_results?.[modelId], identifierScore = state.meta?.identifier_results?.[modelId];
+ if (editorScore) row(list, 'Held-out score', `next token ${percent(editorScore.next_token_accuracy)} · typed completion ${percent(editorScore.typed_completion_accuracy)}` + (identifierScore ? ` · identifier ${percent(identifierScore.accuracy)}` : ''));
+}
+function renderCards() {
+ const synced = inSync();
+ SIDES.forEach((side, i) => {
+  $('card-' + side).classList.toggle('is-active', side === state.active);
+  const list = $('list-' + side); list.replaceChildren();
+  const result = synced ? state.results[i] : null, modelId = $('model-' + side).value;
+  if (result && result.suggestions.length) result.suggestions.forEach((s, index) => list.append(chip(side, s, index, result.mode)));
+  else { const note = document.createElement('p'); note.className = 'empty-note'; note.textContent = !state.ready ? 'Waiting for the models…' : result ? result.reason : 'Thinking…'; list.append(note); }
+  renderInspector($('inspect-' + side), result, modelId);
+ });
+}
+function renderPopup() {
+ const result = activeResult();
+ if (!state.popup || !result || !result.suggestions.length || state.dismissed) { popup.hidden = true; return; }
+ popup.replaceChildren();
+ result.suggestions.forEach((s, index) => {
+  const item = document.createElement('button'); item.type = 'button'; item.className = 'popup-item'; item.setAttribute('role', 'option');
+  item.setAttribute('aria-selected', index === state.index);
+  const text = document.createElement('span'); text.className = 'label'; text.textContent = result.mode === 'word' ? s.token : visible(s.insert);
+  const probability = document.createElement('span'); probability.className = 'prob'; probability.textContent = percent(s.score ?? s.probability);
+  item.append(text, probability);
+  item.addEventListener('mousedown', event => event.preventDefault());
+  item.addEventListener('click', () => accept(s));
+  popup.append(item);
+ });
+ const foot = document.createElement('div'); foot.className = 'popup-foot';
+ foot.append(Object.assign(document.createElement('span'), {textContent: label($('model-' + state.active).value)}),
+             Object.assign(document.createElement('span'), {textContent: 'Tab accept · Alt+↓ next'}));
+ popup.append(foot); popup.hidden = false; placePopup();
+}
+function placePopup() {
+ if (popup.hidden) return;
+ const anchor = $('caret-anchor'); if (!anchor) return;
+ const area = code.parentElement.getBoundingClientRect(), caret = anchor.getBoundingClientRect();
+ const lineHeight = parseFloat(getComputedStyle(code).lineHeight) || 22;
+ let top = caret.top - area.top + lineHeight + 2;
+ if (top + popup.offsetHeight > area.height) top = caret.top - area.top - popup.offsetHeight - 4;
+ popup.style.top = Math.max(0, top) + 'px';
+ popup.style.left = Math.max(0, Math.min(caret.left - area.left, area.width - popup.offsetWidth - 8)) + 'px';
+}
+
 async function api(path, data) {
- const response = await fetch(path, data === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const response = await fetch(path, data === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
  let payload;
- try { payload = await response.json(); } catch { throw new Error('The game could not reach the local server. Please try again.'); }
- if (!response.ok) throw new Error(payload.error || payload.message || 'Something went wrong. Please try again.');
+ try { payload = await response.json(); } catch { throw new Error('The editor could not reach the local Python server.'); }
+ if (!response.ok) throw new Error(payload.error || 'Something went wrong.');
  return payload;
 }
-function save() {
- try { localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,current:mission()?.id,completed:[...state.completed],codes:state.codes})); } catch {}
- updateProgress();
-}
-function load() {
- try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if (saved?.version !== 1) return;
-  const ids = state.missions.map(m => m.id);
-  state.completed = new Set(Array.isArray(saved.completed) ? saved.completed.filter(id => ids.includes(id)) : []);
-  for (const id of ids) if (typeof saved.codes?.[id] === 'string' && saved.codes[id].length <= 4000) state.codes[id] = saved.codes[id];
-  const current = ids.indexOf(saved.current); if (current >= 0) state.current = current;
- } catch {}
-}
-function showScreen(name) {
- page = name; screens.forEach(id => $(id).hidden = id !== name + '-screen');
- document.title = name === 'game' ? 'Code Quest · ' + mission().title : 'Code Quest · Python exercises';
- window.scrollTo({top:0,behavior:'instant'});
-}
-function updateProgress() {
- const count = state.completed.size, total = state.missions.length;
- $('progress-label').textContent = count + ' of ' + total + ' exercises complete';
- $('progress-fill').style.width = (total ? count / total * 100 : 0) + '%';
- $('progress-meter').setAttribute('aria-valuenow',count);
- $('progress-meter').setAttribute('aria-valuemax',total);
- const start = $('start-game').querySelector('span');
- start.textContent = count === total && total ? 'Start again' : count > 0 || Object.keys(state.codes).length ? 'Continue' : 'Start exercises';
- $('welcome-progress').textContent = count > 0 ? count + ' of ' + total + ' exercises complete. Your progress is saved here.' : total + ' exercises. One missing keyword in each.';
- const nav = $('mission-nav'); nav.replaceChildren();
- state.missions.forEach((m,index) => {
-  const button = document.createElement('button'); button.className = 'mission-pill'; button.type = 'button';
-  if (index === state.current) button.setAttribute('aria-current','step');
-  if (state.completed.has(m.id)) { button.classList.add('is-complete'); button.append(icon('check')); }
-  else { const number = document.createElement('span'); number.className = 'pill-number'; number.textContent = index + 1; button.append(number); }
-  const name = document.createElement('span'); name.textContent = m.title; button.append(name);
-  button.addEventListener('click', () => selectMission(index)); nav.append(button);
- });
-}
-function syntaxLine(text) {
- const fragment = document.createDocumentFragment();
- const pattern = /___|\b(?:def|return|if|elif|else|for|in|True|False|None|and|or|not)\b|\b\d+(?:\.\d+)?\b|#[^\n]*/g;
- let end = 0;
- for (const match of text.matchAll(pattern)) {
-  fragment.append(document.createTextNode(text.slice(end, match.index)));
-  if (match[0] === '___') {
-   const blank = document.createElement('button'); blank.type = 'button'; blank.className = 'blank-word'; blank.textContent = '___'; blank.setAttribute('aria-label','Enter the missing word'); blank.addEventListener('click', focusAnswer); fragment.append(blank);
-  } else {
-   const span = document.createElement('span'); span.className = /^\d/.test(match[0]) ? 'code-number' : match[0].startsWith('#') ? 'code-comment' : 'code-keyword'; span.textContent = match[0]; fragment.append(span);
-  }
-  end = match.index + match[0].length;
- }
- fragment.append(document.createTextNode(text.slice(end))); return fragment;
-}
-function renderCode() {
- const source = code(), preview = $('code-preview'); preview.replaceChildren();
- source.split('\n').forEach((line, index) => {
-  const row = document.createElement('span'); row.className = 'code-line' + (index === state.activeLine ? ' is-highlighted' : '');
-  const number = document.createElement('span'); number.className = 'line-number'; number.textContent = index + 1; number.setAttribute('aria-hidden','true');
-  const text = document.createElement('span'); text.className = 'line-code'; text.append(syntaxLine(line || ' ')); row.append(number,text); preview.append(row);
- });
- if ($('code-input').value !== source) $('code-input').value = source;
- const blanks = source.split('___').length - 1;
- $('editor-state').textContent = blanks === 1 ? 'One word is missing' : blanks === 0 ? 'Ready to check your code' : 'Keep just one ___ gap';
- const hasPendingAnswer = $('custom-word').value.length > 0;
- $('check-code').disabled = state.checking || (!hasPendingAnswer && (source.includes('___') || !source.trim()));
- $('code-preview').hidden = state.editing; $('code-input').hidden = !state.editing;
- $('toggle-editor').textContent = state.editing ? 'Done editing' : 'Edit code'; $('toggle-editor').setAttribute('aria-expanded',state.editing);
-}
-function focusAnswer() {
- const input = $('custom-word'); input.focus(); input.select();
- status('Type a word, then select Check code.');
-}
-function answerChanged() {
- state.checkRequest++; state.checking = false; state.completed.delete(mission().id);
- clearResult(); renderCode(); save();
- const word = $('custom-word').value.trim();
- status(word && isWord(word) ? 'Check code will use “' + word + '”.' : word ? 'Use one Python word, such as a keyword or a name.' : 'Type a word or choose a suggestion.');
-}
-function toggleEditor(force) {
- state.editing = typeof force === 'boolean' ? force : !state.editing; renderCode();
- if (state.editing) {
-  const input = $('code-input'), index = input.value.indexOf('___'); input.focus();
-  if (index >= 0) input.setSelectionRange(index,index + 3);
- }
-}
-function clearResult() {
- state.result = null; $('success-message').hidden = true; $('next-mission').hidden = true; $('check-code').hidden = false;
- $('check-code').replaceChildren(icon('play'),document.createTextNode('Check code'));
- $('checks-summary').textContent = 'Run checks to see the results.';
- const empty = document.createElement('div'); empty.className = 'checks-empty'; const text = document.createElement('p'); text.textContent = 'Choose a word, then select Check code.'; empty.append(icon('play'),text); $('test-results').replaceChildren(empty);
-}
-function edited(source) {
- state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source;
- $('custom-word').value = '';
- state.completed.delete(mission().id); state.activeLine = -1; state.lastInsertion = recoverInsertion(source); clearResult(); renderCode(); save();
- status(source.includes('___') ? 'Choose a suggestion, type a word, or open a hint.' : 'Code updated. Run the checks to test it.');
- if (source.includes('___')) requestSuggestions(); else { state.predictions = []; state.gamePredictions = []; renderSuggestions(); }
-}
-function wordButton(word) {
- const button = document.createElement('button'); button.type = 'button'; button.className = 'word-button'; button.textContent = word; button.addEventListener('click', () => insert(word)); return button;
-}
-function renderSuggestions() {
- const container = $('suggestions'); container.replaceChildren();
- const words = [...new Set(state.gamePredictions.flatMap(result => result.predictions))];
- words.forEach(word => container.append(wordButton(word)));
- ['a','b'].forEach((side,index) => {
-  const part = $('compare-' + side); part.replaceChildren();
-  for (const word of state.predictions[index]?.predictions || []) {
-   const prediction = document.createElement('span'); prediction.className = 'raw-prediction'; prediction.textContent = word; part.append(prediction);
-  }
- });
- if (!words.length) {
-  const note = document.createElement('p'); note.className = 'suggestion-empty'; note.textContent = code().includes('___') ? 'You can always type your own word or open a hint.' : 'Word added. Check your code, or edit it to try another idea.'; container.append(note);
- }
+function schedule(delay = 90) {
+ clearTimeout(state.timer);
+ state.timer = setTimeout(requestSuggestions, delay);
 }
 async function requestSuggestions() {
- const token = ++state.request, id = mission().id, source = code(); state.predictions = []; state.gamePredictions = []; renderSuggestions();
- let prompt = source;
- if (!prompt.includes('___') && state.lastInsertion) {
-  const {index,word} = state.lastInsertion;
-  if (prompt.slice(index,index + word.length) === word) prompt = prompt.slice(0,index) + '___' + prompt.slice(index + word.length);
- }
- if (prompt.split('___').length !== 2) { $('suggestion-instruction').textContent = source.includes('___') ? 'Keep one gap to ask your copilots for a word.' : 'Your saved code is ready to check.'; return; }
- if (state.meta?.model_ready === false) { $('suggestion-instruction').textContent = 'The copilot hasn’t been set up yet.'; status('You can type a word, use a hint, and check your code.'); return; }
- $('suggestion-instruction').textContent = 'Your copilots are looking at the code…';
+ if (!state.ready || code.selectionStart !== code.selectionEnd) { render(); return; }
+ const source = code.value, cursor = code.selectionStart, token = ++state.request;
  try {
-  const data = await api('/suggest',{mission_id:id,code:prompt,models:[$('model-a').value,$('model-b').value]});
-  if (token !== state.request || id !== mission().id || source !== code()) return;
-  state.predictions = data.results; state.gamePredictions = data.game_results || []; renderSuggestions();
-  $('suggestion-instruction').textContent = state.gamePredictions.some(result => result.predictions.length) ? 'Choose a word that fits the code, then run the checks.' : 'Type your answer or select Hint for help.';
+  const data = await api('/complete', {source, cursor, models: [$('model-a').value, $('model-b').value], max_tokens: Number($('length-select').value)});
+  if (token !== state.request) return;
+  state.results = data.results; state.resultFor = {source, cursor}; state.index = 0; state.dismissed = false;
+  render();
  } catch (error) {
   if (token !== state.request) return;
-  $('suggestion-instruction').textContent = 'Suggestions aren’t available right now.';
-  status(error.message + ' You can still type a word and check your code.',true);
+  $('status-reason').textContent = error.message;
  }
 }
-function insert(word) {
- if (!isWord(word)) { status('Use one Python word, such as a keyword or a name.',true); return false; }
- const source = code(); let index = source.indexOf('___'), length = 3;
- const previous = state.lastInsertion || recoverInsertion(source);
- if (index < 0 && previous && source.slice(previous.index,previous.index + previous.word.length) === previous.word) { index = previous.index; length = previous.word.length; }
- if (index < 0) { status('Use Edit code or Reset exercise to try another word.',true); return false; }
- state.request++; state.checkRequest++; state.checking = false; state.codes[mission().id] = source.slice(0,index) + word + source.slice(index + length); state.lastInsertion = {index,word};
- state.activeLine = source.slice(0,index).split('\n').length - 1; state.completed.delete(mission().id); $('custom-word').value = ''; clearResult(); renderCode(); save();
- status('Added “' + word + '”. Check the code.');
- $('suggestion-instruction').textContent = 'Want to try another word? You can change your choice.';
- return true;
+function changed() {
+ const now = {source: code.value, cursor: code.selectionStart, end: code.selectionEnd};
+ const last = state.last;
+ if (last && last.source === now.source && last.cursor === now.cursor && last.end === now.end) return;
+ state.last = now; state.popup = false;
+ if (!inSync()) state.dismissed = false;
+ render(); save();
+ if (last?.source !== now.source || last?.cursor !== now.cursor) schedule();
 }
-function selectMission(index) {
- state.request++; state.checkRequest++; state.checking = false; state.current = index; state.editing = false; state.lastInsertion = null; state.activeLine = -1; state.predictions = []; state.gamePredictions = [];
- const current = mission();
- state.lastInsertion = recoverInsertion(code());
- $('mission-concept').textContent = current.concept || 'Python basics'; $('mission-index').textContent = 'EXERCISE ' + (index + 1) + ' / ' + state.missions.length;
- $('mission-title').textContent = current.title; $('mission-description').textContent = current.instruction || current.description;
- $('code-filename').textContent = current.id.replaceAll('-','_') + '.py'; $('hint-text').textContent = current.hint; $('hint-content').hidden = true; $('hint-button').setAttribute('aria-expanded','false');
- $('custom-word').value = ''; $('example-strip').replaceChildren();
- const example = current.examples?.[0];
- if (example) { const label = document.createElement('span'); label.textContent = 'For example'; const input = document.createElement('code'); input.textContent = example.input; const expected = document.createElement('span'); expected.className = 'example-output'; expected.textContent = 'returns ' + example.expected; $('example-strip').append(label,input,expected); }
- clearResult(); renderCode(); save(); showScreen('game');
- status(code().includes('___') ? 'Choose a word to fill the gap.' : 'Your saved code is ready to check.');
- requestSuggestions();
- $('mission-title').focus({preventScroll:true});
-}
-function displayResult(result) {
- const target = $('test-results'); target.replaceChildren();
- const notRun = result.tests?.length && result.tests.every(test => test.actual === 'Not run');
- $('checks-summary').textContent = notRun ? 'Your code needs a small fix.' : result.passed_count + ' of ' + result.total + ' checks passed';
- if (!result.tests?.length || notRun) { const note = document.createElement('p'); note.className = 'check-error'; note.textContent = result.message; target.append(note); }
- for (const test of notRun ? [] : (result.tests || [])) {
-  const row = document.createElement('div'); row.className = 'test-row ' + (test.passed ? 'is-pass' : 'is-fail');
-  const symbol = document.createElement('span'); symbol.className = 'test-state'; symbol.append(test.passed ? icon('check') : document.createTextNode('×'));
-  const text = document.createElement('div'), title = document.createElement('span'); title.textContent = test.label;
-  const detail = document.createElement('p'); detail.textContent = 'Expected ' + test.expected + ' · Got ' + test.actual; text.append(title,detail);
-  const badge = document.createElement('span'); badge.className = 'test-status-label test-state'; badge.textContent = test.passed ? 'Passed' : 'Try again'; row.append(symbol,text,badge); target.append(row);
+function insertText(text) {
+ code.focus();
+ // execCommand keeps the browser's undo history; fall back where it is unavailable.
+ if (!document.execCommand('insertText', false, text)) {
+  code.setRangeText(text, code.selectionStart, code.selectionEnd, 'end');
+  code.dispatchEvent(new Event('input'));
  }
- if (result.passed) {
-  state.completed.add(mission().id); $('success-message').hidden = false; $('mission-explanation').textContent = mission().explanation;
-  $('check-code').hidden = true; $('next-mission').hidden = false;
-  $('next-mission').textContent = state.completed.size === state.missions.length ? 'Finish exercises' : 'Next exercise';
-  status('All checks passed.'); save();
- } else { status(result.message || 'A check failed. Try a hint or a different word.',true); }
 }
-async function checkCode() {
- if (state.checking) return;
- const pending = $('custom-word').value;
- if (pending.length && !insert(pending.trim())) return;
- const id = mission().id, source = code(), token = ++state.checkRequest;
- if (source.includes('___')) { status('Fill the gap before checking your code.',true); return; }
- state.checking = true; renderCode(); $('check-code').textContent = 'Checking your code…'; status('Running the Python checks…');
- try {
-  const data = await api('/check',{mission_id:id,code:source});
-  if (token !== state.checkRequest || id !== mission().id || source !== code()) return;
-  state.result = data; displayResult(data);
- } catch(error) { if (token === state.checkRequest) status(error.message,true); }
- finally { if (token === state.checkRequest) { state.checking = false; renderCode(); $('check-code').replaceChildren(icon('play'),document.createTextNode('Check code')); } }
+function accept(suggestion) {
+ if (!suggestion) return;
+ const start = code.selectionStart;
+ state.accepted += 1; state.characters += suggestion.insert.length;
+ insertText(suggestion.insert);
+ if (suggestion.select) code.setSelectionRange(start + suggestion.select[0], start + suggestion.select[1]);
+ changed(); render(); schedule(0);
 }
-function finish() {
- $('finish-missions').replaceChildren(); state.missions.forEach(m => {const badge = document.createElement('span'); badge.className = 'finish-mission'; badge.append(icon('check'),document.createTextNode(m.title)); $('finish-missions').append(badge);});
- location.hash = 'finish'; showScreen('finish'); $('finish-title').focus({preventScroll:true});
+function cycle(step) {
+ const result = activeResult();
+ if (!result || !result.suggestions.length) { schedule(0); return; }
+ state.dismissed = false; state.popup = true;
+ state.index = (state.index + step + result.suggestions.length) % result.suggestions.length;
+ render();
 }
-function restart() { state.completed.clear(); state.codes = {}; state.current = 0; save(); location.hash = 'play'; selectMission(0); }
-function showAbout() { $('about-dialog').showModal(); }
-function buildAbout() {
- for (const project of state.meta.projects || []) { const row = document.createElement('div'); row.className = 'project-row'; const a = document.createElement('a'); a.href = project.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = project.repository; const split = document.createElement('span'); split.textContent = (project.split === 'train' ? 'Training' : 'Test') + ' · ' + project.license; row.append(a,split); $('project-list').append(row); }
- const rows = state.meta.results;
- if (!rows) { $('benchmark-results').textContent = 'Run the evaluation command in README.md to generate model results.'; return; }
- const table = document.createElement('table'); const caption = document.createElement('caption'); caption.className = 'sr-only'; caption.textContent = 'Held-out model evaluation on ' + state.meta.case_count + ' completion positions'; table.append(caption);
- const head = document.createElement('tr'); for (const text of ['Model','Accuracy','Mean edit distance']) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = text; head.append(th); } const thead = document.createElement('thead'); thead.append(head); table.append(thead); const body = document.createElement('tbody');
- for (const row of rows) {const tr = document.createElement('tr'); for (const value of [label(row.model),(row.accuracy * 100).toFixed(1) + '%',row.mean_edit_distance.toFixed(3)]) { const td = document.createElement('td'); td.textContent = value; tr.append(td); } body.append(tr); } table.append(body); $('benchmark-results').append(table);
+function setActive(side) {
+ state.active = side; state.index = 0; state.dismissed = false;
+ document.querySelector(`input[name=active][value=${side}]`).checked = true;
+ render(); save();
 }
-$('start-game').addEventListener('click', () => { if (state.completed.size === state.missions.length) restart(); else { location.hash = 'play'; selectMission(state.current); } });
-$('how-to-play').addEventListener('click', () => { location.hash = 'welcome'; showScreen('welcome'); $('how-it-works').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',block:'start'}); });
-$('about-button').addEventListener('click',showAbout); $('close-about').addEventListener('click', () => $('about-dialog').close());
-$('about-dialog').addEventListener('click', event => { if (event.target === $('about-dialog')) { const box = $('about-dialog').getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('about-dialog').close(); } });
-$('toggle-editor').addEventListener('click', () => toggleEditor());
-$('code-input').addEventListener('input',event => edited(event.target.value));
-$('code-input').addEventListener('keydown',event => { if (event.key === 'Tab') {event.preventDefault(); event.target.setRangeText('    ',event.target.selectionStart,event.target.selectionEnd,'end'); edited(event.target.value);} });
-$('reset-mission').addEventListener('click', () => { edited(mission().starter_code); state.editing = false; renderCode(); });
-$('custom-word').addEventListener('input',answerChanged);
-$('custom-word-form').addEventListener('submit',event => {event.preventDefault(); const word = $('custom-word').value.trim(); if (word) insert(word); else {$('custom-word').focus();status('Type the word you want to try.');} });
-$('hint-button').addEventListener('click', () => { const open = $('hint-content').hidden; $('hint-content').hidden = !open; $('hint-button').setAttribute('aria-expanded',open); });
-$('check-code').addEventListener('click',checkCode);
-$('next-mission').addEventListener('click', () => { if (!state.result?.passed) return; if (state.completed.size === state.missions.length) finish(); else { const later = state.missions.findIndex((m,index) => index > state.current && !state.completed.has(m.id)); selectMission(later >= 0 ? later : state.missions.findIndex(m => !state.completed.has(m.id))); } });
-for (const side of ['a','b']) $('model-' + side).addEventListener('change', () => { requestSuggestions(); });
-$('play-again').addEventListener('click',restart); $('review-missions').addEventListener('click', () => { location.hash = 'play'; selectMission(0); });
-window.addEventListener('hashchange', () => { if (!state.missions.length) return; if (location.hash === '#play') {if (page !== 'game') selectMission(state.current);} else if (location.hash === '#finish' && state.completed.size === state.missions.length) { if (page !== 'finish') finish(); } else if (page !== 'welcome') {state.request++;state.checkRequest++;state.checking = false;showScreen('welcome');} });
+function newline() {
+ const before = code.value.slice(0, code.selectionStart);
+ const line = before.slice(before.lastIndexOf('\n') + 1);
+ let indent = line.match(/^[ \t]*/)[0];
+ if (/:\s*(#.*)?$/.test(line)) indent += '    ';
+ insertText('\n' + indent);
+}
+
+code.addEventListener('keydown', event => {
+ const suggestion = currentSuggestion();
+ const leave = state.tabLeaves; state.tabLeaves = false;
+ if (event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+  if (leave) return; // Esc then Tab moves focus out of the editor
+  event.preventDefault();
+  if (suggestion) accept(suggestion); else insertText('    ');
+ } else if (event.key === 'Escape') {
+  if (suggestion || state.popup) { event.preventDefault(); state.dismissed = true; state.popup = false; render(); }
+  else state.tabLeaves = true;
+ } else if (event.altKey && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+  event.preventDefault(); cycle(event.key === 'ArrowDown' ? 1 : -1);
+ } else if (event.ctrlKey && (event.code === 'Space' || event.key === ' ')) {
+  event.preventDefault(); state.dismissed = false; state.popup = true; state.resultFor = null; requestSuggestions();
+ } else if (event.altKey && (event.code === 'Digit1' || event.code === 'Digit2')) {
+  event.preventDefault(); setActive(event.code === 'Digit1' ? 'a' : 'b');
+ } else if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing) {
+  event.preventDefault(); newline();
+ }
+});
+code.addEventListener('input', changed);
+for (const type of ['keyup', 'mouseup', 'focus', 'select']) code.addEventListener(type, changed);
+code.addEventListener('scroll', syncScroll);
+code.addEventListener('blur', () => { state.popup = false; renderPopup(); });
+window.addEventListener('resize', placePopup);
+
+// ---------- files, examples, persistence ----------
+function save() {
+ try { localStorage.setItem(STORAGE_KEY, JSON.stringify({source: code.value, cursor: code.selectionStart, name: $('file-name').value, a: $('model-a').value, b: $('model-b').value, active: state.active, length: $('length-select').value})); } catch {}
+}
+function load(text, name) {
+ code.value = text; if (name) $('file-name').value = name;
+ code.focus(); code.setSelectionRange(text.length, text.length);
+ state.results = null; state.last = null; changed();
+}
+$('open-button').addEventListener('click', () => $('file-input').click());
+$('file-input').addEventListener('change', async () => {
+ const file = $('file-input').files[0]; $('file-input').value = '';
+ if (!file) return;
+ if (file.size > 100000) { $('status-reason').textContent = 'That file is larger than 100,000 characters.'; return; }
+ load(await file.text(), file.name);
+});
+$('save-button').addEventListener('click', () => {
+ const url = URL.createObjectURL(new Blob([code.value], {type: 'text/x-python'}));
+ const link = Object.assign(document.createElement('a'), {href: url, download: $('file-name').value.trim() || 'code.py'});
+ document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('file-name').addEventListener('change', save);
+for (const name of Object.keys(EXAMPLES)) $('example-select').append(new Option(name, name));
+$('example-select').addEventListener('change', event => {
+ const name = event.target.value; event.target.value = '';
+ if (name in EXAMPLES) load(EXAMPLES[name], name === 'Empty file' ? 'untitled.py' : name.toLowerCase().replace(/[^a-z]+/g, '_') + '.py');
+});
+$('length-select').addEventListener('change', () => { save(); state.resultFor = null; schedule(0); code.focus(); });
+for (const side of SIDES) {
+ $('model-' + side).addEventListener('change', () => { save(); state.resultFor = null; render(); schedule(0); });
+ document.querySelector(`input[name=active][value=${side}]`).addEventListener('change', () => { setActive(side); code.focus(); });
+}
+
+// ---------- dialogs ----------
+for (const [button, dialog] of [['help-button', 'help-dialog'], ['about-button', 'about-dialog']]) $(button).addEventListener('click', () => $(dialog).showModal());
+document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
+function buildAbout(meta) {
+ for (const project of meta.projects || []) {
+  const row = document.createElement('div'); row.className = 'project-row';
+  const link = Object.assign(document.createElement('a'), {href: project.url, target: '_blank', rel: 'noopener', textContent: project.repository});
+  row.append(link, Object.assign(document.createElement('span'), {textContent: (project.split === 'train' ? 'Training' : 'Test') + ' · ' + project.license}));
+  $('project-list').append(row);
+ }
+ if (!meta.editor_results && !meta.identifier_results) { $('benchmark-results').textContent = 'Run python -m copilot.evaluate to measure the models.'; return; }
+ const table = document.createElement('table'), head = document.createElement('tr');
+ for (const text of ['Model', 'Next token', 'Next token top 3', 'Typed completion', 'Identifier']) head.append(Object.assign(document.createElement('th'), {scope: 'col', textContent: text}));
+ table.append(Object.assign(document.createElement('caption'), {className: 'sr-only', textContent: 'Held-out results for every model'}), head);
+ for (const id of meta.models) {
+  const tr = document.createElement('tr'), editor = meta.editor_results?.[id], identifier = meta.identifier_results?.[id];
+  if (meta.defaults.includes(id)) tr.className = 'is-default';
+  for (const value of [label(id), editor ? percent(editor.next_token_accuracy) : '—', editor ? percent(editor.next_token_top3) : '—',
+                       editor ? percent(editor.typed_completion_accuracy) : '—', identifier ? percent(identifier.accuracy) : '—'])
+   tr.append(Object.assign(document.createElement('td'), {textContent: value}));
+  table.append(tr);
+ }
+ $('benchmark-results').append(table);
+}
+
 async function init() {
+ let saved = null;
+ try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
+ const source = typeof saved?.source === 'string' && saved.source.length <= 100000 ? saved.source : EXAMPLES['Win percentage'];
+ code.value = source;
+ if (typeof saved?.name === 'string') $('file-name').value = saved.name;
+ if (['1', '4', '8'].includes(saved?.length)) $('length-select').value = saved.length;
+ const cursor = Number.isInteger(saved?.cursor) && saved.cursor <= source.length ? saved.cursor : source.length;
+ code.focus(); code.setSelectionRange(cursor, cursor);
+ render();
  try {
-  const [meta,data] = await Promise.all([api('/meta'),api('/missions')]); state.meta = meta; state.missions = data.missions;
-  if (!state.missions.length) throw new Error('No exercises are available yet.');
-  for (const [index,side] of ['a','b'].entries()) { for (const id of meta.models) { const option = document.createElement('option'); option.value = id; option.textContent = label(id); $('model-' + side).append(option); } $('model-' + side).value = meta.defaults[index]; }
-  load(); updateProgress(); buildAbout(); $('start-game').disabled = false;
-  if (location.hash === '#play') selectMission(state.current); else if (location.hash === '#finish' && state.completed.size === state.missions.length) finish();
- } catch(error) { $('start-game').querySelector('span').textContent = 'Exercises unavailable'; $('load-error').hidden = false; $('load-error').textContent = error.message + ' Keep the Python server running and refresh this page.'; }
+  const meta = await api('/meta'); state.meta = meta;
+  for (const [index, side] of SIDES.entries()) {
+   for (const id of meta.models) $('model-' + side).append(new Option(label(id), id));
+   $('model-' + side).value = meta.models.includes(saved?.[side]) ? saved[side] : meta.defaults[index];
+  }
+  if (SIDES.includes(saved?.active)) setActive(saved.active);
+  buildAbout(meta);
+  state.ready = meta.model_ready;
+  render(); schedule(0);
+ } catch (error) {
+  $('load-error').hidden = false;
+  $('load-error').textContent = error.message + ' Start it with python editor.py, then refresh this page.';
+ }
 }
 init();
 })();

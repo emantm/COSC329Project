@@ -1,26 +1,25 @@
-# Verification record · December 1, 2026
+# Verification record · December 13, 2026
 
-- **24/24 local tests passed**: 21 unit tests and 3 corpus/model integration tests.
-- A clean source copy with no corpus or model artifacts passed the 21 unit tests;
-  its 3 optional integration tests were skipped as expected.
-- In that clean copy, a fresh download, training run, and complete evaluation
-  reproduced the dataset-lock hash, prompt-list hash, all 21 configurations'
-  non-timing metrics, and **all 6,300 saved predictions exactly**. Timing varies.
-- Python compilation and JavaScript syntax checks passed.
-- Saved predictions independently reproduce all reported exact-match counts.
-- Browser checks passed for loading the ten-source list, comparing AST and word
-  n=6, completing `ret` to `return` by clicking and by Tab, and switching Model B
-  to letter n=4. `editor-preview.png` shows the verified local editor.
+Autocomplete editor, branch `autocomplete-editor`.
 
-Commands used:
-
-```sh
-python -m copilot.dataset
-python -m copilot.train
-python -m copilot.evaluate
-python -m unittest discover -s tests -v
-python editor.py --port 8765
-```
+- **46/46 local tests passed** (`python -m unittest discover -s tests -v`), including the
+  four corpus/model integration tests, after a fresh dataset download and training run.
+- Fresh download: the lock's 78 files verified against SHA256 and Git blob hashes
+  (7 training projects / 56 files, 3 test projects / 22 files).
+- Training: 3,380 identifier probes and 17,318 next-token probes for the AST model;
+  about 11 seconds on this machine.
+- Identifier benchmark: re-running `python -m copilot.evaluate` reproduced the
+  prompt-list hash, all 21 configurations' non-timing metrics, and **all 6,300 saved
+  predictions byte for byte**. Only timing fields changed.
+- Editor benchmark: new results in `editor_evaluation.json`, `editor_cases.json` and
+  `RESULTS.md` (AST 43.0% next token, 67.0% typed completion).
+- Browser check (`node tools/test_editor.cjs`, headless Chromium through Playwright
+  1.50.1) passed: finishing `ret` to `return` with Tab, a bracket suggested after
+  `def add`, Enter auto-indent after a block header, Inspector rows for AST
+  (grammar recovery), word (backoff) and letter (first character) models,
+  Alt+↓ alternatives, Esc to dismiss, Alt+2 to switch the active model, clicking a
+  suggestion, no suggestions inside a string, and no page errors.
+  `editor-autocomplete.png` is the screenshot from that run.
 
 Local runtime: Python 3.9.6, tree-sitter 0.23.2, tree-sitter-python 0.23.6.
 Remote GitHub workflow results are reported separately from these local checks.
